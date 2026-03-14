@@ -10,7 +10,7 @@ import java.util.Scanner;
  *
  * @author loui
  */
-public class customerHelp implements WindowStructure{
+public class customerHelp implements USSDWindow{
     private int itemNum;
     private final String menuId = "CustomerHelp window";
     private int userInput;

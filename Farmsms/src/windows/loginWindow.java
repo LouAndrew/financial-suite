@@ -2,7 +2,7 @@ package windows;
 
 import java.util.Scanner;
 
-public class loginWindow implements WindowStructure{
+public class loginWindow implements USSDWindow{
     private int itemNum;
     private int userInput;
     private final String menuId = "login window";

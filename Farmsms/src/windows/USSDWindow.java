@@ -8,7 +8,7 @@ package windows;
  *
  * @author loui
  */
-public interface WindowStructure {
+public interface USSDWindow {
     public void displayMenu();
     public void receiveInput();
     public void callWindow(int windowNum);

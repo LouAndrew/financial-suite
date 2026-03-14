@@ -4,13 +4,17 @@
  */
 package windows;
 
+import windows.divisions.WesternDivWindow;
+import windows.divisions.NorthernDivWindow;
+import windows.divisions.EasternDivWindow;
+import windows.divisions.CentralDivWindow;
 import java.util.Scanner;
 
 /**
  *
  * @author loui
  */
-public class Register implements WindowStructure{
+public class Register implements USSDWindow{
     private int itemNum;
     private final String menuId = "Register menu";
     private int userInput;
@@ -39,12 +43,20 @@ public class Register implements WindowStructure{
     public void callWindow(int windowNum){
         switch(windowNum){
             case 1:
+                CentralDivWindow CD = new CentralDivWindow();
+                CD.displayMenu();
                 break;
             case 2:
+                 EasternDivWindow ED = new EasternDivWindow();
+                 ED.displayMenu();
                 break;
             case 3:
+                WesternDivWindow WD = new WesternDivWindow();
+                WD.displayMenu();
                 break;
             case 4:
+                NorthernDivWindow ND = new NorthernDivWindow();
+                ND.displayMenu();
                 break;
             default:
                 System.out.println("invalid");
