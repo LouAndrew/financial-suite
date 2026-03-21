@@ -4,6 +4,8 @@
  */
 package compliancetool;
 
+import compliancetool.windows.Login;
+
 /**
  *
  * @author loui
@@ -14,7 +16,8 @@ public class ComplianceTool {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        Login lg = new Login();
+        lg.setVisible(true);
     }
     
 }
