@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package compliancetool.windows;
+package views;
 
 /**
  *
@@ -128,10 +128,9 @@ public class Login extends javax.swing.JFrame {
 
     private void setupButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_setupButtonActionPerformed
         
-        Register rg = new Register();
+        Registers rg = new Registers();
         rg.setVisible(true);
-        System.out.println("odne");
-        //this.dispose();
+        this.dispose();
     }//GEN-LAST:event_setupButtonActionPerformed
 
     /**

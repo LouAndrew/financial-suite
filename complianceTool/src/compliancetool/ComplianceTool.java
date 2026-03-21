@@ -4,7 +4,7 @@
  */
 package compliancetool;
 
-import compliancetool.windows.Login;
+import views.Login;
 
 /**
  *
