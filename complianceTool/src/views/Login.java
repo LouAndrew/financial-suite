@@ -142,7 +142,7 @@ public class Login extends javax.swing.JFrame {
 
     private void setupButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_setupButtonActionPerformed
         
-        Registers rg = new Registers();
+        step1 rg = new step1();
         rg.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_setupButtonActionPerformed
