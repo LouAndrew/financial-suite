@@ -33,7 +33,6 @@ public class step1 extends javax.swing.JFrame {
         organizationLabel = new javax.swing.JLabel();
         companyField = new javax.swing.JTextField();
         userNameField = new javax.swing.JTextField();
-        submitButton = new javax.swing.JButton();
         roleLabel = new javax.swing.JLabel();
         panel2 = new javax.swing.JPanel();
         adminButton = new javax.swing.JButton();
@@ -42,7 +41,8 @@ public class step1 extends javax.swing.JFrame {
         accountantButton = new javax.swing.JButton();
         title = new javax.swing.JLabel();
         step = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        infoLabel = new javax.swing.JLabel();
+        submitButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(753, 480));
@@ -59,26 +59,17 @@ public class step1 extends javax.swing.JFrame {
 
         userNameField.setFont(new java.awt.Font("Caladea", 1, 14)); // NOI18N
 
-        submitButton.setFont(new java.awt.Font("Caladea", 1, 18)); // NOI18N
-        submitButton.setText("Continue");
-        submitButton.addActionListener(this::submitButtonActionPerformed);
-
         javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
         panel.setLayout(panelLayout);
         panelLayout.setHorizontalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelLayout.createSequentialGroup()
-                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(userNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
-                            .addComponent(userNameLabel)
-                            .addComponent(organizationLabel)
-                            .addComponent(companyField)))
-                    .addGroup(panelLayout.createSequentialGroup()
-                        .addGap(42, 42, 42)
-                        .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap()
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(userNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                    .addComponent(userNameLabel)
+                    .addComponent(organizationLabel)
+                    .addComponent(companyField))
                 .addContainerGap(47, Short.MAX_VALUE))
         );
         panelLayout.setVerticalGroup(
@@ -92,9 +83,7 @@ public class step1 extends javax.swing.JFrame {
                 .addComponent(organizationLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(companyField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addContainerGap(97, Short.MAX_VALUE))
         );
 
         roleLabel.setFont(new java.awt.Font("Caladea", 1, 17)); // NOI18N
@@ -146,7 +135,11 @@ public class step1 extends javax.swing.JFrame {
         step.setFont(new java.awt.Font("Caladea", 1, 13)); // NOI18N
         step.setText("Step 1 of 3");
 
-        jLabel1.setText("CHoose your role to set the right permissions");
+        infoLabel.setText("Choose your role to set the right permissions");
+
+        submitButton.setFont(new java.awt.Font("Caladea", 1, 18)); // NOI18N
+        submitButton.setText("Continue");
+        submitButton.addActionListener(this::submitButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -169,8 +162,13 @@ public class step1 extends javax.swing.JFrame {
                 .addComponent(roleLabel)
                 .addGap(292, 292, 292))
             .addGroup(layout.createSequentialGroup()
-                .addGap(239, 239, 239)
-                .addComponent(jLabel1)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(239, 239, 239)
+                        .addComponent(infoLabel))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(284, 284, 284)
+                        .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -184,14 +182,16 @@ public class step1 extends javax.swing.JFrame {
                         .addGap(31, 31, 31)
                         .addComponent(step)))
                 .addGap(3, 3, 3)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addComponent(infoLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
                 .addComponent(roleLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(panel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(68, 68, 68))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
         );
 
         pack();
@@ -236,7 +236,7 @@ public class step1 extends javax.swing.JFrame {
     private javax.swing.JButton auditorButton;
     private javax.swing.JButton cashierButton;
     private javax.swing.JTextField companyField;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel infoLabel;
     private javax.swing.JLabel organizationLabel;
     private javax.swing.JPanel panel;
     private javax.swing.JPanel panel2;
