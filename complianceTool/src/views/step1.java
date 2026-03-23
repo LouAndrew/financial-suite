@@ -42,6 +42,7 @@ public class step1 extends javax.swing.JFrame {
         accountantButton = new javax.swing.JButton();
         title = new javax.swing.JLabel();
         step = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(753, 480));
@@ -145,6 +146,8 @@ public class step1 extends javax.swing.JFrame {
         step.setFont(new java.awt.Font("Caladea", 1, 13)); // NOI18N
         step.setText("Step 1 of 3");
 
+        jLabel1.setText("CHoose your role to set the right permissions");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -165,6 +168,10 @@ public class step1 extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(roleLabel)
                 .addGap(292, 292, 292))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(239, 239, 239)
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -176,7 +183,9 @@ public class step1 extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(31, 31, 31)
                         .addComponent(step)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
+                .addGap(3, 3, 3)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addComponent(roleLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -227,6 +236,7 @@ public class step1 extends javax.swing.JFrame {
     private javax.swing.JButton auditorButton;
     private javax.swing.JButton cashierButton;
     private javax.swing.JTextField companyField;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel organizationLabel;
     private javax.swing.JPanel panel;
     private javax.swing.JPanel panel2;
