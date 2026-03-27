@@ -45,7 +45,7 @@ public class Login extends javax.swing.JFrame {
         UsernameFeild.setFont(new java.awt.Font("Caladea", 0, 18)); // NOI18N
         UsernameFeild.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         UsernameFeild.setText("Louis Andrew");
-        UsernameFeild.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        UsernameFeild.setBorder(null);
         UsernameFeild.addActionListener(this::UsernameFeildActionPerformed);
 
         UserNameLabel.setFont(new java.awt.Font("Caladea", 1, 24)); // NOI18N
@@ -58,7 +58,7 @@ public class Login extends javax.swing.JFrame {
 
         PasswordFeild.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         PasswordFeild.setText("louisandrew");
-        PasswordFeild.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        PasswordFeild.setBorder(null);
         PasswordFeild.addActionListener(this::PasswordFeildActionPerformed);
 
         SubmitButton.setFont(new java.awt.Font("Caladea", 1, 18)); // NOI18N

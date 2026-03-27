@@ -92,32 +92,33 @@ public class mainView extends javax.swing.JFrame {
         tableTitle = new javax.swing.JLabel();
         exportButton = new javax.swing.JButton();
         newInvoicePanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
-        jComboBox3 = new javax.swing.JComboBox<>();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jComboBox4 = new javax.swing.JComboBox<>();
-        jComboBox5 = new javax.swing.JComboBox<>();
-        jSeparator1 = new javax.swing.JSeparator();
-        jLabel7 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
+        customerLabel = new javax.swing.JLabel();
+        TINfield = new javax.swing.JTextField();
+        customerBox = new javax.swing.JComboBox<>();
+        customerTINlabel = new javax.swing.JLabel();
+        invoiceDateLabel = new javax.swing.JLabel();
+        dueDateLabel = new javax.swing.JLabel();
+        inoviceDateBox = new javax.swing.JComboBox<>();
+        dueDateBox = new javax.swing.JComboBox<>();
+        currencyLabel = new javax.swing.JLabel();
+        paymentTermsLabel = new javax.swing.JLabel();
+        currencyBox = new javax.swing.JComboBox<>();
+        paymentTermsBox = new javax.swing.JComboBox<>();
+        separator = new javax.swing.JSeparator();
+        tableHeadingLabel = new javax.swing.JLabel();
+        scrollPane2 = new javax.swing.JScrollPane();
+        invoiceTable2 = new javax.swing.JTable();
+        addLineButton = new javax.swing.JButton();
+        submitButton2 = new javax.swing.JButton();
+        draftButton = new javax.swing.JButton();
+        subtotalLabel = new javax.swing.JLabel();
+        subtotalValue = new javax.swing.JLabel();
+        VATLabel = new javax.swing.JLabel();
+        VATvalue = new javax.swing.JLabel();
+        grandTotalLabel = new javax.swing.JLabel();
+        grandTotalValue = new javax.swing.JLabel();
+        warningLabel = new javax.swing.JLabel();
+        customersPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -249,9 +250,6 @@ public class mainView extends javax.swing.JFrame {
 
         dashboardPanel.setBackground(new java.awt.Color(0, 0, 0));
         dashboardPanel.setForeground(new java.awt.Color(0, 0, 0));
-
-        dashBoard.setBackground(new java.awt.Color(255, 255, 255));
-        dashBoard.setForeground(new java.awt.Color(255, 255, 255));
 
         monthLabel.setText("This month");
 
@@ -579,7 +577,7 @@ public class mainView extends javax.swing.JFrame {
         );
         dashboardPanelLayout.setVerticalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 522, Short.MAX_VALUE)
+            .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 532, Short.MAX_VALUE)
         );
 
         invoicePanel.setForeground(new java.awt.Color(255, 255, 255));
@@ -655,42 +653,40 @@ public class mainView extends javax.swing.JFrame {
                     .addGroup(invoicePanelLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(exportButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 6, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, invoicePanelLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(tableTitle)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 403, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
-        jLabel1.setText("Customer");
+        customerLabel.setText("Customer");
 
-        jTextField1.setText("jTextField1");
+        customerBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        customerTINlabel.setText("Customer TIN");
 
-        jLabel2.setText("Customer TIN");
+        invoiceDateLabel.setText("Invoice date");
 
-        jLabel3.setText("Invoice date");
+        dueDateLabel.setText("Due date");
 
-        jLabel4.setText("Due date");
+        inoviceDateBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        dueDateBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        currencyLabel.setText("Currency");
 
-        jLabel5.setText("Currency");
+        paymentTermsLabel.setText("Payment terms");
 
-        jLabel6.setText("Payment terms");
+        currencyBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        paymentTermsBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jComboBox5.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        tableHeadingLabel.setText("Line items");
 
-        jLabel7.setText("Line items");
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        invoiceTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null}
             },
@@ -698,27 +694,27 @@ public class mainView extends javax.swing.JFrame {
                 "Product", "Quantity", "Unit price", "VAT %", "VAT amount"
             }
         ));
-        jScrollPane2.setViewportView(jTable1);
+        scrollPane2.setViewportView(invoiceTable2);
 
-        jButton1.setText("+ Add line item");
+        addLineButton.setText("+ Add line item");
 
-        jButton2.setText("Save & submit to URA");
+        submitButton2.setText("Save & submit to URA");
 
-        jButton3.setText("Save as draft");
+        draftButton.setText("Save as draft");
 
-        jLabel8.setText("Sub total");
+        subtotalLabel.setText("Sub total");
 
-        jLabel9.setText("00");
+        subtotalValue.setText("00");
 
-        jLabel10.setText("VAT(18%)");
+        VATLabel.setText("VAT(18%)");
 
-        jLabel11.setText("00");
+        VATvalue.setText("00");
 
-        jLabel12.setText("Grand total");
+        grandTotalLabel.setText("Grand total");
 
-        jLabel13.setText("00");
+        grandTotalValue.setText("00");
 
-        jLabel14.setText("All required fields validated -ready to submit to URA");
+        warningLabel.setText("All required fields validated -ready to submit to URA");
 
         javax.swing.GroupLayout newInvoicePanelLayout = new javax.swing.GroupLayout(newInvoicePanel);
         newInvoicePanel.setLayout(newInvoicePanelLayout);
@@ -729,123 +725,140 @@ public class mainView extends javax.swing.JFrame {
                     .addGroup(newInvoicePanelLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane2)
+                            .addComponent(scrollPane2)
                             .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                .addComponent(jLabel7)
+                                .addComponent(tableHeadingLabel)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(addLineButton, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel1)
-                            .addComponent(jComboBox1, 0, 180, Short.MAX_VALUE)
-                            .addComponent(jLabel3)
-                            .addComponent(jComboBox2, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel5)
-                            .addComponent(jComboBox4, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(customerLabel)
+                            .addComponent(customerBox, 0, 180, Short.MAX_VALUE)
+                            .addComponent(invoiceDateLabel)
+                            .addComponent(inoviceDateBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(currencyLabel)
+                            .addComponent(currencyBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel6)
-                                    .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(paymentTermsLabel)
+                                    .addComponent(paymentTermsBox, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel4)
-                                    .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jLabel2))
-                            .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(dueDateLabel)
+                                    .addComponent(dueDateBox, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(customerTINlabel))
+                            .addComponent(TINfield, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(newInvoicePanelLayout.createSequentialGroup()
                         .addGap(22, 22, 22)
-                        .addComponent(jSeparator1))
+                        .addComponent(separator))
                     .addGroup(newInvoicePanelLayout.createSequentialGroup()
                         .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                .addGap(113, 113, 113)
-                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(101, 101, 101)
+                                .addComponent(draftButton, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(submitButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                .addGap(43, 43, 43)
                                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel8)
                                     .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                        .addGap(17, 17, 17)
-                                        .addComponent(jLabel9)))
-                                .addGap(89, 89, 89)
+                                        .addGap(77, 77, 77)
+                                        .addComponent(subtotalValue))
+                                    .addGroup(newInvoicePanelLayout.createSequentialGroup()
+                                        .addGap(62, 62, 62)
+                                        .addComponent(subtotalLabel)))
                                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel10)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
-                                        .addComponent(jLabel11)
-                                        .addGap(24, 24, 24)))
+                                    .addGroup(newInvoicePanelLayout.createSequentialGroup()
+                                        .addGap(70, 70, 70)
+                                        .addComponent(VATLabel))
+                                    .addGroup(newInvoicePanelLayout.createSequentialGroup()
+                                        .addGap(91, 91, 91)
+                                        .addComponent(VATvalue)))
                                 .addGap(97, 97, 97)
                                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel12)
+                                    .addComponent(grandTotalLabel)
                                     .addGroup(newInvoicePanelLayout.createSequentialGroup()
                                         .addGap(28, 28, 28)
-                                        .addComponent(jLabel13))))
-                            .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                .addGap(39, 39, 39)
-                                .addComponent(jLabel14)))
+                                        .addComponent(grandTotalValue)))))
                         .addGap(49, 85, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(newInvoicePanelLayout.createSequentialGroup()
+                .addGap(117, 117, 117)
+                .addComponent(warningLabel)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         newInvoicePanelLayout.setVerticalGroup(
             newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(newInvoicePanelLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(jLabel2))
+                    .addComponent(customerLabel)
+                    .addComponent(customerTINlabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(customerBox, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TINfield, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(invoiceDateLabel)
+                    .addComponent(dueDateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-                    .addComponent(jComboBox3))
+                    .addComponent(inoviceDateBox, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                    .addComponent(dueDateBox))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel6))
+                    .addComponent(currencyLabel)
+                    .addComponent(paymentTermsLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jComboBox4, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-                    .addComponent(jComboBox5))
+                    .addComponent(currencyBox, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                    .addComponent(paymentTermsBox))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
+                .addComponent(separator, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(tableHeadingLabel)
+                    .addComponent(addLineButton, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(8, 8, 8)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel10)
-                    .addComponent(jLabel12))
+                .addComponent(scrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9)
-                    .addComponent(jLabel11)
-                    .addComponent(jLabel13))
-                .addGap(26, 26, 26)
-                .addComponent(jLabel14)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
-                .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(17, 17, 17))
+                .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(newInvoicePanelLayout.createSequentialGroup()
+                        .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(VATLabel)
+                            .addComponent(grandTotalLabel))
+                        .addGap(15, 15, 15)
+                        .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(grandTotalValue)
+                            .addComponent(VATvalue)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
+                        .addComponent(subtotalLabel)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(subtotalValue)
+                        .addGap(21, 21, 21)))
+                .addComponent(warningLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(draftButton, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(submitButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
+
+        javax.swing.GroupLayout customersPanelLayout = new javax.swing.GroupLayout(customersPanel);
+        customersPanel.setLayout(customersPanelLayout);
+        customersPanelLayout.setHorizontalGroup(
+            customersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 585, Short.MAX_VALUE)
+        );
+        customersPanelLayout.setVerticalGroup(
+            customersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 532, Short.MAX_VALUE)
         );
 
         layeredPane.setLayer(dashboardPanel, javax.swing.JLayeredPane.DEFAULT_LAYER);
-        layeredPane.setLayer(invoicePanel, javax.swing.JLayeredPane.PALETTE_LAYER);
+        layeredPane.setLayer(invoicePanel, javax.swing.JLayeredPane.DEFAULT_LAYER);
         layeredPane.setLayer(newInvoicePanel, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        layeredPane.setLayer(customersPanel, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
         javax.swing.GroupLayout layeredPaneLayout = new javax.swing.GroupLayout(layeredPane);
         layeredPane.setLayout(layeredPaneLayout);
@@ -865,6 +878,11 @@ public class mainView extends javax.swing.JFrame {
                     .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(newInvoicePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addContainerGap()))
+            .addGroup(layeredPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layeredPaneLayout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(customersPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addContainerGap()))
         );
         layeredPaneLayout.setVerticalGroup(
             layeredPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -881,6 +899,11 @@ public class mainView extends javax.swing.JFrame {
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layeredPaneLayout.createSequentialGroup()
                     .addContainerGap()
                     .addComponent(newInvoicePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addContainerGap()))
+            .addGroup(layeredPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layeredPaneLayout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(customersPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addContainerGap()))
         );
 
@@ -984,57 +1007,49 @@ public class mainView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JSeparator Separator1;
+    private javax.swing.JTextField TINfield;
+    private javax.swing.JLabel VATLabel;
     private javax.swing.JButton VATbutton;
     private javax.swing.JLabel VATlabel;
     private javax.swing.JLabel VATstatusLabel;
+    private javax.swing.JLabel VATvalue;
+    private javax.swing.JButton addLineButton;
     private javax.swing.JTable allInvoiceTable;
     private javax.swing.JLabel amountLabel;
     private javax.swing.JLabel amountLabel2;
     private javax.swing.JLabel amountLabel3;
     private javax.swing.JLabel comparisonLabel;
     private javax.swing.JLabel countLabel;
+    private javax.swing.JComboBox<String> currencyBox;
+    private javax.swing.JLabel currencyLabel;
+    private javax.swing.JComboBox<String> customerBox;
+    private javax.swing.JLabel customerLabel;
+    private javax.swing.JLabel customerTINlabel;
     private javax.swing.JButton customersButton;
+    private javax.swing.JPanel customersPanel;
     private javax.swing.JPanel dashBoard;
     private javax.swing.JButton dashBoardButton;
     private javax.swing.JPanel dashboardPanel;
     private javax.swing.JLabel dataLabel;
     private javax.swing.JPanel dataPanel;
+    private javax.swing.JButton draftButton;
+    private javax.swing.JComboBox<String> dueDateBox;
+    private javax.swing.JLabel dueDateLabel;
     private javax.swing.JButton exportButton;
+    private javax.swing.JLabel grandTotalLabel;
+    private javax.swing.JLabel grandTotalValue;
     private javax.swing.JPanel graphView;
+    private javax.swing.JComboBox<String> inoviceDateBox;
     private javax.swing.JButton invoiceButton;
+    private javax.swing.JLabel invoiceDateLabel;
     private javax.swing.JPanel invoicePanel;
     private javax.swing.JTable invoiceTable;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JComboBox<String> jComboBox3;
-    private javax.swing.JComboBox<String> jComboBox4;
-    private javax.swing.JComboBox<String> jComboBox5;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
+    private javax.swing.JTable invoiceTable2;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator5;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JLayeredPane layeredPane;
     private javax.swing.JLabel mainLabel;
     private javax.swing.JPanel mainPanel;
@@ -1049,6 +1064,8 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JButton newInvoice;
     private javax.swing.JButton newInvoiceButton;
     private javax.swing.JPanel newInvoicePanel;
+    private javax.swing.JComboBox<String> paymentTermsBox;
+    private javax.swing.JLabel paymentTermsLabel;
     private javax.swing.JLabel pendingLabel;
     private javax.swing.JButton productsButton;
     private javax.swing.JLabel rateLabel;
@@ -1056,7 +1073,9 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JLabel reportsLabel;
     private javax.swing.JPanel reportsPanel;
     private javax.swing.JScrollPane scrollPane;
+    private javax.swing.JScrollPane scrollPane2;
     private javax.swing.JTextField searchBar;
+    private javax.swing.JSeparator separator;
     private javax.swing.JSeparator separator2;
     private javax.swing.JSeparator separator3;
     private javax.swing.JSeparator separator4;
@@ -1064,7 +1083,11 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> statusComboBox;
     private javax.swing.JLabel submissionStatus;
     private javax.swing.JButton submitButton;
+    private javax.swing.JButton submitButton2;
     private javax.swing.JLabel submittedLabel;
+    private javax.swing.JLabel subtotalLabel;
+    private javax.swing.JLabel subtotalValue;
+    private javax.swing.JLabel tableHeadingLabel;
     private javax.swing.JLabel tableTitle;
     private javax.swing.JLabel timeLabel;
     private javax.swing.JPanel view1;
@@ -1073,5 +1096,6 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JPanel view4;
     private javax.swing.JPanel view5;
     private javax.swing.JPanel view6;
+    private javax.swing.JLabel warningLabel;
     // End of variables declaration//GEN-END:variables
 }
