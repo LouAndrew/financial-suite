@@ -107,14 +107,14 @@ public class Register extends javax.swing.JFrame {
         step.setFont(new java.awt.Font("Caladea", 1, 13)); // NOI18N
         step.setText("Step 1 of 3");
 
-        adminButton.setText("jButton1");
+        adminButton.setText("Admin");
 
-        cashierButton.setText("jButton1");
+        cashierButton.setText("Cashier");
 
-        auditorButton.setText("jButton1");
+        auditorButton.setText("Auditor");
         auditorButton.addActionListener(this::auditorButtonActionPerformed);
 
-        accountantButton.setText("jButton1");
+        accountantButton.setText("Accountant");
 
         javax.swing.GroupLayout rolePanelLayout = new javax.swing.GroupLayout(rolePanel);
         rolePanel.setLayout(rolePanelLayout);

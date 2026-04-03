@@ -260,17 +260,17 @@
               <SubComponents>
                 <Component class="javax.swing.JButton" name="adminButton">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="jButton1"/>
+                    <Property name="text" type="java.lang.String" value="Admin"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JButton" name="cashierButton">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="jButton1"/>
+                    <Property name="text" type="java.lang.String" value="Cashier"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JButton" name="auditorButton">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="jButton1"/>
+                    <Property name="text" type="java.lang.String" value="Auditor"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="auditorButtonActionPerformed"/>
@@ -278,7 +278,7 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="accountantButton">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="jButton1"/>
+                    <Property name="text" type="java.lang.String" value="Accountant"/>
                   </Properties>
                 </Component>
               </SubComponents>

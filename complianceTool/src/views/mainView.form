@@ -160,6 +160,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="New invoice"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="newInvoiceButtonActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="mainLabel">
           <Properties>
@@ -272,11 +275,17 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="VAT reports"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="VATbuttonActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="submitButton">
           <Properties>
             <Property name="text" type="java.lang.String" value="Submit queue"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="submitButtonActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="reportsLabel">
           <Properties>
@@ -291,6 +300,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Settings"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="settingsButtonActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JSeparator" name="separator4">
     </Component>
@@ -1608,7 +1620,7 @@
                       <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
-                              <Component id="tableHeading3" min="-2" pref="75" max="-2" attributes="0"/>
+                              <Component id="tableHeading3" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
                               <Component id="addCustomerButton3" min="-2" pref="157" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
@@ -1639,7 +1651,7 @@
           <SubComponents>
             <Component class="javax.swing.JButton" name="addCustomerButton3">
               <Properties>
-                <Property name="text" type="java.lang.String" value="+ Add Customer"/>
+                <Property name="text" type="java.lang.String" value="+ Add Product"/>
               </Properties>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollPane4">
@@ -1698,7 +1710,7 @@
             </Container>
             <Component class="javax.swing.JLabel" name="tableHeading3">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Customers"/>
+                <Property name="text" type="java.lang.String" value="Products &amp; Services"/>
               </Properties>
             </Component>
           </SubComponents>

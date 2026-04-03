@@ -148,7 +148,9 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_setupButtonActionPerformed
 
     private void SubmitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitButtonActionPerformed
-        // TODO add your handling code here:
+        mainView mv = new mainView();
+        mv.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_SubmitButtonActionPerformed
 
     private void UsernameFeildActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsernameFeildActionPerformed

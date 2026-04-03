@@ -4,6 +4,10 @@
  */
 package views;
 
+import java.util.HashMap;
+import java.util.Map;
+import javax.swing.JPanel;
+
 /**
  *
  * @author loui
@@ -182,6 +186,7 @@ public class mainView extends javax.swing.JFrame {
         invoiceButton.addActionListener(this::invoiceButtonActionPerformed);
 
         newInvoiceButton.setText("New invoice");
+        newInvoiceButton.addActionListener(this::newInvoiceButtonActionPerformed);
 
         mainLabel.setText("Main");
 
@@ -254,8 +259,10 @@ public class mainView extends javax.swing.JFrame {
         );
 
         VATbutton.setText("VAT reports");
+        VATbutton.addActionListener(this::VATbuttonActionPerformed);
 
         submitButton.setText("Submit queue");
+        submitButton.addActionListener(this::submitButtonActionPerformed);
 
         reportsLabel.setText("Reports");
 
@@ -286,6 +293,7 @@ public class mainView extends javax.swing.JFrame {
         );
 
         settingsButton.setText("Settings");
+        settingsButton.addActionListener(this::settingsButtonActionPerformed);
 
         layeredPane.setBackground(new java.awt.Color(0, 0, 0));
         layeredPane.setForeground(new java.awt.Color(0, 0, 0));
@@ -937,7 +945,7 @@ public class mainView extends javax.swing.JFrame {
                 .addGap(21, 21, 21))
         );
 
-        addCustomerButton3.setText("+ Add Customer");
+        addCustomerButton3.setText("+ Add Product");
 
         customerTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -960,7 +968,7 @@ public class mainView extends javax.swing.JFrame {
         });
         scrollPane4.setViewportView(customerTable1);
 
-        tableHeading3.setText("Customers");
+        tableHeading3.setText("Products & Services");
 
         javax.swing.GroupLayout productsPanelLayout = new javax.swing.GroupLayout(productsPanel);
         productsPanel.setLayout(productsPanelLayout);
@@ -970,7 +978,7 @@ public class mainView extends javax.swing.JFrame {
                 .addGap(16, 16, 16)
                 .addGroup(productsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(productsPanelLayout.createSequentialGroup()
-                        .addComponent(tableHeading3, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(tableHeading3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(addCustomerButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(15, 15, 15))
@@ -1443,19 +1451,22 @@ public class mainView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void invoiceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_invoiceButtonActionPerformed
-        // TODO add your handling code here:
+       togglePanel("invoice");
     }//GEN-LAST:event_invoiceButtonActionPerformed
 
     private void customersButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customersButtonActionPerformed
-        // TODO add your handling code here:
+       togglePanel("customers");
     }//GEN-LAST:event_customersButtonActionPerformed
 
     private void dashBoardButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashBoardButtonActionPerformed
-        // TODO add your handling code here:
+        togglePanel("dashboard");
+        /*layeredPane.setLayer(invoicePanel, 0);
+        invoicePanel.setVisible(true);
+        dashboardPanel.setVisible(false);*/
     }//GEN-LAST:event_dashBoardButtonActionPerformed
 
     private void productsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productsButtonActionPerformed
-        // TODO add your handling code here:
+        togglePanel("products");
     }//GEN-LAST:event_productsButtonActionPerformed
 
     private void certificateFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_certificateFieldActionPerformed
@@ -1467,9 +1478,44 @@ public class mainView extends javax.swing.JFrame {
     }//GEN-LAST:event_APIEndpointFieldActionPerformed
 
     private void invoicePrefixFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_invoicePrefixFieldActionPerformed
-        // TODO add your handling code here:
+        //togglePanel();
     }//GEN-LAST:event_invoicePrefixFieldActionPerformed
 
+    private void newInvoiceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newInvoiceButtonActionPerformed
+        togglePanel("newinvoice");
+    }//GEN-LAST:event_newInvoiceButtonActionPerformed
+
+    private void VATbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VATbuttonActionPerformed
+        togglePanel("vatreports");
+    }//GEN-LAST:event_VATbuttonActionPerformed
+
+    private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
+        togglePanel("submitqueue");
+    }//GEN-LAST:event_submitButtonActionPerformed
+
+    private void settingsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_settingsButtonActionPerformed
+        togglePanel("settings");
+    }//GEN-LAST:event_settingsButtonActionPerformed
+
+    private void togglePanel(String board){
+        Map<String, JPanel> panel = new HashMap<> (){{
+            put("dashboard",dashboardPanel);
+            put("invoice",invoicePanel);
+            put("newinvoice",newInvoicePanel);
+            put("customers",customersPanel);
+            put("products",productsPanel);
+            put("vatreports",VATreportsPanel);
+            put("submitqueue",submitQueuePanel);
+            put("settings",settingsPanel);
+        }};
+        for (String key : panel.keySet()){
+            if(!key.equals(board)){
+                panel.get(key).setVisible(false);
+            }else{
+                panel.get(key).setVisible(true);
+            }
+        }
+    }
     /**
      * @param args the command line arguments
      */
