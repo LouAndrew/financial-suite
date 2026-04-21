@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
  *
  * @author loui
  */
+
 public class Login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
@@ -17,7 +18,9 @@ public class Login extends javax.swing.JFrame {
     /**
      * Creates new form Login
      */
+    
     public Login() {
+        setLocation(100,100);
         initComponents();
     }
 
@@ -53,7 +56,6 @@ public class Login extends javax.swing.JFrame {
                 UsernameFeildMouseClicked(evt);
             }
         });
-        UsernameFeild.addActionListener(this::UsernameFeildActionPerformed);
 
         UserNameLabel.setFont(new java.awt.Font("Caladea", 1, 24)); // NOI18N
         UserNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -71,7 +73,6 @@ public class Login extends javax.swing.JFrame {
                 PasswordFeildMouseClicked(evt);
             }
         });
-        PasswordFeild.addActionListener(this::PasswordFeildActionPerformed);
 
         SubmitButton.setFont(new java.awt.Font("Caladea", 1, 18)); // NOI18N
         SubmitButton.setText("Sign in");
@@ -153,7 +154,8 @@ public class Login extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+ 
+   
     private void setupButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_setupButtonActionPerformed
         
         Register rg = new Register();
@@ -162,22 +164,14 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_setupButtonActionPerformed
 
     private void SubmitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitButtonActionPerformed
-        if (true){
+        if (ValidateUsernameField() && ValidatePasswordField()){
             mainView mv = new mainView();
             mv.setVisible(true);
             this.dispose();
         }else{
-            JOptionPane.showMessageDialog(this, "Login failed","Empty Fields",JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Empty fields","Login failed",JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_SubmitButtonActionPerformed
-
-    private void UsernameFeildActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsernameFeildActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_UsernameFeildActionPerformed
-
-    private void PasswordFeildActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFeildActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_PasswordFeildActionPerformed
 
     private void PasswordFeildMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PasswordFeildMouseClicked
         PasswordFeild.setText(null);
@@ -186,6 +180,12 @@ public class Login extends javax.swing.JFrame {
     private void UsernameFeildMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UsernameFeildMouseClicked
         UsernameFeild.setText("");
     }//GEN-LAST:event_UsernameFeildMouseClicked
+    private boolean ValidateUsernameField(){
+        return UsernameFeild.getText().matches("");
+    }
+    private boolean ValidatePasswordField(){
+        return PasswordFeild.getPassword().equals("");
+    }
     /**
      * @param args the command line arguments
      */

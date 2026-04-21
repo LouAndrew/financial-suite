@@ -114,7 +114,6 @@
           </Properties>
           <Events>
             <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="UsernameFeildMouseClicked"/>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="UsernameFeildActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="UserNameLabel">
@@ -145,7 +144,6 @@
           </Properties>
           <Events>
             <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="PasswordFeildMouseClicked"/>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PasswordFeildActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JButton" name="SubmitButton">

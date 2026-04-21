@@ -6,6 +6,7 @@ package views;
 
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -15,11 +16,11 @@ import javax.swing.JPanel;
 public class Register extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Register.class.getName());
-
     /**
      * Creates new form Registers
      */
     public Register() {
+        setLocation(100,100);
         initComponents();
         toggleWindow("step1");
     }
@@ -502,7 +503,13 @@ public class Register extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
-       toggleWindow("step2");
+       String fields[] = {userNameField.getText(), companyField.getText()};
+        if(AreFieldsFull(fields)){
+           toggleWindow("step2");
+       }else{
+            JOptionPane.showMessageDialog(this,"Fields Empty","Error",JOptionPane.ERROR_MESSAGE);
+       }
+        
     }//GEN-LAST:event_submitButtonActionPerformed
 
     private void auditorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_auditorButtonActionPerformed
@@ -510,13 +517,23 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_auditorButtonActionPerformed
 
     private void continueButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_continueButtonActionPerformed
-        toggleWindow("step3");
+        String[] fields = {TINfield.getText(), businessNameField.getText(), VATfield.getText(), addressField.getText(), phoneField.getText(), emailField.getText()};
+        if (AreFieldsFull(fields)){
+           toggleWindow("step3"); 
+        }else{
+            JOptionPane.showMessageDialog(this,"Fields empty","Error",JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_continueButtonActionPerformed
 
     private void createButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createButtonActionPerformed
-        mainView mv = new mainView();
-        mv.setVisible(true);
-        this.dispose();
+        final String fields[] = {passwordField.getText(), confirmField.getText()};
+        if (AreFieldsFull(fields)){
+            mainView mv = new mainView();
+            mv.setVisible(true);
+            this.dispose();
+        }else{
+            JOptionPane.showMessageDialog(this,"Fields empty","Error",JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_createButtonActionPerformed
 
     private void emailFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emailFieldActionPerformed
@@ -553,6 +570,21 @@ public class Register extends javax.swing.JFrame {
                 panel.get(key).setVisible(true);
             }
         }
+    }
+    private boolean ValidateUserNameField(){
+        return userNameField.getText().matches("");
+    }
+    private boolean ValidateCompanyField(){
+        return companyField.getText().matches("");
+    }
+    private boolean AreFieldsFull(String arr[]){
+        
+        for (String a : arr){
+            if (a.isEmpty()){
+                return false;
+            }
+        }
+        return true;
     }
     /**
      * @param args the command line arguments

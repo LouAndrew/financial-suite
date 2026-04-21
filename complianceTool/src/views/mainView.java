@@ -22,6 +22,7 @@ public class mainView extends javax.swing.JFrame {
      * Creates new form mainView
      */
     public mainView() {
+        setLocation(100,100);
         initComponents();
         togglePanel("dashboard");
         displayValueToTable(invoiceTable);
