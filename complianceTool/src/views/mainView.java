@@ -9,7 +9,6 @@ import java.util.Map;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
-import com.formdev.flatlaf.FlatLightLaf;
 /**
  *
  * @author loui
@@ -1567,19 +1566,6 @@ public class mainView extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        try {
-           // This is the only line you need for the theme
-           FlatLightLaf.setup();
-           } catch( Exception ex ) {
-           System.err.println( "Failed to initialize LaF" );
-        }
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {
-           new Login().setVisible(true);
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField APIEndpointField;

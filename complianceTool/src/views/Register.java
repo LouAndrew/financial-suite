@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import com.formdev.flatlaf.FlatLightLaf;
 
 /**
  *
@@ -628,19 +627,6 @@ public class Register extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        try {
-           // This is the only line you need for the theme
-           FlatLightLaf.setup();
-           } catch( Exception ex ) {
-           System.err.println( "Failed to initialize LaF" );
-        }
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {
-           new Login().setVisible(true);
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField TINfield;
