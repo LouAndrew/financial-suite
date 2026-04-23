@@ -164,7 +164,7 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_setupButtonActionPerformed
 
     private void SubmitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitButtonActionPerformed
-        if (ValidateUsernameField() && ValidatePasswordField()){
+        if (ValidateUsernameField()){
             mainView mv = new mainView();
             mv.setVisible(true);
             this.dispose();
@@ -174,7 +174,7 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_SubmitButtonActionPerformed
 
     private void PasswordFeildMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PasswordFeildMouseClicked
-        PasswordFeild.setText(null);
+        PasswordFeild.setText("");
     }//GEN-LAST:event_PasswordFeildMouseClicked
 
     private void UsernameFeildMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UsernameFeildMouseClicked

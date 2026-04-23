@@ -19,7 +19,10 @@ public class Register extends javax.swing.JFrame {
     /**
      * Creates new form Registers
      */
+    private String roles[];
+    private String userRole = "";
     public Register() {
+        this.roles = new String[]{"Admin","Cashier","Auditor","Accountant"};
         setLocation(100,100);
         initComponents();
         toggleWindow("step1");
@@ -113,13 +116,16 @@ public class Register extends javax.swing.JFrame {
         step.setText("Step 1 of 3");
 
         adminButton.setText("Admin");
+        adminButton.addActionListener(this::adminButtonActionPerformed);
 
         cashierButton.setText("Cashier");
+        cashierButton.addActionListener(this::cashierButtonActionPerformed);
 
         auditorButton.setText("Auditor");
         auditorButton.addActionListener(this::auditorButtonActionPerformed);
 
         accountantButton.setText("Accountant");
+        accountantButton.addActionListener(this::accountantButtonActionPerformed);
 
         javax.swing.GroupLayout rolePanelLayout = new javax.swing.GroupLayout(rolePanel);
         rolePanel.setLayout(rolePanelLayout);
@@ -255,13 +261,11 @@ public class Register extends javax.swing.JFrame {
         emailLabel.setText("Business email");
 
         emailField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        emailField.addActionListener(this::emailFieldActionPerformed);
 
         TINlabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         TINlabel.setText("Business TIN");
 
         TINfield.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        TINfield.addActionListener(this::TINfieldActionPerformed);
 
         VATlabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         VATlabel.setText("VAT Registration");
@@ -503,7 +507,7 @@ public class Register extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
-       String fields[] = {userNameField.getText(), companyField.getText()};
+       String fields[] = {userNameField.getText(), companyField.getText(),getUserRole()};
         if(AreFieldsFull(fields)){
            toggleWindow("step2");
        }else{
@@ -511,10 +515,6 @@ public class Register extends javax.swing.JFrame {
        }
         
     }//GEN-LAST:event_submitButtonActionPerformed
-
-    private void auditorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_auditorButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_auditorButtonActionPerformed
 
     private void continueButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_continueButtonActionPerformed
         String[] fields = {TINfield.getText(), businessNameField.getText(), VATfield.getText(), addressField.getText(), phoneField.getText(), emailField.getText()};
@@ -526,7 +526,7 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_continueButtonActionPerformed
 
     private void createButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createButtonActionPerformed
-        final String fields[] = {passwordField.getText(), confirmField.getText()};
+        final String fields[] = {passwordField.getText(), confirmField.getText(),getUserRole()};
         if (AreFieldsFull(fields)){
             mainView mv = new mainView();
             mv.setVisible(true);
@@ -536,14 +536,35 @@ public class Register extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_createButtonActionPerformed
 
-    private void emailFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emailFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_emailFieldActionPerformed
-
-    private void TINfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TINfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TINfieldActionPerformed
-
+    private boolean doPasswordsMatch(){
+        if(passwordField.getText() == confirmField.getText()){
+            return true;
+        }else{
+           return false; 
+        }
+    }
+    private boolean isPasswordLong(){
+        if(passwordField.getText().length() >= 8){
+            return true;
+        }else{
+            return false;
+        }
+    }
+    private boolean PasswordContainsChar(){
+        String characters[] = {};
+        for (String cha : characters){
+           if (passwordField.getText().contains(cha)){
+               return true;
+           } 
+        }
+        return false;
+    }
+    private boolean PasswordContainsNum(){
+        return false;
+    }
+    private boolean PasswordContainsUpperLower(){
+        return false;
+    }
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
         toggleWindow("step1");
     }//GEN-LAST:event_backButtonActionPerformed
@@ -557,6 +578,22 @@ public class Register extends javax.swing.JFrame {
         lg.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backButton3ActionPerformed
+
+    private void adminButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_adminButtonActionPerformed
+        setUserRole(roles[0]);
+    }//GEN-LAST:event_adminButtonActionPerformed
+
+    private void accountantButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_accountantButtonActionPerformed
+        setUserRole(roles[3]);
+    }//GEN-LAST:event_accountantButtonActionPerformed
+
+    private void cashierButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashierButtonActionPerformed
+        setUserRole(roles[1]);
+    }//GEN-LAST:event_cashierButtonActionPerformed
+
+    private void auditorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_auditorButtonActionPerformed
+        setUserRole(roles[2]);
+    }//GEN-LAST:event_auditorButtonActionPerformed
     private void toggleWindow(String board){
         Map<String, JPanel> panel = new HashMap<>(){{
            put("step1",register1);
@@ -571,12 +608,6 @@ public class Register extends javax.swing.JFrame {
             }
         }
     }
-    private boolean ValidateUserNameField(){
-        return userNameField.getText().matches("");
-    }
-    private boolean ValidateCompanyField(){
-        return companyField.getText().matches("");
-    }
     private boolean AreFieldsFull(String arr[]){
         
         for (String a : arr){
@@ -585,6 +616,13 @@ public class Register extends javax.swing.JFrame {
             }
         }
         return true;
+    }
+    private void setUserRole(String SelectedRole){
+        this.userRole = SelectedRole;
+    }
+    
+    private String getUserRole(){
+        return this.userRole;
     }
     /**
      * @param args the command line arguments

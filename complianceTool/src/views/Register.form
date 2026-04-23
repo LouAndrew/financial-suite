@@ -270,11 +270,17 @@
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Admin"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="adminButtonActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="cashierButton">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Cashier"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cashierButtonActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="auditorButton">
                   <Properties>
@@ -288,6 +294,9 @@
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Accountant"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="accountantButtonActionPerformed"/>
+                  </Events>
                 </Component>
               </SubComponents>
             </Container>
@@ -502,9 +511,6 @@
                   <Font name="Liberation Sans" size="20" style="1"/>
                 </Property>
               </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="emailFieldActionPerformed"/>
-              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="TINlabel">
               <Properties>
@@ -520,9 +526,6 @@
                   <Font name="Liberation Sans" size="20" style="1"/>
                 </Property>
               </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="TINfieldActionPerformed"/>
-              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="VATlabel">
               <Properties>
