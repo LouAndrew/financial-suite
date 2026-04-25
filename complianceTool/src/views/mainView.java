@@ -306,6 +306,8 @@ public class mainView extends javax.swing.JFrame {
         dashboardPanel.setBackground(new java.awt.Color(0, 0, 0));
         dashboardPanel.setForeground(new java.awt.Color(0, 0, 0));
 
+        scrollPane.setBorder(null);
+
         monthLabel.setText("This month");
 
         countLabel.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
