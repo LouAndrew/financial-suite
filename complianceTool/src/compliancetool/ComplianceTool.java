@@ -27,8 +27,6 @@ public class ComplianceTool {
         java.awt.EventQueue.invokeLater(() -> {
            new Login().setVisible(true);
         });
-        Login lg = new Login();
-        lg.setVisible(true);
     }
     
 }
