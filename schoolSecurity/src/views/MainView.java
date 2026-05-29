@@ -4,6 +4,10 @@
  */
 package views;
 
+import java.util.HashMap;
+import java.util.Map;
+import javax.swing.JPanel;
+
 /**
  *
  * @author louis
@@ -16,7 +20,9 @@ public class MainView extends javax.swing.JFrame {
      * Creates new form DashBoard
      */
     public MainView() {
+        setLocation(100,100);
         initComponents();
+        togglePanel("dashboard");
     }
 
     /**
@@ -115,24 +121,31 @@ public class MainView extends javax.swing.JFrame {
 
         DashBoardButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         DashBoardButton.setText("DashBoard");
+        DashBoardButton.addActionListener(this::DashBoardButtonActionPerformed);
 
         ScanVisitorButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         ScanVisitorButton.setText("Scan Visitor");
+        ScanVisitorButton.addActionListener(this::ScanVisitorButtonActionPerformed);
 
         EntryLogButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         EntryLogButton.setText("Entry Log");
+        EntryLogButton.addActionListener(this::EntryLogButtonActionPerformed);
 
         StudentsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         StudentsButton.setText("Students");
+        StudentsButton.addActionListener(this::StudentsButtonActionPerformed);
 
         ParentsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         ParentsButton.setText("Parents");
+        ParentsButton.addActionListener(this::ParentsButtonActionPerformed);
 
         AlertsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         AlertsButton.setText("Alerts");
+        AlertsButton.addActionListener(this::AlertsButtonActionPerformed);
 
         SettingsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         SettingsButton.setText("Settings");
+        SettingsButton.addActionListener(this::SettingsButtonActionPerformed);
 
         javax.swing.GroupLayout NavBarLayout = new javax.swing.GroupLayout(NavBar);
         NavBar.setLayout(NavBarLayout);
@@ -1001,31 +1014,54 @@ public class MainView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jCheckBox4ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
+    private void DashBoardButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DashBoardButtonActionPerformed
+        togglePanel("dashboard");
+    }//GEN-LAST:event_DashBoardButtonActionPerformed
+
+    private void ScanVisitorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ScanVisitorButtonActionPerformed
+        togglePanel("scanvisitor");
+    }//GEN-LAST:event_ScanVisitorButtonActionPerformed
+
+    private void EntryLogButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EntryLogButtonActionPerformed
+        togglePanel("entrylog");
+    }//GEN-LAST:event_EntryLogButtonActionPerformed
+
+    private void StudentsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StudentsButtonActionPerformed
+        togglePanel("students");
+    }//GEN-LAST:event_StudentsButtonActionPerformed
+
+    private void ParentsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ParentsButtonActionPerformed
+        togglePanel("parents");
+    }//GEN-LAST:event_ParentsButtonActionPerformed
+
+    private void AlertsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AlertsButtonActionPerformed
+        togglePanel("security");
+    }//GEN-LAST:event_AlertsButtonActionPerformed
+
+    private void SettingsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SettingsButtonActionPerformed
+        togglePanel("settings");
+    }//GEN-LAST:event_SettingsButtonActionPerformed
+ 
+    
+    private void togglePanel(String board){
+        Map<String, JPanel> panel = new HashMap<> (){{
+            put("dashboard",DashboardPanel);
+            put("scanvisitor",ScanVisitorPanel);
+            put("entrylog",EntryLogPanel);
+            put("students",StudentsPanel);
+            put("parents",ParentsPanel);
+            put("security",SecurityPanel);
+            put("settings",SettingsPanel);
+        }};
+        for (String key : panel.keySet()){
+            if(!key.equals(board)){
+                panel.get(key).setVisible(false);
+            }else{
+                panel.get(key).setVisible(true);
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainView().setVisible(true));
     }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AlertsButton;
     private javax.swing.JButton DashBoardButton;

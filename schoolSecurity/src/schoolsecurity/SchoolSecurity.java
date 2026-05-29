@@ -5,7 +5,7 @@
 package schoolsecurity;
 
 import com.formdev.flatlaf.FlatDarkLaf;
-import views.login;
+import views.MainView;
 
 /**
  *
@@ -26,7 +26,7 @@ public class SchoolSecurity {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
-           new login().setVisible(true);
+           new MainView().setVisible(true);
         });
     }
 
