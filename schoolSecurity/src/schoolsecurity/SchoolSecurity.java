@@ -5,6 +5,7 @@
 package schoolsecurity;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import javax.swing.UIManager;
 import views.MainView;
 
 /**
@@ -18,10 +19,15 @@ public class SchoolSecurity {
      */
     public static void main(String args[]) {
          try {
-           // This is the only line you need for the theme
-           FlatDarkLaf.setup();
+             UIManager.put("Button.arc", 12);
+             UIManager.put("Component.arc", 12);       // Controls TextFields, ComboBoxes, Spinne
+             UIManager.put("CheckBox.arc", 12);// Subtle rounding for checkboxes
+             UIManager.put("TextComponent.arc", 12);
+             UIManager.put("ScrollPane",12);
+             UIManager.put("Popup.dropShadowBorder", true);
+             FlatDarkLaf.setup();
            } catch( Exception ex ) {
-           System.err.println( "Failed to initialize LaF" );
+             System.err.println( "Failed to initialize LaF" );
         }
 
         /* Create and display the form */

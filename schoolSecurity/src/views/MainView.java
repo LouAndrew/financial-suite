@@ -311,6 +311,8 @@ public class MainView extends javax.swing.JFrame {
                 .addContainerGap(16, Short.MAX_VALUE))
         );
 
+        jScrollPane2.setBorder(null);
+
         jLabel11.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jLabel11.setText("RECENT ENTRIES");
 
