@@ -6,6 +6,7 @@ package compliancetool;
 
 import views.Login;
 import com.formdev.flatlaf.FlatDarkLaf;
+import javax.swing.UIManager;
 /**
  *
  * @author loui
@@ -16,8 +17,15 @@ public class ComplianceTool {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        int borderRadius = 20;
         try {
            // This is the only line you need for the theme
+           UIManager.put("Button.arc", borderRadius);
+           UIManager.put("Component.arc", borderRadius);       // Controls TextFields, ComboBoxes, Spinne
+           UIManager.put("CheckBox.arc", borderRadius);// Subtle rounding for checkboxes
+           UIManager.put("TextComponentarc", borderRadius);
+           UIManager.put("ScrollPane",borderRadius);
+           UIManager.put("Popup.dropShadowBorder", true);
            FlatDarkLaf.setup();
            } catch( Exception ex ) {
            System.err.println( "Failed to initialize LaF" );
