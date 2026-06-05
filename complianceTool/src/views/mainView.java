@@ -9,6 +9,7 @@ import java.util.Map;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
+import javax.swing.table.TableModel;
 /**
  *
  * @author loui
@@ -26,6 +27,7 @@ public class mainView extends javax.swing.JFrame {
         initComponents();
         togglePanel("dashboard");
         displayValueToTable(invoiceTable);
+        updateLabel(countLabel,countTableRows(invoiceTable));
     }
 
     /**
@@ -1032,6 +1034,7 @@ public class mainView extends javax.swing.JFrame {
 
         addCustomerButton2.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         addCustomerButton2.setText("+ Add Customer");
+        addCustomerButton2.addActionListener(this::addCustomerButton2ActionPerformed);
 
         customerTable.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         customerTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -1825,6 +1828,11 @@ public class mainView extends javax.swing.JFrame {
        customerTable1.addRowSelectionInterval(WIDTH, WIDTH);
     }//GEN-LAST:event_addCustomerButton3ActionPerformed
 
+    private void addCustomerButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addCustomerButton2ActionPerformed
+        
+        customerTable.isEnabled();
+    }//GEN-LAST:event_addCustomerButton2ActionPerformed
+
     private void togglePanel(String board){
         Map<String, JPanel> panel = new HashMap<> (){{
             put("dashboard",dashboardPanel);
@@ -1846,6 +1854,20 @@ public class mainView extends javax.swing.JFrame {
     }
     private void updateLabel(JLabel label,int value){
         label.setText(""+value);
+    }
+    private int countTableRows(JTable table){
+        TableModel model = table.getModel();
+        int rowCount = table.getRowCount();
+        int filledRows = 0;
+        for (int row = 0;row < rowCount; row++){
+            Object value = model.getValueAt(row,0);
+            if(value == null || value.toString().trim().isEmpty()){
+                break;
+            }else{
+                filledRows++;
+            }
+        }
+        return filledRows;
     }
     private void displayValueToTable(JTable table){
         for(int i = 0;i< table.getRowCount();i++){
