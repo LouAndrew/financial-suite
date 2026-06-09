@@ -17,7 +17,7 @@ public class ComplianceTool {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        int borderRadius = 20;
+        int borderRadius = 50;
         try {
            // This is the only line you need for the theme
            UIManager.put("Button.arc", borderRadius);

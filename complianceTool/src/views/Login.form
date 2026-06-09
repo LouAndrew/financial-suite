@@ -60,17 +60,15 @@
                           <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="1" attributes="0">
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="UsernameFeild" min="-2" pref="207" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                              <Component id="UsernameFeild" alignment="1" pref="207" max="32767" attributes="0"/>
                               <Component id="PassWordLabel" min="-2" pref="158" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="PasswordFeild" min="-2" pref="207" max="-2" attributes="0"/>
-                                  <Component id="SubmitButton" min="-2" pref="195" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="PasswordFeild" alignment="1" pref="207" max="32767" attributes="0"/>
                               <Group type="103" alignment="0" groupAlignment="1" attributes="0">
                                   <Component id="heading" min="-2" pref="102" max="-2" attributes="0"/>
                                   <Component id="UserNameLabel" min="-2" pref="158" max="-2" attributes="0"/>
                               </Group>
+                              <Component id="SubmitButton" alignment="1" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="58" max="-2" attributes="0"/>
                       </Group>
