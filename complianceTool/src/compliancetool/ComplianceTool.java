@@ -36,5 +36,4 @@ public class ComplianceTool {
            new Login().setVisible(true);
         });
     }
-    
 }

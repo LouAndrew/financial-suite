@@ -537,10 +537,10 @@ public class Register extends javax.swing.JFrame {
     }//GEN-LAST:event_createButtonActionPerformed
 
     private boolean doPasswordsMatch(){
-        if(passwordField.getText() == confirmField.getText()){
+        if(passwordField.getText() == confirmField.getText()){ 
             return true;
-        }else{
-           return false; 
+        }else{ 
+            return false; 
         }
     }
     private boolean isPasswordLong(){
@@ -553,9 +553,9 @@ public class Register extends javax.swing.JFrame {
     private boolean PasswordContainsChar(){
         String characters[] = {};
         for (String cha : characters){
-           if (passwordField.getText().contains(cha)){
+            if (passwordField.getText().contains(cha)){
                return true;
-           } 
+            } 
         }
         return false;
     }
