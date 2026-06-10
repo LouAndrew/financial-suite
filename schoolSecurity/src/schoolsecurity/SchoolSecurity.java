@@ -18,13 +18,14 @@ public class SchoolSecurity {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        int borderRadius = 20;
+        int borderRadius = 40;
         try {
             UIManager.put("Button.arc", borderRadius);
             UIManager.put("Component.arc", borderRadius);       // Controls TextFields, ComboBoxes, Spinne
             UIManager.put("CheckBox.arc", borderRadius);// Subtle rounding for checkboxes
             UIManager.put("TextComponent.arc", borderRadius);
-            UIManager.put("ScrollPane",borderRadius);
+            UIManager.put("TextField.arc", borderRadius);
+            UIManager.put("ScrollPane.arc",borderRadius);
             UIManager.put("Popup.dropShadowBorder", true);
             FlatDarkLaf.setup();
             } catch( Exception ex ) {

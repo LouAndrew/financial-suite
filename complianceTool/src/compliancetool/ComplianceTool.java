@@ -23,8 +23,11 @@ public class ComplianceTool {
            UIManager.put("Button.arc", borderRadius);
            UIManager.put("Component.arc", borderRadius);       // Controls TextFields, ComboBoxes, Spinne
            UIManager.put("CheckBox.arc", borderRadius);// Subtle rounding for checkboxes
-           UIManager.put("TextComponentarc", borderRadius);
-           UIManager.put("ScrollPane",borderRadius);
+           UIManager.put("TextComponent.arc", borderRadius);
+           UIManager.put("TextField.arc", borderRadius);
+           UIManager.put("PasswordField.arc", borderRadius);
+           UIManager.put("Panel.arc", borderRadius);
+           UIManager.put("ScrollPane.arc",borderRadius);
            UIManager.put("Popup.dropShadowBorder", true);
            FlatDarkLaf.setup();
            } catch( Exception ex ) {

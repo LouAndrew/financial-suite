@@ -1852,7 +1852,13 @@ public class mainView extends javax.swing.JFrame {
         }
     }
     private void updateLabel(JLabel label,int value){
-        if (value<10){
+        if ((value>=1000) && (value < 1000000)){
+            value /= 1000;
+            label.setText(value+"K");
+        }else if (value >= 1000000){
+            value /= 1000000;
+            label.setText(value+"M");
+        }else if (value<10){
             label.setText("0"+value);
         }else{
             label.setText(""+value);
