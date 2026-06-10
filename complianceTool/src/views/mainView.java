@@ -15,9 +15,6 @@ import javax.swing.table.TableModel;
  * @author loui
  */
 public class mainView extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(mainView.class.getName());
-
     /**
      * Creates new form mainView
      */
@@ -31,6 +28,7 @@ public class mainView extends javax.swing.JFrame {
         updateLabel(countLabel,countTableRows(invoiceTable));
         updateLabel(amountLabel2,countSubmittedInvoices(invoiceTable));
         updateLabel(amountLabel3,countFailedInvoices(invoiceTable));
+        updateLabel(amountLabel,calculateVATLiability(invoiceTable));
     }
 
     /**
@@ -1898,10 +1896,26 @@ public class mainView extends javax.swing.JFrame {
         }
         return filledRows;
     }
+    private int calculateVATLiability(JTable table){
+        TableModel model = table.getModel();
+        int rowCount = table.getRowCount();
+        int VATLiability = 0;
+        int amount = 0;
+        for (int row = 0;row < rowCount; row++){
+            Object value = model.getValueAt(row,3);
+            if(value != null && !value.toString().trim().isEmpty()){
+                String val = value.toString();
+                amount += Integer.parseInt(val);
+            }
+        }
+        VATLiability += (amount * 0.18);
+        System.out.println(amount);
+        return Math.round(VATLiability);
+    }
     private void displayValueToTable(JTable table){
         for(int i = 0;i< table.getRowCount();i++){
             for(int j = 0;j< table.getColumnCount();j++){
-                 table.setValueAt(i+" "+j, i,j);
+                 table.setValueAt(i+""+j, i,j);
             }
         }
     }
