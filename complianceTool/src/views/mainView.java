@@ -4,11 +4,14 @@
  */
 package views;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 /**
  *
@@ -63,24 +66,6 @@ public class mainView extends javax.swing.JFrame {
         dashboardPanel = new javax.swing.JPanel();
         scrollPane = new javax.swing.JScrollPane();
         dashBoard = new javax.swing.JPanel();
-        view1 = new javax.swing.JPanel();
-        monthLabel = new javax.swing.JLabel();
-        countLabel = new javax.swing.JLabel();
-        comparisonLabel = new javax.swing.JLabel();
-        view2 = new javax.swing.JPanel();
-        VATlabel = new javax.swing.JLabel();
-        amountLabel = new javax.swing.JLabel();
-        timeLabel = new javax.swing.JLabel();
-        view3 = new javax.swing.JPanel();
-        submittedLabel = new javax.swing.JLabel();
-        amountLabel2 = new javax.swing.JLabel();
-        rateLabel = new javax.swing.JLabel();
-        view4 = new javax.swing.JPanel();
-        pendingLabel = new javax.swing.JLabel();
-        amountLabel3 = new javax.swing.JLabel();
-        rateLabel2 = new javax.swing.JLabel();
-        view5 = new javax.swing.JPanel();
-        submissionStatus = new javax.swing.JLabel();
         view6 = new javax.swing.JPanel();
         VATstatusLabel = new javax.swing.JLabel();
         graphView = new javax.swing.JPanel();
@@ -95,6 +80,19 @@ public class mainView extends javax.swing.JFrame {
         jSeparator5 = new javax.swing.JSeparator();
         jScrollPane4 = new javax.swing.JScrollPane();
         invoiceTable = new javax.swing.JTable();
+        monthLabel = new javax.swing.JLabel();
+        countLabel = new javax.swing.JLabel();
+        comparisonLabel = new javax.swing.JLabel();
+        VATlabel = new javax.swing.JLabel();
+        amountLabel = new javax.swing.JLabel();
+        timeLabel = new javax.swing.JLabel();
+        rateLabel = new javax.swing.JLabel();
+        amountLabel2 = new javax.swing.JLabel();
+        submittedLabel = new javax.swing.JLabel();
+        amountLabel3 = new javax.swing.JLabel();
+        rateLabel2 = new javax.swing.JLabel();
+        pendingLabel = new javax.swing.JLabel();
+        submissionStatus = new javax.swing.JLabel();
         invoicePanel = new javax.swing.JPanel();
         newInvoice = new javax.swing.JButton();
         searchBar = new javax.swing.JTextField();
@@ -136,9 +134,9 @@ public class mainView extends javax.swing.JFrame {
         customerTable = new javax.swing.JTable();
         tableHeading2 = new javax.swing.JLabel();
         productsPanel = new javax.swing.JPanel();
-        addCustomerButton3 = new javax.swing.JButton();
+        addProductButton3 = new javax.swing.JButton();
         scrollPane4 = new javax.swing.JScrollPane();
-        customerTable1 = new javax.swing.JTable();
+        productsTable = new javax.swing.JTable();
         tableHeading3 = new javax.swing.JLabel();
         VATreportsPanel = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
@@ -320,165 +318,6 @@ public class mainView extends javax.swing.JFrame {
 
         scrollPane.setBorder(null);
 
-        monthLabel.setText("This month");
-
-        countLabel.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
-        countLabel.setText("00");
-
-        comparisonLabel.setText("12 vs last month");
-
-        javax.swing.GroupLayout view1Layout = new javax.swing.GroupLayout(view1);
-        view1.setLayout(view1Layout);
-        view1Layout.setHorizontalGroup(
-            view1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(view1Layout.createSequentialGroup()
-                .addGroup(view1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(view1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(view1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(comparisonLabel)
-                            .addComponent(monthLabel)))
-                    .addGroup(view1Layout.createSequentialGroup()
-                        .addGap(27, 27, 27)
-                        .addComponent(countLabel)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        view1Layout.setVerticalGroup(
-            view1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(view1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(monthLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(countLabel)
-                .addGap(5, 5, 5)
-                .addComponent(comparisonLabel)
-                .addContainerGap())
-        );
-
-        VATlabel.setText("VAT liability");
-
-        amountLabel.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
-        amountLabel.setText("00");
-
-        timeLabel.setText("March 2026");
-
-        javax.swing.GroupLayout view2Layout = new javax.swing.GroupLayout(view2);
-        view2.setLayout(view2Layout);
-        view2Layout.setHorizontalGroup(
-            view2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(view2Layout.createSequentialGroup()
-                .addGroup(view2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(view2Layout.createSequentialGroup()
-                        .addGroup(view2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(view2Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(VATlabel))
-                            .addGroup(view2Layout.createSequentialGroup()
-                                .addGap(28, 28, 28)
-                                .addComponent(amountLabel)))
-                        .addGap(0, 12, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, view2Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(timeLabel)))
-                .addContainerGap())
-        );
-        view2Layout.setVerticalGroup(
-            view2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(view2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(VATlabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(amountLabel)
-                .addGap(0, 0, 0)
-                .addComponent(timeLabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        submittedLabel.setText("Submitted");
-
-        amountLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
-        amountLabel2.setText("00");
-
-        rateLabel.setText("0% rate");
-
-        javax.swing.GroupLayout view3Layout = new javax.swing.GroupLayout(view3);
-        view3.setLayout(view3Layout);
-        view3Layout.setHorizontalGroup(
-            view3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, view3Layout.createSequentialGroup()
-                .addContainerGap(26, Short.MAX_VALUE)
-                .addGroup(view3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(submittedLabel)
-                    .addGroup(view3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(amountLabel2)
-                        .addComponent(rateLabel)))
-                .addGap(20, 20, 20))
-        );
-        view3Layout.setVerticalGroup(
-            view3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(view3Layout.createSequentialGroup()
-                .addComponent(submittedLabel)
-                .addGap(12, 12, 12)
-                .addComponent(amountLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(rateLabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        pendingLabel.setText("Failed / pending");
-
-        amountLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
-        amountLabel3.setText("00");
-
-        rateLabel2.setText("Needs attention");
-
-        javax.swing.GroupLayout view4Layout = new javax.swing.GroupLayout(view4);
-        view4.setLayout(view4Layout);
-        view4Layout.setHorizontalGroup(
-            view4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, view4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(view4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(rateLabel2)
-                    .addComponent(pendingLabel))
-                .addGap(19, 19, 19))
-            .addGroup(view4Layout.createSequentialGroup()
-                .addGap(38, 38, 38)
-                .addComponent(amountLabel3)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        view4Layout.setVerticalGroup(
-            view4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(view4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(pendingLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(amountLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(rateLabel2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        submissionStatus.setFont(new java.awt.Font("Liberation Sans", 1, 10)); // NOI18N
-        submissionStatus.setText("3 invoices failed URA submission - retry now");
-
-        javax.swing.GroupLayout view5Layout = new javax.swing.GroupLayout(view5);
-        view5.setLayout(view5Layout);
-        view5Layout.setHorizontalGroup(
-            view5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, view5Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(submissionStatus)
-                .addContainerGap())
-        );
-        view5Layout.setVerticalGroup(
-            view5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(view5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(submissionStatus)
-                .addContainerGap(12, Short.MAX_VALUE))
-        );
-
         VATstatusLabel.setText("VAT return due in 5 days");
 
         javax.swing.GroupLayout view6Layout = new javax.swing.GroupLayout(view6);
@@ -486,14 +325,14 @@ public class mainView extends javax.swing.JFrame {
         view6Layout.setHorizontalGroup(
             view6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, view6Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(119, Short.MAX_VALUE)
                 .addComponent(VATstatusLabel)
                 .addGap(38, 38, 38))
         );
         view6Layout.setVerticalGroup(
             view6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, view6Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(8, Short.MAX_VALUE)
                 .addComponent(VATstatusLabel)
                 .addContainerGap())
         );
@@ -522,9 +361,6 @@ public class mainView extends javax.swing.JFrame {
             .addGroup(graphViewLayout.createSequentialGroup()
                 .addGroup(graphViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(graphViewLayout.createSequentialGroup()
-                        .addGap(26, 26, 26)
-                        .addComponent(jSeparator5, javax.swing.GroupLayout.PREFERRED_SIZE, 505, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(graphViewLayout.createSequentialGroup()
                         .addGap(16, 16, 16)
                         .addGroup(graphViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(graphViewLayout.createSequentialGroup()
@@ -535,14 +371,17 @@ public class mainView extends javax.swing.JFrame {
                                 .addComponent(month3)
                                 .addGap(101, 101, 101)
                                 .addComponent(month4)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
                                 .addComponent(month5)
                                 .addGap(46, 46, 46))
                             .addGroup(graphViewLayout.createSequentialGroup()
                                 .addComponent(jLabel18)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel19)))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel19))))
+                    .addGroup(graphViewLayout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addComponent(jSeparator5)))
+                .addGap(25, 25, 25)
                 .addComponent(month6)
                 .addContainerGap())
         );
@@ -637,6 +476,41 @@ public class mainView extends javax.swing.JFrame {
         jScrollPane4.setViewportView(invoiceTable);
         invoiceTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
+        monthLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        monthLabel.setText("This month");
+
+        countLabel.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        countLabel.setText("00");
+
+        comparisonLabel.setText("12 vs last month");
+
+        VATlabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        VATlabel.setText("VAT liability");
+
+        amountLabel.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        amountLabel.setText("00");
+
+        timeLabel.setText("March 2026");
+
+        rateLabel.setText("0% rate");
+
+        amountLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        amountLabel2.setText("00");
+
+        submittedLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        submittedLabel.setText("Submitted");
+
+        amountLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        amountLabel3.setText("00");
+
+        rateLabel2.setText("Needs attention");
+
+        pendingLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        pendingLabel.setText("Failed / pending");
+
+        submissionStatus.setFont(new java.awt.Font("Liberation Sans", 1, 10)); // NOI18N
+        submissionStatus.setText("3 invoices failed URA submission - retry now");
+
         javax.swing.GroupLayout dashBoardLayout = new javax.swing.GroupLayout(dashBoard);
         dashBoard.setLayout(dashBoardLayout);
         dashBoardLayout.setHorizontalGroup(
@@ -646,21 +520,56 @@ public class mainView extends javax.swing.JFrame {
                 .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(graphView, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(dashBoardLayout.createSequentialGroup()
-                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(dashBoardLayout.createSequentialGroup()
-                                .addComponent(view5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGap(31, 31, 31))
+                                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(dashBoardLayout.createSequentialGroup()
+                                        .addGap(64, 64, 64)
+                                        .addComponent(countLabel))
+                                    .addGroup(dashBoardLayout.createSequentialGroup()
+                                        .addGap(35, 35, 35)
+                                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(comparisonLabel)
+                                            .addComponent(monthLabel))))
+                                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(dashBoardLayout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashBoardLayout.createSequentialGroup()
+                                                .addComponent(amountLabel)
+                                                .addGap(80, 80, 80))
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashBoardLayout.createSequentialGroup()
+                                                .addComponent(timeLabel)
+                                                .addGap(60, 60, 60))))
+                                    .addGroup(dashBoardLayout.createSequentialGroup()
+                                        .addGap(72, 72, 72)
+                                        .addComponent(VATlabel)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                             .addGroup(dashBoardLayout.createSequentialGroup()
-                                .addComponent(view1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(73, 73, 73)
-                                .addComponent(view2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 87, Short.MAX_VALUE)))
+                                .addGap(54, 54, 54)
+                                .addComponent(submissionStatus)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                         .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(dashBoardLayout.createSequentialGroup()
-                                .addComponent(view3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(79, 79, 79)
-                                .addComponent(view4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(view6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(dashBoardLayout.createSequentialGroup()
+                                        .addGap(56, 56, 56)
+                                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(amountLabel2)
+                                            .addComponent(rateLabel))
+                                        .addGap(82, 82, 82))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashBoardLayout.createSequentialGroup()
+                                        .addComponent(submittedLabel)
+                                        .addGap(68, 68, 68)))
+                                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(pendingLabel, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashBoardLayout.createSequentialGroup()
+                                        .addComponent(amountLabel3)
+                                        .addGap(61, 61, 61))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashBoardLayout.createSequentialGroup()
+                                        .addComponent(rateLabel2)
+                                        .addGap(25, 25, 25))))))
                     .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.LEADING))
                 .addGap(30, 30, 30))
         );
@@ -669,16 +578,38 @@ public class mainView extends javax.swing.JFrame {
             .addGroup(dashBoardLayout.createSequentialGroup()
                 .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(dashBoardLayout.createSequentialGroup()
+                        .addGap(4, 4, 4)
+                        .addComponent(pendingLabel)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(amountLabel2)
+                            .addComponent(amountLabel3))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(rateLabel)
+                            .addComponent(rateLabel2)))
+                    .addGroup(dashBoardLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(view4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(view3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(view1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(view2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(view5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(view6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(dashBoardLayout.createSequentialGroup()
+                                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(VATlabel)
+                                    .addComponent(monthLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(submittedLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(amountLabel))
+                            .addComponent(countLabel, javax.swing.GroupLayout.Alignment.TRAILING))
+                        .addGap(6, 6, 6)
+                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(timeLabel)
+                            .addComponent(comparisonLabel))))
+                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(dashBoardLayout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(dashBoardLayout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(submissionStatus)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(graphView, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -703,6 +634,7 @@ public class mainView extends javax.swing.JFrame {
 
         newInvoice.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         newInvoice.setText("+ New invoice");
+        newInvoice.addActionListener(this::newInvoiceActionPerformed);
 
         searchBar.setText("Search invoice...");
         searchBar.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -716,56 +648,7 @@ public class mainView extends javax.swing.JFrame {
         allInvoiceTable.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         allInvoiceTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+
             },
             new String [] {
                 "Invoice#", "Customer", "TIN", "Date", "Total(UGX)", "VAT(UGX)"
@@ -862,21 +745,7 @@ public class mainView extends javax.swing.JFrame {
         invoiceTable2.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         invoiceTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
                 "Product", "Quantity", "Unit price", "VAT %", "VAT amount"
@@ -885,6 +754,7 @@ public class mainView extends javax.swing.JFrame {
         scrollPane2.setViewportView(invoiceTable2);
 
         addLineButton.setText("+ Add line item");
+        addLineButton.addActionListener(this::addLineButtonActionPerformed);
 
         submitButton2.setText("Save & submit to URA");
 
@@ -1042,56 +912,7 @@ public class mainView extends javax.swing.JFrame {
         customerTable.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         customerTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
                 "Name", "TIN", "Phone", "Email", "Invoice#"
@@ -1131,62 +952,13 @@ public class mainView extends javax.swing.JFrame {
                 .addComponent(scrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 452, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        addCustomerButton3.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        addCustomerButton3.setText("+ Add Product");
-        addCustomerButton3.addActionListener(this::addCustomerButton3ActionPerformed);
+        addProductButton3.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        addProductButton3.setText("+ Add Product");
+        addProductButton3.addActionListener(this::addProductButton3ActionPerformed);
 
-        customerTable1.setModel(new javax.swing.table.DefaultTableModel(
+        productsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Code", "Name", "Unit price(UGX)", "VAT category"
@@ -1200,7 +972,7 @@ public class mainView extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        scrollPane4.setViewportView(customerTable1);
+        scrollPane4.setViewportView(productsTable);
 
         tableHeading3.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
         tableHeading3.setText("Products & Services");
@@ -1212,7 +984,7 @@ public class mainView extends javax.swing.JFrame {
             .addGroup(productsPanelLayout.createSequentialGroup()
                 .addComponent(tableHeading3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(addCustomerButton3))
+                .addComponent(addProductButton3))
             .addComponent(scrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 585, Short.MAX_VALUE)
         );
         productsPanelLayout.setVerticalGroup(
@@ -1220,7 +992,7 @@ public class mainView extends javax.swing.JFrame {
             .addGroup(productsPanelLayout.createSequentialGroup()
                 .addGap(27, 27, 27)
                 .addGroup(productsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(addCustomerButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addProductButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(tableHeading3, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(scrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 448, Short.MAX_VALUE))
@@ -1824,13 +1596,56 @@ public class mainView extends javax.swing.JFrame {
        searchBar.setText(" ");
     }//GEN-LAST:event_searchBarMousePressed
 
-    private void addCustomerButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addCustomerButton3ActionPerformed
-       customerTable1.addRowSelectionInterval(WIDTH, WIDTH);
-    }//GEN-LAST:event_addCustomerButton3ActionPerformed
+    private void addProductButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addProductButton3ActionPerformed
+       List<Object> entry = new ArrayList<>();
+        
+        entry.add("code");
+        entry.add("name");
+        entry.add("unit price");
+        entry.add("VAT category");
+        
+        DefaultTableModel dt = (DefaultTableModel) productsTable.getModel();
+        dt.addRow(entry.toArray());
+    }//GEN-LAST:event_addProductButton3ActionPerformed
 
     private void addCustomerButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addCustomerButton2ActionPerformed
-       customerTable.isEnabled();
+        List<Object> entry = new ArrayList<>();
+        
+        entry.add("name");
+        entry.add("TIN");
+        entry.add("phone");
+        entry.add("Email");
+        entry.add("Invoice");
+        
+        DefaultTableModel dt = (DefaultTableModel) customerTable.getModel();
+        dt.addRow(entry.toArray());
     }//GEN-LAST:event_addCustomerButton2ActionPerformed
+
+    private void newInvoiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newInvoiceActionPerformed
+        List<Object> entry = new ArrayList<>();
+        entry.add("invoiceID");
+        entry.add("Customer name");
+        entry.add("TIN");
+        entry.add("Date");
+        entry.add("total");
+        entry.add("VAT");
+        
+        DefaultTableModel dt = (DefaultTableModel) allInvoiceTable.getModel();
+        dt.addRow(entry.toArray());
+    }//GEN-LAST:event_newInvoiceActionPerformed
+
+    private void addLineButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addLineButtonActionPerformed
+        List<Object> entry = new ArrayList<>();
+        
+        entry.add("product");
+        entry.add("quantity");
+        entry.add("unit price");
+        entry.add("VAT");
+        entry.add("VAT amount");
+        
+        DefaultTableModel dt = (DefaultTableModel) invoiceTable2.getModel();
+        dt.addRow(entry.toArray());
+    }//GEN-LAST:event_addLineButtonActionPerformed
 
     private void togglePanel(String board){
         Map<String, JPanel> panel = new HashMap<> (){{
@@ -1951,8 +1766,8 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JLabel VATstatusLabel;
     private javax.swing.JLabel VATvalue;
     private javax.swing.JButton addCustomerButton2;
-    private javax.swing.JButton addCustomerButton3;
     private javax.swing.JButton addLineButton;
+    private javax.swing.JButton addProductButton3;
     private javax.swing.JTable allInvoiceTable;
     private javax.swing.JLabel amountLabel;
     private javax.swing.JLabel amountLabel2;
@@ -1969,7 +1784,6 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JLabel customerLabel;
     private javax.swing.JLabel customerTINlabel;
     private javax.swing.JTable customerTable;
-    private javax.swing.JTable customerTable1;
     private javax.swing.JButton customersButton;
     private javax.swing.JPanel customersPanel;
     private javax.swing.JPanel dashBoard;
@@ -2033,6 +1847,7 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JLabel pendingLabel;
     private javax.swing.JButton productsButton;
     private javax.swing.JPanel productsPanel;
+    private javax.swing.JTable productsTable;
     private javax.swing.JTable queueTable;
     private javax.swing.JLabel rateLabel;
     private javax.swing.JLabel rateLabel2;
@@ -2065,11 +1880,6 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JLabel tableTitle;
     private javax.swing.JLabel tableTitle3;
     private javax.swing.JLabel timeLabel;
-    private javax.swing.JPanel view1;
-    private javax.swing.JPanel view2;
-    private javax.swing.JPanel view3;
-    private javax.swing.JPanel view4;
-    private javax.swing.JPanel view5;
     private javax.swing.JPanel view6;
     private javax.swing.JLabel warningLabel;
     // End of variables declaration//GEN-END:variables
