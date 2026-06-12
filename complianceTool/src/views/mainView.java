@@ -4,6 +4,7 @@
  */
 package views;
 
+import helperViews.helper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
@@ -1622,6 +1623,12 @@ public class mainView extends javax.swing.JFrame {
     }//GEN-LAST:event_addCustomerButton2ActionPerformed
 
     private void newInvoiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newInvoiceActionPerformed
+        helper hp = new helper();
+        hp.setVisible(true);
+        
+        if(hp.isVisible()){
+            System.out.println("gotcha");
+        }  
         List<Object> entry = new ArrayList<>();
         entry.add("invoiceID");
         entry.add("Customer name");
