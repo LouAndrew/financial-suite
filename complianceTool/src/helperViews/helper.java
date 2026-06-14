@@ -7,6 +7,8 @@ package helperViews;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 
 /**
@@ -42,6 +44,7 @@ public class helper extends javax.swing.JFrame {
         setResizable(false);
 
         saveButton.setText("SAVE");
+        saveButton.addActionListener(this::saveButtonActionPerformed);
 
         clearButton.setText("CLEAR");
         clearButton.addActionListener(this::clearButtonActionPerformed);
@@ -93,12 +96,32 @@ public class helper extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_clearButtonActionPerformed
 
-    public List<Object> getRowEntries(){
+    private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveButtonActionPerformed
+        this.setVisible(false);
+    }//GEN-LAST:event_saveButtonActionPerformed
+
+    public void setUpTable(JTable table){
+        DefaultTableModel tb = (DefaultTableModel) insertionTable.getModel();
+        for(int i = tb.getColumnCount();i < table.getColumnCount();i++){
+            tb.addColumn("huu");
+        }
+        
+        List<Object> titles = new ArrayList<>();
+        for(int i = 0;i < table.getColumnCount();i++){
+            titles.add(i, table.getColumnName(i));
+        }
+        
+        for(int i = 0;i < titles.size();i++){
+           insertionTable.getColumnModel().getColumn(i).setHeaderValue(titles.get(i));
+           insertionTable.getTableHeader().repaint(); 
+        }
+    }
+    public List<String> getRowEntries(){
         TableModel tb = insertionTable.getModel();
-        List<Object> entries = new ArrayList<>();
+        List<String> entries = new ArrayList<>();
         for (int i = 0;i < tb.getColumnCount();i++){
             if(!tb.getValueAt(0,i).toString().trim().isEmpty()){
-                entries.add(tb.getValueAt(0,i));
+                entries.add(tb.getValueAt(0,i).toString());
             }else{
                 break;
             }  

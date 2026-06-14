@@ -1623,22 +1623,23 @@ public class mainView extends javax.swing.JFrame {
     }//GEN-LAST:event_addCustomerButton2ActionPerformed
 
     private void newInvoiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newInvoiceActionPerformed
+        DefaultTableModel tb = (DefaultTableModel) allInvoiceTable.getModel();
+        
         helper hp = new helper();
+        hp.setUpTable(allInvoiceTable);
         hp.setVisible(true);
         
-        if(hp.isVisible()){
-            System.out.println("gotcha");
-        }  
-        List<Object> entry = new ArrayList<>();
+        /*List<Object> entry = new ArrayList<>();
         entry.add("invoiceID");
         entry.add("Customer name");
         entry.add("TIN");
         entry.add("Date");
         entry.add("total");
-        entry.add("VAT");
+        entry.add("VAT");*/
+        if(!hp.isVisible()){
+            tb.addRow(hp.getRowEntries().toArray());
+        }
         
-        DefaultTableModel dt = (DefaultTableModel) allInvoiceTable.getModel();
-        dt.addRow(entry.toArray());
     }//GEN-LAST:event_newInvoiceActionPerformed
 
     private void addLineButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addLineButtonActionPerformed
