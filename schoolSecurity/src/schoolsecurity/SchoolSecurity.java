@@ -18,7 +18,7 @@ public class SchoolSecurity {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        int borderRadius = 40;
+        int borderRadius = 50;
         try {
             UIManager.put("Button.arc", borderRadius);
             UIManager.put("Component.arc", borderRadius);       // Controls TextFields, ComboBoxes, Spinne

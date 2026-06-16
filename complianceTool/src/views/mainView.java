@@ -24,6 +24,7 @@ public class mainView extends javax.swing.JFrame {
      */
     
     public mainView() {
+        //setUndecorated(true);
         setLocation(100,100);
         initComponents();
         togglePanel("dashboard");
@@ -1629,13 +1630,6 @@ public class mainView extends javax.swing.JFrame {
         hp.setUpTable(allInvoiceTable);
         hp.setVisible(true);
         
-        /*List<Object> entry = new ArrayList<>();
-        entry.add("invoiceID");
-        entry.add("Customer name");
-        entry.add("TIN");
-        entry.add("Date");
-        entry.add("total");
-        entry.add("VAT");*/
         if(!hp.isVisible()){
             tb.addRow(hp.getRowEntries().toArray());
         }
