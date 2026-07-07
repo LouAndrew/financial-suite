@@ -188,7 +188,7 @@ public class mainView extends javax.swing.JFrame {
         );
 
         settingsButton.setBackground(new java.awt.Color(204, 204, 204));
-        settingsButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        settingsButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         settingsButton.setForeground(new java.awt.Color(51, 51, 51));
         settingsButton.setText("Settings");
         settingsButton.addActionListener(this::settingsButtonActionPerformed);
@@ -220,21 +220,28 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        jLabel18.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         jLabel18.setText("Monthly invoice volume");
 
-        jLabel19.setFont(new java.awt.Font("Liberation Sans", 1, 12)); // NOI18N
+        jLabel19.setFont(new java.awt.Font("URW Bookman", 1, 12)); // NOI18N
         jLabel19.setText("Last 6 months");
 
+        month1.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         month1.setText("Oct");
 
+        month2.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         month2.setText("Nov");
 
+        month3.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         month3.setText("Dec");
 
+        month4.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         month4.setText("Jan");
 
+        month5.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         month5.setText("Feb");
 
+        month6.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         month6.setText("Mar");
 
         javax.swing.GroupLayout graphViewLayout = new javax.swing.GroupLayout(graphView);
@@ -254,7 +261,7 @@ public class mainView extends javax.swing.JFrame {
                                 .addComponent(month3)
                                 .addGap(101, 101, 101)
                                 .addComponent(month4)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 173, Short.MAX_VALUE)
                                 .addComponent(month5)
                                 .addGap(46, 46, 46))
                             .addGroup(graphViewLayout.createSequentialGroup()
@@ -289,7 +296,7 @@ public class mainView extends javax.swing.JFrame {
         );
 
         invoiceTable.setBackground(new java.awt.Color(204, 204, 204));
-        invoiceTable.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        invoiceTable.setFont(new java.awt.Font("URW Bookman", 1, 14)); // NOI18N
         invoiceTable.setForeground(new java.awt.Color(51, 51, 51));
         invoiceTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -364,36 +371,40 @@ public class mainView extends javax.swing.JFrame {
         monthLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         monthLabel.setText("This month");
 
-        countLabel.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        countLabel.setFont(new java.awt.Font("URW Bookman", 1, 30)); // NOI18N
         countLabel.setText("00");
 
+        comparisonLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         comparisonLabel.setText("12 vs last month");
 
         VATlabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         VATlabel.setText("VAT liability");
 
-        amountLabel.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        amountLabel.setFont(new java.awt.Font("URW Bookman", 1, 30)); // NOI18N
         amountLabel.setText("00");
 
+        timeLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         timeLabel.setText("March 2026");
 
+        rateLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         rateLabel.setText("0% rate");
 
-        amountLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        amountLabel2.setFont(new java.awt.Font("URW Bookman", 1, 30)); // NOI18N
         amountLabel2.setText("00");
 
         submittedLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         submittedLabel.setText("Submitted");
 
-        amountLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        amountLabel3.setFont(new java.awt.Font("URW Bookman", 1, 30)); // NOI18N
         amountLabel3.setText("00");
 
+        rateLabel2.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         rateLabel2.setText("Needs attention");
 
         pendingLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         pendingLabel.setText("Failed / pending");
 
-        submissionStatus.setFont(new java.awt.Font("Liberation Sans", 1, 10)); // NOI18N
+        submissionStatus.setFont(new java.awt.Font("URW Bookman", 1, 10)); // NOI18N
         submissionStatus.setText("3 invoices failed URA submission - retry now");
 
         javax.swing.GroupLayout dashBoardLayout = new javax.swing.GroupLayout(dashBoard);
@@ -508,22 +519,23 @@ public class mainView extends javax.swing.JFrame {
         dashboardPanel.setLayout(dashboardPanelLayout);
         dashboardPanelLayout.setHorizontalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(scrollPane)
+            .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 777, Short.MAX_VALUE)
         );
         dashboardPanelLayout.setVerticalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(scrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+            .addComponent(scrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 580, Short.MAX_VALUE)
         );
 
         invoicePanel.setForeground(new java.awt.Color(255, 255, 255));
 
         newInvoice.setBackground(new java.awt.Color(204, 204, 204));
-        newInvoice.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        newInvoice.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         newInvoice.setForeground(new java.awt.Color(51, 51, 51));
         newInvoice.setText("+ New invoice");
         newInvoice.addActionListener(this::newInvoiceActionPerformed);
 
         searchBar.setBackground(new java.awt.Color(204, 204, 204));
+        searchBar.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         searchBar.setForeground(new java.awt.Color(51, 51, 51));
         searchBar.setText("Search invoice...");
         searchBar.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -533,11 +545,12 @@ public class mainView extends javax.swing.JFrame {
         });
 
         statusComboBox.setBackground(new java.awt.Color(204, 204, 204));
+        statusComboBox.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         statusComboBox.setForeground(new java.awt.Color(51, 51, 51));
         statusComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All statuses", "Confirmed", "Pending" }));
 
         allInvoiceTable.setBackground(new java.awt.Color(204, 204, 204));
-        allInvoiceTable.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        allInvoiceTable.setFont(new java.awt.Font("URW Bookman", 1, 14)); // NOI18N
         allInvoiceTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -559,10 +572,11 @@ public class mainView extends javax.swing.JFrame {
         jScrollPane1.setViewportView(allInvoiceTable);
         allInvoiceTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
+        tableTitle.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         tableTitle.setText("All invoices -March 2026");
 
         exportButton.setBackground(new java.awt.Color(204, 204, 204));
-        exportButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        exportButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         exportButton.setForeground(new java.awt.Color(51, 51, 51));
         exportButton.setText("Export");
 
@@ -575,17 +589,17 @@ public class mainView extends javax.swing.JFrame {
                 .addGroup(invoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(invoicePanelLayout.createSequentialGroup()
                         .addGroup(invoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 627, Short.MAX_VALUE)
+                            .addComponent(jScrollPane1)
                             .addGroup(invoicePanelLayout.createSequentialGroup()
                                 .addGap(10, 10, 10)
                                 .addComponent(tableTitle)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 365, Short.MAX_VALUE)
-                                .addComponent(exportButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(exportButton, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(15, 15, 15))
                     .addGroup(invoicePanelLayout.createSequentialGroup()
-                        .addComponent(searchBar)
+                        .addComponent(searchBar, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(statusComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(statusComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(newInvoice)
                         .addGap(1, 1, 1))))
@@ -612,45 +626,58 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        customerLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         customerLabel.setText("Customer");
 
         TINfield.setBackground(new java.awt.Color(204, 204, 204));
+        TINfield.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         TINfield.setForeground(new java.awt.Color(51, 51, 51));
 
         customerBox.setBackground(new java.awt.Color(204, 204, 204));
+        customerBox.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         customerBox.setForeground(new java.awt.Color(51, 51, 51));
         customerBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        customerTINlabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         customerTINlabel.setText("Customer TIN");
 
+        invoiceDateLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         invoiceDateLabel.setText("Invoice date");
 
+        dueDateLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         dueDateLabel.setText("Due date");
 
         inoviceDateBox.setBackground(new java.awt.Color(204, 204, 204));
+        inoviceDateBox.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         inoviceDateBox.setForeground(new java.awt.Color(51, 51, 51));
         inoviceDateBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         dueDateBox.setBackground(new java.awt.Color(204, 204, 204));
+        dueDateBox.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         dueDateBox.setForeground(new java.awt.Color(51, 51, 51));
         dueDateBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        currencyLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         currencyLabel.setText("Currency");
 
+        paymentTermsLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         paymentTermsLabel.setText("Payment terms");
 
         currencyBox.setBackground(new java.awt.Color(204, 204, 204));
+        currencyBox.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         currencyBox.setForeground(new java.awt.Color(51, 51, 51));
         currencyBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         paymentTermsBox.setBackground(new java.awt.Color(204, 204, 204));
+        paymentTermsBox.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         paymentTermsBox.setForeground(new java.awt.Color(51, 51, 51));
         paymentTermsBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        tableHeadingLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         tableHeadingLabel.setText("Line items");
 
         invoiceTable2.setBackground(new java.awt.Color(204, 204, 204));
-        invoiceTable2.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        invoiceTable2.setFont(new java.awt.Font("URW Bookman", 1, 14)); // NOI18N
         invoiceTable2.setForeground(new java.awt.Color(51, 51, 51));
         invoiceTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -668,28 +695,34 @@ public class mainView extends javax.swing.JFrame {
         addLineButton.addActionListener(this::addLineButtonActionPerformed);
 
         submitButton2.setBackground(new java.awt.Color(204, 204, 204));
+        submitButton2.setFont(new java.awt.Font("URW Bookman", 1, 18)); // NOI18N
         submitButton2.setForeground(new java.awt.Color(51, 51, 51));
         submitButton2.setText("Save & submit to URA");
 
         draftButton.setBackground(new java.awt.Color(204, 204, 204));
+        draftButton.setFont(new java.awt.Font("URW Bookman", 1, 18)); // NOI18N
         draftButton.setForeground(new java.awt.Color(51, 51, 51));
         draftButton.setText("Save as draft");
 
+        subtotalLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         subtotalLabel.setText("Sub total");
 
         subtotalValue.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         subtotalValue.setText("00");
 
+        VATLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         VATLabel.setText("VAT(18%)");
 
         VATvalue.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         VATvalue.setText("00");
 
+        grandTotalLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         grandTotalLabel.setText("Grand total");
 
         grandTotalValue.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         grandTotalValue.setText("00");
 
+        warningLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         warningLabel.setText("All required fields validated -ready to submit to URA");
 
         javax.swing.GroupLayout newInvoicePanelLayout = new javax.swing.GroupLayout(newInvoicePanel);
@@ -730,37 +763,36 @@ public class mainView extends javax.swing.JFrame {
                         .addGap(22, 22, 22)
                         .addComponent(separator))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
-                        .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(newInvoicePanelLayout.createSequentialGroup()
+                                    .addGap(73, 73, 73)
+                                    .addComponent(subtotalValue)
+                                    .addGap(240, 240, 240)
+                                    .addComponent(VATvalue)
+                                    .addGap(76, 76, 76))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
+                                    .addContainerGap()
+                                    .addComponent(warningLabel)))
                             .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                            .addGap(73, 73, 73)
-                                            .addComponent(subtotalValue)
-                                            .addGap(240, 240, 240)
-                                            .addComponent(VATvalue)
-                                            .addGap(76, 76, 76))
-                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
-                                            .addContainerGap()
-                                            .addComponent(warningLabel)))
-                                    .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                        .addGap(59, 59, 59)
-                                        .addComponent(subtotalLabel)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(VATLabel)
-                                        .addGap(59, 59, 59)))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 147, Short.MAX_VALUE)
-                                .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(grandTotalLabel, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
-                                        .addComponent(grandTotalValue)
-                                        .addGap(23, 23, 23))))
-                            .addGroup(newInvoicePanelLayout.createSequentialGroup()
-                                .addGap(101, 101, 101)
-                                .addComponent(draftButton, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(59, 59, 59)
+                                .addComponent(subtotalLabel)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(submitButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(81, 81, 81)))
+                                .addComponent(VATLabel)
+                                .addGap(59, 59, 59)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 138, Short.MAX_VALUE)
+                        .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(grandTotalLabel, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
+                                .addComponent(grandTotalValue)
+                                .addGap(23, 23, 23)))
+                        .addGap(81, 81, 81))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, newInvoicePanelLayout.createSequentialGroup()
+                        .addGap(101, 101, 101)
+                        .addComponent(draftButton, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(submitButton2)
+                        .addGap(38, 38, 38)))
                 .addContainerGap())
         );
         newInvoicePanelLayout.setVerticalGroup(
@@ -821,13 +853,13 @@ public class mainView extends javax.swing.JFrame {
         );
 
         addCustomerButton2.setBackground(new java.awt.Color(204, 204, 204));
-        addCustomerButton2.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        addCustomerButton2.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         addCustomerButton2.setForeground(new java.awt.Color(51, 51, 51));
         addCustomerButton2.setText("+ Add Customer");
         addCustomerButton2.addActionListener(this::addCustomerButton2ActionPerformed);
 
         customerTable.setBackground(new java.awt.Color(204, 204, 204));
-        customerTable.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        customerTable.setFont(new java.awt.Font("URW Gothic", 1, 14)); // NOI18N
         customerTable.setForeground(new java.awt.Color(51, 51, 51));
         customerTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -847,7 +879,7 @@ public class mainView extends javax.swing.JFrame {
         });
         scrollPane3.setViewportView(customerTable);
 
-        tableHeading2.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        tableHeading2.setFont(new java.awt.Font("URW Bookman", 1, 30)); // NOI18N
         tableHeading2.setText("Customers");
 
         javax.swing.GroupLayout customersPanelLayout = new javax.swing.GroupLayout(customersPanel);
@@ -872,12 +904,13 @@ public class mainView extends javax.swing.JFrame {
         );
 
         addProductButton3.setBackground(new java.awt.Color(204, 204, 204));
-        addProductButton3.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        addProductButton3.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         addProductButton3.setForeground(new java.awt.Color(51, 51, 51));
         addProductButton3.setText("+ Add Product");
         addProductButton3.addActionListener(this::addProductButton3ActionPerformed);
 
         productsTable.setBackground(new java.awt.Color(204, 204, 204));
+        productsTable.setFont(new java.awt.Font("URW Gothic", 1, 13)); // NOI18N
         productsTable.setForeground(new java.awt.Color(51, 51, 51));
         productsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -897,7 +930,7 @@ public class mainView extends javax.swing.JFrame {
         });
         scrollPane4.setViewportView(productsTable);
 
-        tableHeading3.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        tableHeading3.setFont(new java.awt.Font("URW Bookman", 1, 30)); // NOI18N
         tableHeading3.setText("Products & Services");
 
         javax.swing.GroupLayout productsPanelLayout = new javax.swing.GroupLayout(productsPanel);
@@ -921,10 +954,10 @@ public class mainView extends javax.swing.JFrame {
                 .addComponent(scrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 448, Short.MAX_VALUE))
         );
 
-        jLabel1.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("URW Bookman", 1, 24)); // NOI18N
         jLabel1.setText("Output VAT");
 
-        jLabel2.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("URW Bookman", 1, 36)); // NOI18N
         jLabel2.setText("00");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -950,10 +983,10 @@ public class mainView extends javax.swing.JFrame {
                 .addGap(35, 35, 35))
         );
 
-        jLabel3.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("URW Bookman", 1, 24)); // NOI18N
         jLabel3.setText("Taxable sales");
 
-        jLabel4.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("URW Bookman", 1, 36)); // NOI18N
         jLabel4.setText("00");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -980,10 +1013,10 @@ public class mainView extends javax.swing.JFrame {
                 .addGap(32, 32, 32))
         );
 
-        jLabel5.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("URW Bookman", 1, 24)); // NOI18N
         jLabel5.setText("Zero-rated");
 
-        jLabel6.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("URW Bookman", 1, 36)); // NOI18N
         jLabel6.setText("00");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -1010,10 +1043,10 @@ public class mainView extends javax.swing.JFrame {
                 .addGap(31, 31, 31))
         );
 
-        jLabel7.setFont(new java.awt.Font("Liberation Sans", 1, 24)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("URW Bookman", 1, 24)); // NOI18N
         jLabel7.setText("Exempt");
 
-        jLabel8.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("URW Bookman", 1, 36)); // NOI18N
         jLabel8.setText("00");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -1041,7 +1074,7 @@ public class mainView extends javax.swing.JFrame {
         );
 
         jTable1.setBackground(new java.awt.Color(204, 204, 204));
-        jTable1.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jTable1.setFont(new java.awt.Font("URW Bookman", 1, 14)); // NOI18N
         jTable1.setForeground(new java.awt.Color(51, 51, 51));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1111,11 +1144,11 @@ public class mainView extends javax.swing.JFrame {
         jScrollPane2.setViewportView(jTable1);
 
         jButton1.setBackground(new java.awt.Color(204, 204, 204));
-        jButton1.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        jButton1.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         jButton1.setForeground(new java.awt.Color(51, 51, 51));
         jButton1.setText("Export as PDF");
 
-        jLabel9.setFont(new java.awt.Font("Liberation Sans", 1, 25)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("URW Bookman", 1, 25)); // NOI18N
         jLabel9.setText("VAT return summary - March 2026");
 
         javax.swing.GroupLayout VATreportsPanelLayout = new javax.swing.GroupLayout(VATreportsPanel);
@@ -1162,11 +1195,11 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        tableTitle3.setFont(new java.awt.Font("Liberation Sans", 1, 25)); // NOI18N
+        tableTitle3.setFont(new java.awt.Font("URW Bookman", 1, 25)); // NOI18N
         tableTitle3.setText("URA submission queue");
 
         queueTable.setBackground(new java.awt.Color(204, 204, 204));
-        queueTable.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        queueTable.setFont(new java.awt.Font("URW Bookman", 1, 15)); // NOI18N
         queueTable.setForeground(new java.awt.Color(51, 51, 51));
         queueTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1211,7 +1244,7 @@ public class mainView extends javax.swing.JFrame {
         jScrollPane3.setViewportView(queueTable);
 
         retryButton.setBackground(new java.awt.Color(204, 204, 204));
-        retryButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        retryButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         retryButton.setForeground(new java.awt.Color(51, 51, 51));
         retryButton.setText("Retry all failed");
 
@@ -1246,33 +1279,37 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        configurationTitle.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        configurationTitle.setFont(new java.awt.Font("URW Bookman", 1, 30)); // NOI18N
         configurationTitle.setText("URA API Configuration");
 
-        clientIDLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        clientIDLabel.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         clientIDLabel.setText("Client ID");
 
-        APIEndpointLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        APIEndpointLabel.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         APIEndpointLabel.setText("API Endpoint");
 
-        certificateLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        certificateLabel.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         certificateLabel.setText("Certificate (.p12)");
 
-        invoicePrefixLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        invoicePrefixLabel.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         invoicePrefixLabel.setText("Invoice prefix");
 
         IDField.setBackground(new java.awt.Color(204, 204, 204));
+        IDField.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         IDField.setForeground(new java.awt.Color(51, 51, 51));
         IDField.addActionListener(this::IDFieldActionPerformed);
 
         APIEndpointField.setBackground(new java.awt.Color(204, 204, 204));
+        APIEndpointField.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         APIEndpointField.setForeground(new java.awt.Color(51, 51, 51));
 
         certificateField.setBackground(new java.awt.Color(204, 204, 204));
+        certificateField.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         certificateField.setForeground(new java.awt.Color(51, 51, 51));
         certificateField.addActionListener(this::certificateFieldActionPerformed);
 
         invoicePrefixField.setBackground(new java.awt.Color(204, 204, 204));
+        invoicePrefixField.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         invoicePrefixField.setForeground(new java.awt.Color(51, 51, 51));
         invoicePrefixField.addActionListener(this::invoicePrefixFieldActionPerformed);
 
@@ -1286,40 +1323,38 @@ public class mainView extends javax.swing.JFrame {
         settingsPanelLayout.setHorizontalGroup(
             settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(settingsPanelLayout.createSequentialGroup()
-                .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(invoicePrefixLabel)
                     .addGroup(settingsPanelLayout.createSequentialGroup()
-                        .addGap(25, 25, 25)
-                        .addComponent(configurationTitle))
-                    .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(invoicePrefixLabel)
-                        .addGroup(settingsPanelLayout.createSequentialGroup()
-                            .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(settingsPanelLayout.createSequentialGroup()
-                                    .addGap(214, 214, 214)
-                                    .addComponent(saveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(settingsPanelLayout.createSequentialGroup()
-                                    .addGap(25, 25, 25)
-                                    .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(IDField, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(clientIDLabel)
-                                        .addComponent(certificateLabel)
-                                        .addComponent(certificateField, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                            .addGap(14, 14, 14)
-                            .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(settingsPanelLayout.createSequentialGroup()
-                                    .addGap(41, 41, 41)
-                                    .addComponent(invoicePrefixField, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(settingsPanelLayout.createSequentialGroup()
+                                .addGap(214, 214, 214)
+                                .addComponent(saveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(settingsPanelLayout.createSequentialGroup()
+                                .addGap(25, 25, 25)
+                                .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(IDField, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(clientIDLabel)
+                                    .addComponent(certificateLabel)
+                                    .addComponent(certificateField, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(configurationTitle))))
+                        .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(settingsPanelLayout.createSequentialGroup()
+                                .addGap(30, 30, 30)
+                                .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(APIEndpointLabel)
-                                    .addComponent(APIEndpointField, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))))))
-                .addContainerGap(44, Short.MAX_VALUE))
+                                    .addComponent(APIEndpointField, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(settingsPanelLayout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addComponent(invoicePrefixField, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(36, Short.MAX_VALUE))
         );
         settingsPanelLayout.setVerticalGroup(
             settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(settingsPanelLayout.createSequentialGroup()
-                .addGap(41, 41, 41)
+                .addGap(50, 50, 50)
                 .addComponent(configurationTitle)
-                .addGap(61, 61, 61)
+                .addGap(52, 52, 52)
                 .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(clientIDLabel)
                     .addComponent(APIEndpointLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -1335,7 +1370,7 @@ public class mainView extends javax.swing.JFrame {
                 .addGroup(settingsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(certificateField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(invoicePrefixField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 110, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
                 .addComponent(saveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32))
         );
@@ -1434,49 +1469,52 @@ public class mainView extends javax.swing.JFrame {
         );
 
         dashBoardButton.setBackground(new java.awt.Color(204, 204, 204));
-        dashBoardButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        dashBoardButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         dashBoardButton.setForeground(new java.awt.Color(51, 51, 51));
         dashBoardButton.setText("Dashboard");
         dashBoardButton.addActionListener(this::dashBoardButtonActionPerformed);
 
         invoiceButton.setBackground(new java.awt.Color(204, 204, 204));
-        invoiceButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        invoiceButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         invoiceButton.setForeground(new java.awt.Color(51, 51, 51));
         invoiceButton.setText("Invoices");
         invoiceButton.addActionListener(this::invoiceButtonActionPerformed);
 
         newInvoiceButton.setBackground(new java.awt.Color(204, 204, 204));
-        newInvoiceButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        newInvoiceButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         newInvoiceButton.setForeground(new java.awt.Color(51, 51, 51));
         newInvoiceButton.setText("New invoice");
         newInvoiceButton.addActionListener(this::newInvoiceButtonActionPerformed);
 
+        mainLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         mainLabel.setText("Main");
 
+        dataLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         dataLabel.setText("Data");
 
         customersButton.setBackground(new java.awt.Color(204, 204, 204));
-        customersButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        customersButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         customersButton.setForeground(new java.awt.Color(51, 51, 51));
         customersButton.setText("Customers");
         customersButton.addActionListener(this::customersButtonActionPerformed);
 
         productsButton.setBackground(new java.awt.Color(204, 204, 204));
-        productsButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        productsButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         productsButton.setForeground(new java.awt.Color(51, 51, 51));
         productsButton.setText("Products");
         productsButton.addActionListener(this::productsButtonActionPerformed);
 
+        reportsLabel.setFont(new java.awt.Font("URW Bookman", 1, 13)); // NOI18N
         reportsLabel.setText("Reports");
 
         VATbutton.setBackground(new java.awt.Color(204, 204, 204));
-        VATbutton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        VATbutton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         VATbutton.setForeground(new java.awt.Color(51, 51, 51));
         VATbutton.setText("VAT reports");
         VATbutton.addActionListener(this::VATbuttonActionPerformed);
 
         submitButton.setBackground(new java.awt.Color(204, 204, 204));
-        submitButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        submitButton.setFont(new java.awt.Font("URW Bookman", 1, 20)); // NOI18N
         submitButton.setForeground(new java.awt.Color(51, 51, 51));
         submitButton.setText("Submit queue");
         submitButton.addActionListener(this::submitButtonActionPerformed);
@@ -1559,7 +1597,7 @@ public class mainView extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(customersButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(productsButton, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                        .addComponent(productsButton, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(separator5, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
