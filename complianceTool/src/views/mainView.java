@@ -4,7 +4,6 @@
  */
 package views;
 
-import helperViews.helper;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +29,7 @@ public class mainView extends javax.swing.JFrame {
         initComponents();
         togglePanel("dashboard");
         displayLast6MonthsLabels();
-        displayValueToTable(invoiceTable);
+        seedDemoDashboardData(invoiceTable);
         updateLabel(countLabel,countTableRows(invoiceTable));
         updateLabel(amountLabel2,countSubmittedInvoices(invoiceTable));
         updateLabel(amountLabel3,countFailedInvoices(invoiceTable));
@@ -1665,54 +1664,19 @@ public class mainView extends javax.swing.JFrame {
     }//GEN-LAST:event_searchBarMousePressed
 
     private void addProductButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addProductButton3ActionPerformed
-       List<Object> entry = new ArrayList<>();
-        
-        entry.add("code");
-        entry.add("name");
-        entry.add("unit price");
-        entry.add("VAT category");
-        
-        DefaultTableModel dt = (DefaultTableModel) productsTable.getModel();
-        dt.addRow(entry.toArray());
+       insertBlankRow(productsTable);
     }//GEN-LAST:event_addProductButton3ActionPerformed
 
     private void addCustomerButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addCustomerButton2ActionPerformed
-        List<Object> entry = new ArrayList<>();
-        
-        entry.add("name");
-        entry.add("TIN");
-        entry.add("phone");
-        entry.add("Email");
-        entry.add("Invoice");
-        
-        DefaultTableModel dt = (DefaultTableModel) customerTable.getModel();
-        dt.addRow(entry.toArray());
+        insertBlankRow(customerTable);
     }//GEN-LAST:event_addCustomerButton2ActionPerformed
 
     private void newInvoiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newInvoiceActionPerformed
-        DefaultTableModel tb = (DefaultTableModel) allInvoiceTable.getModel();
-        
-        helper hp = new helper();
-        hp.setUpTable(allInvoiceTable);
-        hp.setVisible(true);
-        
-        if(!hp.isVisible()){
-            tb.addRow(hp.getRowEntries().toArray());
-        }
-        
+        insertBlankRow(allInvoiceTable);
     }//GEN-LAST:event_newInvoiceActionPerformed
 
     private void addLineButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addLineButtonActionPerformed
-        List<Object> entry = new ArrayList<>();
-        
-        entry.add("product");
-        entry.add("quantity");
-        entry.add("unit price");
-        entry.add("VAT");
-        entry.add("VAT amount");
-        
-        DefaultTableModel dt = (DefaultTableModel) invoiceTable2.getModel();
-        dt.addRow(entry.toArray());
+        insertBlankRow(invoiceTable2);
     }//GEN-LAST:event_addLineButtonActionPerformed
 
     private void togglePanel(String board){
@@ -1747,6 +1711,95 @@ public class mainView extends javax.swing.JFrame {
             label.setText(""+value);
         }
     }
+
+    private void insertRow(JTable table, Object... values) {
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        int columnCount = model.getColumnCount();
+        if (values.length != columnCount) {
+           throw new IllegalArgumentException(
+           "Expected " + columnCount + " value(s) for columns "
+           + getColumnNames(table) + " but got " + values.length + ".");
+        }
+        model.addRow(values);
+    }
+ 
+    /** Inserts a blank row so the user can type values directly into the table cells. */
+    private void insertBlankRow(JTable table) {
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.addRow(new Object[model.getColumnCount()]);
+    }
+ 
+    /** Updates an existing row in place (e.g. after editing a customer or product). */
+    private void updateRow(JTable table, int rowIndex, Object... values) {
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        if (rowIndex < 0 || rowIndex >= model.getRowCount()) {
+           throw new IndexOutOfBoundsException("Row " + rowIndex + " does not exist.");
+        }
+        for (int col = 0; col < values.length && col < model.getColumnCount(); col++) {
+           model.setValueAt(values[col], rowIndex, col);
+        }
+    }
+ 
+    /** Removes whichever row is currently selected in the given table, if any. */
+    private void removeSelectedRow(JTable table) {
+        int selected = table.getSelectedRow();
+        if (selected >= 0) {
+           ((DefaultTableModel) table.getModel()).removeRow(selected);
+        }
+    }
+ 
+    /** Clears every row from a table while keeping its columns intact. */
+    private void clearTable(JTable table) {
+        ((DefaultTableModel) table.getModel()).setRowCount(0);
+    }
+ 
+    private String getColumnNames(JTable table) {
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < model.getColumnCount(); i++) {
+            sb.append(model.getColumnName(i));
+            if (i < model.getColumnCount() - 1) sb.append(", ");
+        }
+        return sb.append("]").toString();
+    }
+ 
+    // ---- Typed, one-per-table convenience wrappers ----
+ 
+    /** invoiceTable (dashboard) columns: Invoice#, Customer, Date, Amount, Status */
+    private void addDashboardInvoiceRow(String invoiceNumber, String customer, String date, String amount, String status) {
+       insertRow(invoiceTable, invoiceNumber, customer, date, amount, status);
+    }
+ 
+    /** allInvoiceTable (Invoices panel) columns: Invoice#, Customer, TIN, Date, Total(UGX), VAT(UGX) */
+    private void addInvoiceRow(String invoiceNumber, String customer, String tin, String date, String totalUGX, String vatUGX) {
+       insertRow(allInvoiceTable, invoiceNumber, customer, tin, date, totalUGX, vatUGX);
+    }
+ 
+    /** invoiceTable2 (New invoice line items) columns: Product, Quantity, Unit price, VAT %, VAT amount */
+    private void addLineItemRow(String product, String quantity, String unitPrice, String vatPercent, String vatAmount) {
+       insertRow(invoiceTable2, product, quantity, unitPrice, vatPercent, vatAmount);
+    }
+ 
+    /** customerTable columns: Name, TIN, Phone, Email, Invoice# */
+    private void addCustomerRow(String name, String tin, String phone, String email, String invoiceNumber) {
+       insertRow(customerTable, name, tin, phone, email, invoiceNumber);
+    }
+ 
+    /** productsTable columns: Code, Name, Unit price(UGX), VAT category */
+    private void addProductRow(String code, String name, String unitPriceUGX, String vatCategory) {
+       insertRow(productsTable, code, name, unitPriceUGX, vatCategory);
+    }
+ 
+    /** jTable1 (VAT return summary) columns: Period, Taxable sales, Output VAT, Status */
+    private void addVATReportRow(String period, String taxableSales, String outputVAT, String status) {
+       insertRow(jTable1, period, taxableSales, outputVAT, status);
+    }
+ 
+    /** queueTable (URA submission queue) columns: Invoice#, Customer, Last attempt, Retries, Error, Action */
+    private void addQueueRow(String invoiceNumber, String customer, String lastAttempt, String retries, String error, String action) {
+        insertRow(queueTable, invoiceNumber, customer, lastAttempt, retries, error, action);
+    }
+
     private int countTableRows(JTable table){
         TableModel model = table.getModel();
         int rowCount = table.getRowCount();
@@ -1767,7 +1820,7 @@ public class mainView extends javax.swing.JFrame {
         int filledRows = 0;
         for (int row = 0;row < rowCount; row++){
             Object value = model.getValueAt(row,4);
-            if(value.equals("Submitted")){
+            if(value != null && value.equals("Submitted")){
                 filledRows++;
             }
         }
@@ -1779,8 +1832,10 @@ public class mainView extends javax.swing.JFrame {
         int filledRows = 0;
         for (int row = 0;row < rowCount; row++){
             Object value = model.getValueAt(row,4);
-            if(value.equals("Submitted") || value.equals("Pending")){
-                filledRows++;
+            if(value != null){
+                if (value.equals("Submitted") || value.equals("Pending")) {
+                    filledRows++;
+                }
             }
         }
         return filledRows;
@@ -1801,7 +1856,7 @@ public class mainView extends javax.swing.JFrame {
         System.out.println(amount);
         return Math.round(VATLiability);
     }
-    private void displayValueToTable(JTable table){
+    private void seedDemoDashboardData(JTable table){
         for(int i = 0;i< table.getRowCount();i++){
             for(int j = 0;j< table.getColumnCount();j++){
                  table.setValueAt(i+""+j, i,j);
