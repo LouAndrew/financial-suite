@@ -1716,17 +1716,21 @@ public class mainView extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         int columnCount = model.getColumnCount();
         if (values.length != columnCount) {
-           throw new IllegalArgumentException(
-           "Expected " + columnCount + " value(s) for columns "
-           + getColumnNames(table) + " but got " + values.length + ".");
+            throw new IllegalArgumentException(
+            "Expected " + columnCount + " value(s) for columns "
+            + getColumnNames(table) + " but got " + values.length + ".");
         }
         model.addRow(values);
+        highlightRow(table, model.getRowCount() - 1);
     }
  
     /** Inserts a blank row so the user can type values directly into the table cells. */
     private void insertBlankRow(JTable table) {
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.addRow(new Object[model.getColumnCount()]);
+        int modelRow = model.getRowCount() - 1;
+        highlightRow(table, modelRow);
+        beginEditingFirstCell(table, modelRow);
     }
  
     /** Updates an existing row in place (e.g. after editing a customer or product). */
@@ -1875,7 +1879,90 @@ public class mainView extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-
+    private void highlightRow(JTable table, int modelRow) {
+        if (modelRow < 0 || modelRow >= table.getModel().getRowCount()) {
+          return;
+        }
+        int viewRow = table.convertRowIndexToView(modelRow);
+        table.setRowSelectionInterval(viewRow, viewRow);
+        table.scrollRectToVisible(table.getCellRect(viewRow, 0, true));
+        flashRow(table, viewRow);
+    }
+ 
+/**
+ * Briefly flashes a row's background (a couple of pulses) so a newly
+ * inserted row catches the eye even before/after selection highlighting
+ * fades. Pure Swing, no external libraries.
+ */
+    private void flashRow(JTable table, int viewRow) {
+        if (viewRow < 0) {
+           return;
+        }
+        int modelRow = table.convertRowIndexToModel(viewRow);
+        ensureFlashRendererInstalled(table);
+        getFlashingRows(table).add(modelRow);
+        table.repaint();
+ 
+        javax.swing.Timer timer = new javax.swing.Timer(900, e -> {
+           getFlashingRows(table).remove(modelRow);
+           table.repaint();
+        });
+        timer.setRepeats(false);
+        timer.start();
+    }
+    /** Lazily creates and returns the per-table set of currently-flashing model row indices. */
+    @SuppressWarnings("unchecked")
+    private java.util.Set<Integer> getFlashingRows(JTable table) {
+        Object existing = table.getClientProperty("flashingRows");
+        if (existing instanceof java.util.Set) {
+           return (java.util.Set<Integer>) existing;
+        }
+        java.util.Set<Integer> flashingRows = new java.util.HashSet<>();
+        table.putClientProperty("flashingRows", flashingRows);
+        return flashingRows;
+    }
+ 
+/**
+ * Installs a renderer (once per table) that paints a soft highlight color
+ * over any row currently marked as flashing, and otherwise defers to the
+ * table's normal rendering (including normal selection highlighting).
+ */
+    private void ensureFlashRendererInstalled(JTable table) {
+        if (Boolean.TRUE.equals(table.getClientProperty("flashRendererInstalled"))) {
+          return;
+        }
+    final Color flashColor = new Color(255, 244, 179); // soft highlight yellow
+    javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
+    @Override
+    public java.awt.Component getTableCellRendererComponent(JTable tbl, Object value,
+        boolean isSelected, boolean hasFocus, int row, int column) {
+            java.awt.Component c = super.getTableCellRendererComponent(tbl, value, isSelected, hasFocus, row, column);
+            int modelRow = tbl.convertRowIndexToModel(row);
+            if (!isSelected && getFlashingRows(tbl).contains(modelRow)) {
+                c.setBackground(flashColor);
+            }
+            return c;
+        }
+    };
+    table.setDefaultRenderer(Object.class, renderer);
+    table.putClientProperty("flashRendererInstalled", Boolean.TRUE);
+    }
+/**
+ * Puts the table into edit mode on the first column of the given row and
+ * hands keyboard focus to the editor, so the user can start typing right
+ * away instead of having to click into the cell first.
+ */
+    private void beginEditingFirstCell(JTable table, int modelRow) {
+       int viewRow = table.convertRowIndexToView(modelRow);
+       javax.swing.SwingUtilities.invokeLater(() -> {
+       if (table.editCellAt(viewRow, 0)) {
+            java.awt.Component editor = table.getEditorComponent();
+            if (editor != null) {
+             editor.requestFocusInWindow();
+            }
+        }
+    });
+}
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField APIEndpointField;
     private javax.swing.JLabel APIEndpointLabel;
