@@ -21,7 +21,7 @@ public class Login extends javax.swing.JFrame {
     
     public Login() {
         setUndecorated(true);
-        setLocation(100,100);
+        setLocation(300,100);
         initComponents();
     }
 

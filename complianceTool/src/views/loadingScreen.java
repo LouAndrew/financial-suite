@@ -5,7 +5,7 @@
 package views;
 
 import javax.swing.Timer;
-
+import compliancetool.UIAnimator;
 /**
  *
  * @author louis
@@ -19,7 +19,7 @@ public class loadingScreen extends javax.swing.JFrame {
      */
     public loadingScreen() {
         setUndecorated(true);
-        setLocation(100,100);
+        setLocation(300,100);
         initComponents();
     }
 
@@ -32,26 +32,26 @@ public class loadingScreen extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel2 = new javax.swing.JLabel();
+        icon = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/axer.png"))); // NOI18N
+        icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/axer.png"))); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(196, 196, 196)
-                .addComponent(jLabel2)
-                .addContainerGap(204, Short.MAX_VALUE))
+                .addGap(195, 195, 195)
+                .addComponent(icon)
+                .addContainerGap(205, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(50, 50, 50)
-                .addComponent(jLabel2)
+                .addComponent(icon)
                 .addContainerGap(69, Short.MAX_VALUE))
         );
 
@@ -63,6 +63,8 @@ public class loadingScreen extends javax.swing.JFrame {
      */
     public void startSplash(){
         Timer timer = new Timer(3000, e -> {
+            UIAnimator ua = new UIAnimator();
+            //ua.fadeIn(icon);
              // This runs after 3000ms (3 seconds)
              // close current screen
              changeScreen();
@@ -74,8 +76,8 @@ public class loadingScreen extends javax.swing.JFrame {
         new Login().setVisible(true);
         this.dispose();
     }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel icon;
     // End of variables declaration//GEN-END:variables
 }
