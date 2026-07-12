@@ -8,6 +8,7 @@ import views.Login;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import javax.swing.UIManager;
+import views.loadingScreen;
 /**
  *
  * @author loui
@@ -39,7 +40,9 @@ public class ComplianceTool {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
-           new Login().setVisible(true);
+           loadingScreen ls = new loadingScreen();
+           ls.setVisible(true);
+           ls.startSplash();
         });
     }
 }

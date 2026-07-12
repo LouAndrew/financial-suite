@@ -24,6 +24,7 @@ public class Register extends javax.swing.JFrame {
     public Register() {
         this.roles = new String[]{"Admin","Cashier","Auditor","Accountant"};
         setLocation(100,100);
+        setUndecorated(true);
         initComponents();
         toggleWindow("step1");
     }
