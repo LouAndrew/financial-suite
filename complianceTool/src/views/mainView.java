@@ -5,10 +5,14 @@
 package views;
 
 import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
@@ -34,6 +38,7 @@ public class mainView extends javax.swing.JFrame {
         updateLabel(amountLabel2,countSubmittedInvoices(invoiceTable));
         updateLabel(amountLabel3,countFailedInvoices(invoiceTable));
         updateLabel(amountLabel,calculateVATLiability(invoiceTable));
+        moveWindow(mainView.this);
     }
 
     /**
@@ -221,6 +226,7 @@ public class mainView extends javax.swing.JFrame {
         setSize(new java.awt.Dimension(1200, 654));
 
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide.png"))); // NOI18N
+        hideButton.addActionListener(this::hideButtonActionPerformed);
 
         closeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close.png"))); // NOI18N
         closeButton.addActionListener(this::closeButtonActionPerformed);
@@ -617,18 +623,13 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel12, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jPanel11, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                        .addComponent(jPanel10, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(9, 9, 9)
                 .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(dashBoardLayout.createSequentialGroup()
-                        .addGap(0, 0, 0)
-                        .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(dashBoardLayout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(submissionStatus)))
+                    .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(submissionStatus))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
                 .addComponent(graphView, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1774,6 +1775,10 @@ public class mainView extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
 
+    private void hideButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hideButtonActionPerformed
+        this.setExtendedState(JFrame.ICONIFIED);
+    }//GEN-LAST:event_hideButtonActionPerformed
+
     private void togglePanel(String board){
         Map<String, JPanel> panel = new HashMap<> (){{
             put("dashboard",dashboardPanel);
@@ -2057,7 +2062,25 @@ public class mainView extends javax.swing.JFrame {
             }
         }
     });
-}
+    }
+    private int x = 0;
+    private int y = 0;
+    private void moveWindow(JFrame fram){
+
+        addMouseListener(new MouseAdapter(){
+            @Override
+            public void mousePressed(MouseEvent me){
+                x = me.getX();
+                y = me.getY();
+            }
+        });
+        addMouseMotionListener(new MouseMotionAdapter (){
+            @Override
+            public void mouseDragged(MouseEvent me){
+                fram.setLocation(me.getXOnScreen()-x,me.getYOnScreen()-y);
+            }
+        });
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField APIEndpointField;
     private javax.swing.JLabel APIEndpointLabel;
