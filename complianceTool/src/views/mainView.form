@@ -2345,6 +2345,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="dashBoardButton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/dashboard.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Dashboard"/>
           </Properties>
           <Events>
@@ -2353,6 +2356,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="invoiceButton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/invoices.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Invoices"/>
           </Properties>
           <Events>
@@ -2361,6 +2367,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="newInvoiceButton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/newInvoice.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="New invoice"/>
           </Properties>
           <Events>
@@ -2409,6 +2418,9 @@
       <SubComponents>
         <Component class="javax.swing.JButton" name="customersButton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/customer.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Customers"/>
           </Properties>
           <Events>
@@ -2417,6 +2429,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="productsButton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/products.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Products"/>
           </Properties>
           <Events>
@@ -2473,6 +2488,9 @@
       <SubComponents>
         <Component class="javax.swing.JButton" name="VATbutton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/VATreport.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="VAT reports"/>
           </Properties>
           <Events>
@@ -2481,6 +2499,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="submitButton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/queue.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Submit queue"/>
           </Properties>
           <Events>
@@ -2527,6 +2548,9 @@
       <SubComponents>
         <Component class="javax.swing.JButton" name="settingsButton">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/images/settings.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Settings"/>
           </Properties>
           <Events>

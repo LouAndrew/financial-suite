@@ -1526,12 +1526,15 @@ public class mainView extends javax.swing.JFrame {
 
         mainLabel.setText("Main");
 
+        dashBoardButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard.png"))); // NOI18N
         dashBoardButton.setText("Dashboard");
         dashBoardButton.addActionListener(this::dashBoardButtonActionPerformed);
 
+        invoiceButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/invoices.png"))); // NOI18N
         invoiceButton.setText("Invoices");
         invoiceButton.addActionListener(this::invoiceButtonActionPerformed);
 
+        newInvoiceButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newInvoice.png"))); // NOI18N
         newInvoiceButton.setText("New invoice");
         newInvoiceButton.addActionListener(this::newInvoiceButtonActionPerformed);
 
@@ -1565,9 +1568,11 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
+        customersButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/customer.png"))); // NOI18N
         customersButton.setText("Customers");
         customersButton.addActionListener(this::customersButtonActionPerformed);
 
+        productsButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/products.png"))); // NOI18N
         productsButton.setText("Products");
         productsButton.addActionListener(this::productsButtonActionPerformed);
 
@@ -1600,9 +1605,11 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        VATbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/VATreport.png"))); // NOI18N
         VATbutton.setText("VAT reports");
         VATbutton.addActionListener(this::VATbuttonActionPerformed);
 
+        submitButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/queue.png"))); // NOI18N
         submitButton.setText("Submit queue");
         submitButton.addActionListener(this::submitButtonActionPerformed);
 
@@ -1636,6 +1643,7 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap(8, Short.MAX_VALUE))
         );
 
+        settingsButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/settings.png"))); // NOI18N
         settingsButton.setText("Settings");
         settingsButton.addActionListener(this::settingsButtonActionPerformed);
 
