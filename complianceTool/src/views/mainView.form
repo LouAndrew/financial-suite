@@ -295,40 +295,37 @@
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
-                              <EmptySpace min="-2" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="graphView" max="32767" attributes="0"/>
-                                  <Group type="102" attributes="0">
-                                      <Group type="103" groupAlignment="0" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <EmptySpace min="-2" max="-2" attributes="0"/>
+                                      <Group type="103" groupAlignment="1" attributes="0">
+                                          <Component id="graphView" max="32767" attributes="0"/>
                                           <Group type="102" attributes="0">
                                               <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
                                               <Component id="submissionStatus" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace max="32767" attributes="0"/>
+                                              <Component id="view6" min="-2" max="-2" attributes="0"/>
+                                              <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
                                           </Group>
                                           <Group type="102" alignment="0" attributes="0">
-                                              <EmptySpace min="0" pref="50" max="32767" attributes="0"/>
-                                              <Component id="jPanel9" min="-2" max="-2" attributes="0"/>
-                                              <EmptySpace type="separate" max="-2" attributes="0"/>
-                                              <Component id="jPanel10" min="-2" max="-2" attributes="0"/>
-                                              <EmptySpace min="-2" pref="128" max="-2" attributes="0"/>
+                                              <Component id="jScrollPane4" min="-2" pref="810" max="-2" attributes="0"/>
+                                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
-                                      <Component id="view6" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="jScrollPane4" min="-2" pref="810" max="-2" attributes="0"/>
-                                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                      <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
+                                      <Component id="jPanel9" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                                      <Component id="jPanel10" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                                      <Component id="jPanel11" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                                      <Component id="jPanel12" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
-                          </Group>
-                          <Group type="102" alignment="1" attributes="0">
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Component id="jPanel11" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jPanel12" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="102" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -336,18 +333,18 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="jPanel12" alignment="1" max="32767" attributes="0"/>
-                                  <Component id="jPanel11" alignment="0" pref="0" max="32767" attributes="0"/>
-                                  <Component id="jPanel10" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="jPanel9" max="32767" attributes="0"/>
-                              </Group>
-                              <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="view6" min="-2" max="-2" attributes="0"/>
-                                  <Component id="submissionStatus" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jPanel10" max="32767" attributes="0"/>
+                                  <Component id="jPanel9" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="jPanel11" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="jPanel12" alignment="0" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace pref="98" max="32767" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="submissionStatus" min="-2" max="-2" attributes="0"/>
+                                  <Component id="view6" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="80" max="-2" attributes="0"/>
                               <Component id="graphView" min="-2" pref="28" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jScrollPane4" min="-2" max="-2" attributes="0"/>
@@ -382,6 +379,9 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="VATstatusLabel">
                           <Properties>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Comic Relief" size="13" style="0"/>
+                            </Property>
                             <Property name="text" type="java.lang.String" value="VAT return due in 5 days"/>
                           </Properties>
                         </Component>
@@ -405,7 +405,7 @@
                                                   <Component id="month3" min="-2" max="-2" attributes="0"/>
                                                   <EmptySpace min="-2" pref="101" max="-2" attributes="0"/>
                                                   <Component id="month4" min="-2" max="-2" attributes="0"/>
-                                                  <EmptySpace pref="320" max="32767" attributes="0"/>
+                                                  <EmptySpace pref="335" max="32767" attributes="0"/>
                                                   <Component id="month5" min="-2" max="-2" attributes="0"/>
                                                   <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
                                               </Group>
@@ -456,7 +456,7 @@
                         <Component class="javax.swing.JLabel" name="jLabel18">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="13" style="1"/>
+                              <Font name="Comic Relief" size="14" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Monthly invoice volume"/>
                           </Properties>
@@ -464,7 +464,7 @@
                         <Component class="javax.swing.JLabel" name="jLabel19">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="12" style="1"/>
+                              <Font name="Comic Relief" size="14" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Last 6 months"/>
                           </Properties>
@@ -583,7 +583,7 @@
                     <Component class="javax.swing.JLabel" name="submissionStatus">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="URW Bookman" size="10" style="1"/>
+                          <Font name="Comic Relief" size="10" style="1"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="3 invoices failed URA submission - retry now"/>
                       </Properties>
@@ -621,9 +621,9 @@
                                   <Component id="monthLabel" min="-2" pref="17" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="countLabel" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="comparisonLabel" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
+                                  <Component id="comparisonLabel" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -632,7 +632,7 @@
                         <Component class="javax.swing.JLabel" name="monthLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Inter" size="18" style="1"/>
+                              <Font name="Comic Relief" size="18" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="This month"/>
                           </Properties>
@@ -640,7 +640,7 @@
                         <Component class="javax.swing.JLabel" name="countLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="30" style="1"/>
+                              <Font name="Comic Relief" size="40" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -648,7 +648,7 @@
                         <Component class="javax.swing.JLabel" name="comparisonLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="13" style="1"/>
+                              <Font name="Comic Relief" size="13" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="12 vs last month"/>
                           </Properties>
@@ -671,14 +671,13 @@
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
                                           <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                                          <Component id="amountLabel" min="-2" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
-                                          <Component id="timeLabel" min="-2" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="timeLabel" min="-2" max="-2" attributes="0"/>
+                                              <Component id="amountLabel" min="-2" max="-2" attributes="0"/>
+                                          </Group>
                                       </Group>
                                   </Group>
-                                  <EmptySpace pref="32" max="32767" attributes="0"/>
+                                  <EmptySpace pref="33" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -689,9 +688,9 @@
                                   <Component id="VATlabel" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="amountLabel" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="timeLabel" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="timeLabel" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -700,7 +699,7 @@
                         <Component class="javax.swing.JLabel" name="VATlabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Inter" size="18" style="1"/>
+                              <Font name="Comic Relief" size="18" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="VAT liability"/>
                           </Properties>
@@ -708,7 +707,7 @@
                         <Component class="javax.swing.JLabel" name="amountLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="30" style="1"/>
+                              <Font name="Comic Relief" size="40" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -716,7 +715,7 @@
                         <Component class="javax.swing.JLabel" name="timeLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="13" style="1"/>
+                              <Font name="Comic Relief" size="13" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="March 2026"/>
                           </Properties>
@@ -732,7 +731,7 @@
                         <DimensionLayout dim="0">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="1" attributes="0">
-                                  <EmptySpace pref="38" max="32767" attributes="0"/>
+                                  <EmptySpace pref="47" max="32767" attributes="0"/>
                                   <Component id="submittedLabel" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
                               </Group>
@@ -753,9 +752,9 @@
                                   <Component id="submittedLabel" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="amountLabel2" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                  <Component id="rateLabel" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="rateLabel" min="-2" pref="25" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -764,7 +763,7 @@
                         <Component class="javax.swing.JLabel" name="submittedLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Inter" size="18" style="1"/>
+                              <Font name="Comic Relief" size="18" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Submitted"/>
                           </Properties>
@@ -772,7 +771,7 @@
                         <Component class="javax.swing.JLabel" name="amountLabel2">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="30" style="1"/>
+                              <Font name="Comic Relief" size="40" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -780,7 +779,7 @@
                         <Component class="javax.swing.JLabel" name="rateLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="13" style="1"/>
+                              <Font name="Comic Relief" size="13" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="0% rate"/>
                           </Properties>
@@ -796,21 +795,19 @@
                         <DimensionLayout dim="0">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" attributes="0">
-                                  <EmptySpace pref="20" max="32767" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Component id="pendingLabel" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Component id="amountLabel3" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Component id="rateLabel2" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
-                                      </Group>
-                                  </Group>
+                                  <EmptySpace max="32767" attributes="0"/>
+                                  <Component id="rateLabel2" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
+                              </Group>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+                                  <Component id="pendingLabel" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace min="0" pref="14" max="32767" attributes="0"/>
+                              </Group>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <EmptySpace min="-2" pref="60" max="-2" attributes="0"/>
+                                  <Component id="amountLabel3" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -819,11 +816,11 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="pendingLabel" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="amountLabel3" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
+                                  <Component id="amountLabel3" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                   <Component id="rateLabel2" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -832,7 +829,7 @@
                         <Component class="javax.swing.JLabel" name="pendingLabel">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Inter" size="18" style="1"/>
+                              <Font name="Comic Relief" size="18" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Failed / pending"/>
                           </Properties>
@@ -840,7 +837,7 @@
                         <Component class="javax.swing.JLabel" name="amountLabel3">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="30" style="1"/>
+                              <Font name="Comic Relief" size="40" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -848,7 +845,7 @@
                         <Component class="javax.swing.JLabel" name="rateLabel2">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="13" style="1"/>
+                              <Font name="Comic Relief" size="13" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Needs attention"/>
                           </Properties>
@@ -2340,11 +2337,17 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="mainLabel">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu" size="15" style="1"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Main"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="dashBoardButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/dashboard.png"/>
             </Property>
@@ -2356,6 +2359,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="invoiceButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/invoices.png"/>
             </Property>
@@ -2367,6 +2373,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="newInvoiceButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/newInvoice.png"/>
             </Property>
@@ -2418,6 +2427,9 @@
       <SubComponents>
         <Component class="javax.swing.JButton" name="customersButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/customer.png"/>
             </Property>
@@ -2429,6 +2441,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="productsButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/products.png"/>
             </Property>
@@ -2440,6 +2455,9 @@
         </Component>
         <Component class="javax.swing.JLabel" name="dataLabel">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu" size="15" style="1"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Data"/>
           </Properties>
         </Component>
@@ -2488,6 +2506,9 @@
       <SubComponents>
         <Component class="javax.swing.JButton" name="VATbutton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/VATreport.png"/>
             </Property>
@@ -2499,6 +2520,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="submitButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/queue.png"/>
             </Property>
@@ -2510,6 +2534,9 @@
         </Component>
         <Component class="javax.swing.JLabel" name="reportsLabel">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu" size="15" style="1"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Reports"/>
           </Properties>
         </Component>
@@ -2548,6 +2575,9 @@
       <SubComponents>
         <Component class="javax.swing.JButton" name="settingsButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/settings.png"/>
             </Property>
@@ -2559,6 +2589,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="logoutButton">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Ubuntu Sans" size="15" style="1"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Log out"/>
           </Properties>
           <Events>
