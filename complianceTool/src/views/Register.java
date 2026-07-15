@@ -40,66 +40,80 @@ public class Register extends javax.swing.JFrame {
 
         registerView = new javax.swing.JLayeredPane();
         register1 = new javax.swing.JPanel();
-        organizationLabel = new javax.swing.JLabel();
-        companyField = new javax.swing.JTextField();
-        userNameField = new javax.swing.JTextField();
-        userNameLabel = new javax.swing.JLabel();
         submitButton = new javax.swing.JButton();
         roleLabel = new javax.swing.JLabel();
         title = new javax.swing.JLabel();
         infoLabel = new javax.swing.JLabel();
         step = new javax.swing.JLabel();
-        rolePanel = new javax.swing.JPanel();
+        rolePanel = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x1A2420),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         adminButton = new javax.swing.JButton();
         cashierButton = new javax.swing.JButton();
         auditorButton = new javax.swing.JButton();
         accountantButton = new javax.swing.JButton();
         backButton3 = new javax.swing.JButton();
+        jPanel1 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x1A2420),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
+        userNameField = new javax.swing.JTextField();
+        organizationLabel = new javax.swing.JLabel();
+        companyField = new javax.swing.JTextField();
+        userNameLabel = new javax.swing.JLabel();
         register2 = new javax.swing.JPanel();
         title1 = new javax.swing.JLabel();
         continueButton = new javax.swing.JButton();
         backButton = new javax.swing.JButton();
         stepLabel = new javax.swing.JLabel();
         warningLabel = new javax.swing.JLabel();
-        addressLabel = new javax.swing.JLabel();
-        addressField = new javax.swing.JTextField();
-        phoneLabel = new javax.swing.JLabel();
-        phoneField = new javax.swing.JTextField();
-        emailLabel = new javax.swing.JLabel();
-        emailField = new javax.swing.JTextField();
-        TINlabel = new javax.swing.JLabel();
-        TINfield = new javax.swing.JTextField();
-        VATlabel = new javax.swing.JLabel();
+        jPanel2 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x1A2420),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         VATfield = new javax.swing.JTextField();
-        businessnameLabel = new javax.swing.JLabel();
+        VATlabel = new javax.swing.JLabel();
         businessNameField = new javax.swing.JTextField();
+        businessnameLabel = new javax.swing.JLabel();
+        TINfield = new javax.swing.JTextField();
+        TINlabel = new javax.swing.JLabel();
+        jPanel3 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x1A2420),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
+        emailField = new javax.swing.JTextField();
+        emailLabel = new javax.swing.JLabel();
+        phoneField = new javax.swing.JTextField();
+        phoneLabel = new javax.swing.JLabel();
+        addressField = new javax.swing.JTextField();
+        addressLabel = new javax.swing.JLabel();
         register3 = new javax.swing.JPanel();
         createButton = new javax.swing.JButton();
         title2 = new javax.swing.JLabel();
         stepLabel1 = new javax.swing.JLabel();
         infoLabel1 = new javax.swing.JLabel();
-        passwordLabel = new javax.swing.JLabel();
-        passwordField = new javax.swing.JTextField();
-        confirmLabel = new javax.swing.JLabel();
-        confirmField = new javax.swing.JTextField();
         requirementsLabel = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         requirementsArea = new javax.swing.JTextArea();
         backButton2 = new javax.swing.JButton();
+        jPanel4 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x1A2420),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
+        confirmField = new javax.swing.JTextField();
+        confirmLabel = new javax.swing.JLabel();
+        passwordField = new javax.swing.JTextField();
+        passwordLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
         setSize(new java.awt.Dimension(753, 480));
-
-        organizationLabel.setFont(new java.awt.Font("Caladea", 1, 20)); // NOI18N
-        organizationLabel.setText("User name");
-
-        companyField.setFont(new java.awt.Font("Caladea", 1, 25)); // NOI18N
-
-        userNameField.setFont(new java.awt.Font("Caladea", 1, 25)); // NOI18N
-
-        userNameLabel.setFont(new java.awt.Font("Caladea", 1, 20)); // NOI18N
-        userNameLabel.setText("Full name");
 
         submitButton.setFont(new java.awt.Font("Caladea", 1, 25)); // NOI18N
         submitButton.setText("Continue");
@@ -163,49 +177,90 @@ public class Register extends javax.swing.JFrame {
         backButton3.setLabel("Back");
         backButton3.addActionListener(this::backButton3ActionPerformed);
 
+        userNameField.setFont(new java.awt.Font("Caladea", 1, 25)); // NOI18N
+
+        organizationLabel.setFont(new java.awt.Font("Caladea", 1, 20)); // NOI18N
+        organizationLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        organizationLabel.setText("User name");
+
+        companyField.setFont(new java.awt.Font("Caladea", 1, 25)); // NOI18N
+
+        userNameLabel.setFont(new java.awt.Font("Caladea", 1, 20)); // NOI18N
+        userNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        userNameLabel.setText("Company name");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(44, 44, 44)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(companyField, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
+                            .addComponent(userNameField)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(64, 64, 64)
+                        .addComponent(organizationLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(56, 56, 56)
+                        .addComponent(userNameLabel)))
+                .addContainerGap(49, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addComponent(organizationLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(userNameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 76, Short.MAX_VALUE)
+                .addComponent(userNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(companyField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(22, 22, 22))
+        );
+
         javax.swing.GroupLayout register1Layout = new javax.swing.GroupLayout(register1);
         register1.setLayout(register1Layout);
         register1Layout.setHorizontalGroup(
             register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(register1Layout.createSequentialGroup()
-                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(register1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(backButton3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(register1Layout.createSequentialGroup()
-                        .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(register1Layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(userNameLabel)
-                                .addGap(332, 332, 332)
-                                .addComponent(infoLabel))
-                            .addGroup(register1Layout.createSequentialGroup()
-                                .addGap(360, 360, 360)
-                                .addComponent(roleLabel)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
-            .addGroup(register1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(organizationLabel)
-                    .addComponent(userNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
-                    .addComponent(companyField))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 109, Short.MAX_VALUE)
-                .addComponent(rolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(19, 19, 19))
             .addGroup(register1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(title)
                 .addGap(347, 347, 347)
                 .addComponent(step)
                 .addContainerGap())
+            .addGroup(register1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(register1Layout.createSequentialGroup()
+                        .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(register1Layout.createSequentialGroup()
+                                .addComponent(backButton3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(register1Layout.createSequentialGroup()
+                                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(register1Layout.createSequentialGroup()
+                                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(164, 164, 164)
+                                        .addComponent(infoLabel))
+                                    .addGroup(register1Layout.createSequentialGroup()
+                                        .addGap(354, 354, 354)
+                                        .addComponent(roleLabel)))
+                                .addGap(0, 41, Short.MAX_VALUE)))
+                        .addContainerGap())
+                    .addGroup(register1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(rolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(19, 19, 19))))
         );
         register1Layout.setVerticalGroup(
             register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(register1Layout.createSequentialGroup()
-                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(register1Layout.createSequentialGroup()
                         .addGap(5, 5, 5)
                         .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -216,17 +271,12 @@ public class Register extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(infoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(rolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(rolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE))
                     .addGroup(register1Layout.createSequentialGroup()
-                        .addGap(130, 130, 130)
-                        .addComponent(userNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(userNameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(28, 28, 28)
-                        .addComponent(organizationLabel)
-                        .addGap(19, 19, 19)
-                        .addComponent(companyField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(44, 44, 44)))
                 .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(backButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -248,35 +298,104 @@ public class Register extends javax.swing.JFrame {
 
         warningLabel.setText("Your TIN must match your EFRIS registration exactly");
 
-        addressLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        addressLabel.setText("Business address");
-
-        addressField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-
-        phoneLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        phoneLabel.setText("Phone");
-
-        phoneField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-
-        emailLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        emailLabel.setText("Business email");
-
-        emailField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-
-        TINlabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        TINlabel.setText("Business TIN");
-
-        TINfield.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        VATfield.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
 
         VATlabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         VATlabel.setText("VAT Registration");
 
-        VATfield.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        businessNameField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
 
         businessnameLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         businessnameLabel.setText("Registered business name");
 
-        businessNameField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        TINfield.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        TINfield.addActionListener(this::TINfieldActionPerformed);
+
+        TINlabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        TINlabel.setText("Business TIN");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(VATlabel)
+                    .addComponent(TINlabel)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(businessNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                        .addComponent(TINfield, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(businessnameLabel, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(VATfield, javax.swing.GroupLayout.Alignment.LEADING)))
+                .addGap(0, 16, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(TINlabel)
+                .addGap(18, 18, 18)
+                .addComponent(TINfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                .addComponent(businessnameLabel)
+                .addGap(18, 18, 18)
+                .addComponent(businessNameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(32, 32, 32)
+                .addComponent(VATlabel)
+                .addGap(18, 18, 18)
+                .addComponent(VATfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
+        );
+
+        emailField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+
+        emailLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        emailLabel.setText("Business email");
+
+        phoneField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+
+        phoneLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        phoneLabel.setText("Phone");
+
+        addressField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+
+        addressLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        addressLabel.setText("Business address");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addContainerGap(15, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(phoneLabel)
+                        .addComponent(emailField, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                        .addComponent(emailLabel)
+                        .addComponent(phoneField)
+                        .addComponent(addressField))
+                    .addComponent(addressLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(addressLabel)
+                .addGap(18, 18, 18)
+                .addComponent(addressField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
+                .addComponent(phoneLabel)
+                .addGap(18, 18, 18)
+                .addComponent(phoneField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42)
+                .addComponent(emailLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(emailField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
+        );
 
         javax.swing.GroupLayout register2Layout = new javax.swing.GroupLayout(register2);
         register2.setLayout(register2Layout);
@@ -285,42 +404,25 @@ public class Register extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
                 .addGap(115, 115, 115)
                 .addComponent(warningLabel)
-                .addGap(64, 312, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(register2Layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(register2Layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(VATlabel)
-                            .addComponent(businessnameLabel)
-                            .addComponent(TINlabel)
-                            .addComponent(TINfield, javax.swing.GroupLayout.DEFAULT_SIZE, 255, Short.MAX_VALUE)
-                            .addComponent(businessNameField)
-                            .addComponent(VATfield))
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(addressField)
-                            .addGroup(register2Layout.createSequentialGroup()
-                                .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(emailLabel, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(phoneLabel, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(addressLabel, javax.swing.GroupLayout.Alignment.LEADING))
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addComponent(phoneField)
-                            .addComponent(emailField)))
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(title1)
-                                .addGap(139, 139, 139)
-                                .addComponent(stepLabel))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
-                                .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(continueButton, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap())
+                        .addGap(0, 186, Short.MAX_VALUE)
+                        .addComponent(title1)
+                        .addGap(139, 139, 139)
+                        .addComponent(stepLabel))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
+                        .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(continueButton, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18))
         );
         register2Layout.setVerticalGroup(
             register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -328,41 +430,22 @@ public class Register extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(register2Layout.createSequentialGroup()
-                        .addComponent(stepLabel)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(continueButton, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap())
-                    .addGroup(register2Layout.createSequentialGroup()
                         .addComponent(title1)
                         .addGap(14, 14, 14)
-                        .addComponent(warningLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(warningLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(stepLabel))
+                .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(register2Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(register2Layout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(addressLabel)
-                            .addComponent(TINlabel))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(TINfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(addressField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(42, 42, 42)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(businessnameLabel)
-                            .addComponent(phoneLabel))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(phoneField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(businessNameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(48, 48, 48)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(VATlabel)
-                            .addComponent(emailLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(emailField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(VATfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(34, 124, Short.MAX_VALUE))))
+                            .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(continueButton, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap())
         );
 
         createButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
@@ -376,16 +459,6 @@ public class Register extends javax.swing.JFrame {
 
         infoLabel1.setText("One last step to secure your account");
 
-        passwordLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        passwordLabel.setText("Password");
-
-        passwordField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-
-        confirmLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-        confirmLabel.setText("Confirm password");
-
-        confirmField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
-
         requirementsLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
         requirementsLabel.setText("Password requirements");
 
@@ -398,44 +471,77 @@ public class Register extends javax.swing.JFrame {
         backButton2.setText("Back");
         backButton2.addActionListener(this::backButton2ActionPerformed);
 
+        confirmField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+
+        confirmLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        confirmLabel.setText("Confirm password");
+
+        passwordField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+
+        passwordLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        passwordLabel.setText("Password");
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(49, 49, 49)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(confirmLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 185, Short.MAX_VALUE)
+                    .addComponent(passwordLabel)
+                    .addComponent(confirmField)
+                    .addComponent(passwordField))
+                .addContainerGap(64, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addComponent(passwordLabel)
+                .addGap(18, 18, 18)
+                .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
+                .addComponent(confirmLabel)
+                .addGap(18, 18, 18)
+                .addComponent(confirmField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34))
+        );
+
         javax.swing.GroupLayout register3Layout = new javax.swing.GroupLayout(register3);
         register3.setLayout(register3Layout);
         register3Layout.setHorizontalGroup(
             register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(register3Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(register3Layout.createSequentialGroup()
-                        .addComponent(passwordLabel)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 267, Short.MAX_VALUE)
-                        .addComponent(infoLabel1)
-                        .addGap(138, 138, 138))
-                    .addGroup(register3Layout.createSequentialGroup()
-                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(passwordField)
-                            .addComponent(confirmLabel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(confirmField, javax.swing.GroupLayout.Alignment.LEADING))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(requirementsLabel)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(39, 39, 39))))
-            .addGroup(register3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(backButton2)
-                .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(register3Layout.createSequentialGroup()
-                        .addGap(100, 100, 100)
-                        .addComponent(title2)
-                        .addGap(69, 302, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(createButton)
-                        .addContainerGap())))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(stepLabel1)
                 .addContainerGap())
+            .addGroup(register3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(register3Layout.createSequentialGroup()
+                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
+                                .addComponent(infoLabel1)
+                                .addGap(138, 138, 138))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
+                                .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(requirementsLabel)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(39, 39, 39))))
+                    .addGroup(register3Layout.createSequentialGroup()
+                        .addComponent(backButton2)
+                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(register3Layout.createSequentialGroup()
+                                .addGap(100, 100, 100)
+                                .addComponent(title2)
+                                .addGap(69, 302, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(createButton)
+                                .addContainerGap())))))
         );
         register3Layout.setVerticalGroup(
             register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -452,14 +558,8 @@ public class Register extends javax.swing.JFrame {
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(register3Layout.createSequentialGroup()
                         .addGap(38, 38, 38)
-                        .addComponent(passwordLabel)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(82, 82, 82)
-                        .addComponent(confirmLabel)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(confirmField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(31, 153, Short.MAX_VALUE))
+                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(99, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(stepLabel1)
@@ -595,6 +695,10 @@ public class Register extends javax.swing.JFrame {
     private void auditorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_auditorButtonActionPerformed
         setUserRole(roles[2]);
     }//GEN-LAST:event_auditorButtonActionPerformed
+
+    private void TINfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TINfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TINfieldActionPerformed
     private void toggleWindow(String board){
         Map<String, JPanel> panel = new HashMap<>(){{
            put("step1",register1);
@@ -654,6 +758,10 @@ public class Register extends javax.swing.JFrame {
     private javax.swing.JLabel emailLabel;
     private javax.swing.JLabel infoLabel;
     private javax.swing.JLabel infoLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel organizationLabel;
     private javax.swing.JTextField passwordField;
