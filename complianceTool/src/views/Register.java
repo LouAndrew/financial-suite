@@ -4,6 +4,9 @@
  */
 package views;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JFrame;
@@ -27,6 +30,7 @@ public class Register extends javax.swing.JFrame {
         setLocation(300,100);
         setUndecorated(true);
         initComponents();
+        moveWindow(this);
         toggleWindow("step1");
     }
 
@@ -889,7 +893,24 @@ public class Register extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
+    private int x = 0;
+    private int y = 0;
+    public void moveWindow(JFrame fram){
 
+        addMouseListener(new MouseAdapter(){
+            @Override
+            public void mousePressed(MouseEvent me){
+                x = me.getX();
+                y = me.getY();
+            }
+        });
+        addMouseMotionListener(new MouseMotionAdapter (){
+            @Override
+            public void mouseDragged(MouseEvent me){
+                fram.setLocation(me.getXOnScreen()-x,me.getYOnScreen()-y);
+            }
+        });
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField TINfield;
     private javax.swing.JLabel TINlabel;
