@@ -4,6 +4,7 @@
  */
 package views;
 
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 /**
@@ -47,6 +48,8 @@ public class Login extends javax.swing.JFrame {
         setupButton = new javax.swing.JButton();
         heading = new javax.swing.JLabel();
         passwordResetButton = new javax.swing.JButton();
+        closeButton = new javax.swing.JButton();
+        hideButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(102, 102, 102));
@@ -147,6 +150,12 @@ public class Login extends javax.swing.JFrame {
                 .addGap(6, 6, 6))
         );
 
+        closeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close.png"))); // NOI18N
+        closeButton.addActionListener(this::closeButtonActionPerformed);
+
+        hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide.png"))); // NOI18N
+        hideButton.addActionListener(this::hideButtonActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -154,13 +163,20 @@ public class Login extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(193, Short.MAX_VALUE)
                 .addComponent(panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(193, 193, 193))
+                .addGap(123, 123, 123)
+                .addComponent(hideButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(closeButton)
+                .addGap(12, 12, 12))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(closeButton)
+                    .addComponent(hideButton)
+                    .addComponent(panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -193,6 +209,14 @@ public class Login extends javax.swing.JFrame {
     private void UsernameFeildMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UsernameFeildMouseClicked
         UsernameFeild.setText("");
     }//GEN-LAST:event_UsernameFeildMouseClicked
+
+    private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_closeButtonActionPerformed
+
+    private void hideButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hideButtonActionPerformed
+        this.setExtendedState(JFrame.ICONIFIED);
+    }//GEN-LAST:event_hideButtonActionPerformed
      private boolean AreFieldsFull(String arr[]){
         
         for (String a : arr){
@@ -218,7 +242,9 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JButton SubmitButton;
     private javax.swing.JLabel UserNameLabel;
     private javax.swing.JTextField UsernameFeild;
+    private javax.swing.JButton closeButton;
     private javax.swing.JLabel heading;
+    private javax.swing.JButton hideButton;
     private javax.swing.JPanel panel;
     private javax.swing.JButton passwordResetButton;
     private javax.swing.JButton setupButton;
