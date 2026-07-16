@@ -67,11 +67,15 @@ public class Login extends javax.swing.JFrame {
 
         UserNameLabel.setFont(new java.awt.Font("Caladea", 1, 24)); // NOI18N
         UserNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        UserNameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/person2.png"))); // NOI18N
         UserNameLabel.setText("User name");
+        UserNameLabel.setIconTextGap(10);
 
         PassWordLabel.setFont(new java.awt.Font("Caladea", 1, 24)); // NOI18N
         PassWordLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        PassWordLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/password.png"))); // NOI18N
         PassWordLabel.setText("Password");
+        PassWordLabel.setIconTextGap(10);
 
         PasswordFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         PasswordFeild.setText("louisandrew");
@@ -118,14 +122,16 @@ public class Login extends javax.swing.JFrame {
                             .addGroup(panelLayout.createSequentialGroup()
                                 .addGap(56, 56, 56)
                                 .addComponent(heading, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(SubmitButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLayout.createSequentialGroup()
-                                .addComponent(PassWordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(22, 22, 22)))
+                            .addComponent(SubmitButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(58, 58, 58))))
             .addGroup(panelLayout.createSequentialGroup()
-                .addGap(70, 70, 70)
-                .addComponent(UserNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelLayout.createSequentialGroup()
+                        .addGap(70, 70, 70)
+                        .addComponent(UserNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(panelLayout.createSequentialGroup()
+                        .addGap(64, 64, 64)
+                        .addComponent(PassWordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         panelLayout.setVerticalGroup(
