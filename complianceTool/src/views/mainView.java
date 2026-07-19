@@ -436,13 +436,13 @@ public class mainView extends javax.swing.JFrame {
         submissionStatus.setFont(new java.awt.Font("Comic Relief", 1, 10)); // NOI18N
         submissionStatus.setText("3 invoices failed URA submission - retry now");
 
-        monthLabel.setFont(new java.awt.Font("Comic Relief", 1, 18)); // NOI18N
+        monthLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 16)); // NOI18N
         monthLabel.setText("This month");
 
-        countLabel.setFont(new java.awt.Font("Comic Relief", 1, 40)); // NOI18N
+        countLabel.setFont(new java.awt.Font("JetBrains Mono ExtraLight", 1, 40)); // NOI18N
         countLabel.setText("00");
 
-        comparisonLabel.setFont(new java.awt.Font("Comic Relief", 1, 13)); // NOI18N
+        comparisonLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 13)); // NOI18N
         comparisonLabel.setText("12 vs last month");
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
@@ -459,7 +459,7 @@ public class mainView extends javax.swing.JFrame {
                     .addGroup(jPanel9Layout.createSequentialGroup()
                         .addGap(61, 61, 61)
                         .addComponent(countLabel)))
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
         jPanel9Layout.setVerticalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -473,13 +473,13 @@ public class mainView extends javax.swing.JFrame {
                 .addGap(12, 12, 12))
         );
 
-        VATlabel.setFont(new java.awt.Font("Comic Relief", 1, 18)); // NOI18N
+        VATlabel.setFont(new java.awt.Font("JetBrains Mono", 1, 16)); // NOI18N
         VATlabel.setText("VAT liability");
 
-        amountLabel.setFont(new java.awt.Font("Comic Relief", 1, 40)); // NOI18N
+        amountLabel.setFont(new java.awt.Font("JetBrains Mono ExtraLight", 1, 40)); // NOI18N
         amountLabel.setText("00");
 
-        timeLabel.setFont(new java.awt.Font("Comic Relief", 1, 13)); // NOI18N
+        timeLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 13)); // NOI18N
         timeLabel.setText("March 2026");
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
@@ -496,7 +496,7 @@ public class mainView extends javax.swing.JFrame {
                         .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(timeLabel)
                             .addComponent(amountLabel))))
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -510,29 +510,30 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        submittedLabel.setFont(new java.awt.Font("Comic Relief", 1, 18)); // NOI18N
+        submittedLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 16)); // NOI18N
         submittedLabel.setText("Submitted");
 
-        amountLabel2.setFont(new java.awt.Font("Comic Relief", 1, 40)); // NOI18N
+        amountLabel2.setFont(new java.awt.Font("JetBrains Mono ExtraLight", 1, 40)); // NOI18N
         amountLabel2.setText("00");
 
-        rateLabel.setFont(new java.awt.Font("Comic Relief", 1, 13)); // NOI18N
+        rateLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 13)); // NOI18N
         rateLabel.setText("0% rate");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
         jPanel11.setLayout(jPanel11Layout);
         jPanel11Layout.setHorizontalGroup(
             jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
-                .addContainerGap(47, Short.MAX_VALUE)
-                .addComponent(submittedLabel)
-                .addGap(35, 35, 35))
             .addGroup(jPanel11Layout.createSequentialGroup()
-                .addGap(61, 61, 61)
                 .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(rateLabel)
-                    .addComponent(amountLabel2))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addGap(61, 61, 61)
+                        .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(rateLabel)
+                            .addComponent(amountLabel2)))
+                    .addGroup(jPanel11Layout.createSequentialGroup()
+                        .addGap(45, 45, 45)
+                        .addComponent(submittedLabel)))
+                .addContainerGap(54, Short.MAX_VALUE))
         );
         jPanel11Layout.setVerticalGroup(
             jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -546,13 +547,13 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pendingLabel.setFont(new java.awt.Font("Comic Relief", 1, 18)); // NOI18N
+        pendingLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 16)); // NOI18N
         pendingLabel.setText("Failed / pending");
 
-        amountLabel3.setFont(new java.awt.Font("Comic Relief", 1, 40)); // NOI18N
+        amountLabel3.setFont(new java.awt.Font("JetBrains Mono ExtraLight", 1, 40)); // NOI18N
         amountLabel3.setText("00");
 
-        rateLabel2.setFont(new java.awt.Font("Comic Relief", 1, 13)); // NOI18N
+        rateLabel2.setFont(new java.awt.Font("JetBrains Mono", 1, 13)); // NOI18N
         rateLabel2.setText("Needs attention");
 
         javax.swing.GroupLayout jPanel12Layout = new javax.swing.GroupLayout(jPanel12);
@@ -566,7 +567,7 @@ public class mainView extends javax.swing.JFrame {
             .addGroup(jPanel12Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(pendingLabel)
-                .addGap(0, 14, Short.MAX_VALUE))
+                .addGap(0, 12, Short.MAX_VALUE))
             .addGroup(jPanel12Layout.createSequentialGroup()
                 .addGap(60, 60, 60)
                 .addComponent(amountLabel3)
@@ -604,14 +605,15 @@ public class mainView extends javax.swing.JFrame {
                                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 810, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE))))
                     .addGroup(dashBoardLayout.createSequentialGroup()
-                        .addGap(34, 34, 34)
+                        .addGap(39, 39, 39)
                         .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addGap(9, 9, 9))
         );
         dashBoardLayout.setVerticalGroup(
@@ -619,11 +621,15 @@ public class mainView extends javax.swing.JFrame {
             .addGroup(dashBoardLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(18, 18, 18)
+                    .addGroup(dashBoardLayout.createSequentialGroup()
+                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(18, 18, 18))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashBoardLayout.createSequentialGroup()
+                        .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(10, 10, 10)))
                 .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(submissionStatus)
                     .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -986,7 +992,7 @@ public class mainView extends javax.swing.JFrame {
         addProductButton3.setText("+ Add Product");
         addProductButton3.addActionListener(this::addProductButton3ActionPerformed);
 
-        productsTable.setFont(new java.awt.Font("URW Gothic", 1, 13)); // NOI18N
+        productsTable.setFont(new java.awt.Font("JetBrains Mono", 1, 15)); // NOI18N
         productsTable.setForeground(new java.awt.Color(51, 51, 51));
         productsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1522,20 +1528,20 @@ public class mainView extends javax.swing.JFrame {
                 .addComponent(settingsPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        mainLabel.setFont(new java.awt.Font("Ubuntu", 1, 15)); // NOI18N
+        mainLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 15)); // NOI18N
         mainLabel.setText("Main");
 
-        dashBoardButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        dashBoardButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         dashBoardButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard.png"))); // NOI18N
         dashBoardButton.setText("Dashboard");
         dashBoardButton.addActionListener(this::dashBoardButtonActionPerformed);
 
-        invoiceButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        invoiceButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         invoiceButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/invoices.png"))); // NOI18N
         invoiceButton.setText("Invoices");
         invoiceButton.addActionListener(this::invoiceButtonActionPerformed);
 
-        newInvoiceButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        newInvoiceButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         newInvoiceButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/newInvoice.png"))); // NOI18N
         newInvoiceButton.setText("New invoice");
         newInvoiceButton.addActionListener(this::newInvoiceButtonActionPerformed);
@@ -1570,17 +1576,17 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
-        customersButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        customersButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         customersButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/customer.png"))); // NOI18N
         customersButton.setText("Customers");
         customersButton.addActionListener(this::customersButtonActionPerformed);
 
-        productsButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        productsButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         productsButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/products.png"))); // NOI18N
         productsButton.setText("Products");
         productsButton.addActionListener(this::productsButtonActionPerformed);
 
-        dataLabel.setFont(new java.awt.Font("Ubuntu", 1, 15)); // NOI18N
+        dataLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 15)); // NOI18N
         dataLabel.setText("Data");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -1610,17 +1616,17 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        VATbutton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        VATbutton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         VATbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/VATreport.png"))); // NOI18N
         VATbutton.setText("VAT reports");
         VATbutton.addActionListener(this::VATbuttonActionPerformed);
 
-        submitButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        submitButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         submitButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/queue.png"))); // NOI18N
         submitButton.setText("Submit queue");
         submitButton.addActionListener(this::submitButtonActionPerformed);
 
-        reportsLabel.setFont(new java.awt.Font("Ubuntu", 1, 15)); // NOI18N
+        reportsLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 15)); // NOI18N
         reportsLabel.setText("Reports");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -1648,15 +1654,15 @@ public class mainView extends javax.swing.JFrame {
                 .addComponent(VATbutton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(8, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        settingsButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        settingsButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         settingsButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/settings.png"))); // NOI18N
         settingsButton.setText("Settings");
         settingsButton.addActionListener(this::settingsButtonActionPerformed);
 
-        logoutButton.setFont(new java.awt.Font("Ubuntu Sans", 1, 15)); // NOI18N
+        logoutButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 15)); // NOI18N
         logoutButton.setText("Log out");
         logoutButton.addActionListener(this::logoutButtonActionPerformed);
 

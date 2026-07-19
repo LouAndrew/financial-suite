@@ -67,11 +67,11 @@ public class Login extends javax.swing.JFrame {
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide.png"))); // NOI18N
         hideButton.addActionListener(this::hideButtonActionPerformed);
 
-        heading.setFont(new java.awt.Font("Caladea", 1, 30)); // NOI18N
+        heading.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 30)); // NOI18N
         heading.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         heading.setText("LOGIN");
 
-        UsernameFeild.setFont(new java.awt.Font("Caladea", 0, 18)); // NOI18N
+        UsernameFeild.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         UsernameFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         UsernameFeild.setText("Louis Andrew");
         UsernameFeild.setBorder(null);
@@ -81,18 +81,19 @@ public class Login extends javax.swing.JFrame {
             }
         });
 
-        UserNameLabel.setFont(new java.awt.Font("Caladea", 1, 24)); // NOI18N
+        UserNameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 24)); // NOI18N
         UserNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         UserNameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/person2.png"))); // NOI18N
         UserNameLabel.setText("User name");
         UserNameLabel.setIconTextGap(10);
 
-        PassWordLabel.setFont(new java.awt.Font("Caladea", 1, 24)); // NOI18N
+        PassWordLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 24)); // NOI18N
         PassWordLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         PassWordLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/password.png"))); // NOI18N
         PassWordLabel.setText("Password");
         PassWordLabel.setIconTextGap(10);
 
+        PasswordFeild.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         PasswordFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         PasswordFeild.setText("louisandrew");
         PasswordFeild.setBorder(null);
@@ -101,17 +102,18 @@ public class Login extends javax.swing.JFrame {
                 PasswordFeildMouseClicked(evt);
             }
         });
+        PasswordFeild.addActionListener(this::PasswordFeildActionPerformed);
 
-        SubmitButton.setFont(new java.awt.Font("Caladea", 1, 18)); // NOI18N
+        SubmitButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 18)); // NOI18N
         SubmitButton.setText("Sign in");
         SubmitButton.setBorderPainted(false);
         SubmitButton.addActionListener(this::SubmitButtonActionPerformed);
 
-        setupButton.setFont(new java.awt.Font("Caladea", 1, 14)); // NOI18N
+        setupButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 14)); // NOI18N
         setupButton.setText("Setup account");
         setupButton.addActionListener(this::setupButtonActionPerformed);
 
-        passwordResetButton.setFont(new java.awt.Font("Caladea", 1, 14)); // NOI18N
+        passwordResetButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 14)); // NOI18N
         passwordResetButton.setText("Forgot Password");
 
         javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
@@ -120,41 +122,40 @@ public class Login extends javax.swing.JFrame {
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLayout.createSequentialGroup()
-                        .addComponent(passwordResetButton, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
-                        .addComponent(setupButton, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(UsernameFeild, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 207, Short.MAX_VALUE)
-                            .addComponent(PasswordFeild, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 207, Short.MAX_VALUE)
-                            .addComponent(SubmitButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(58, 58, 58))))
+                .addComponent(passwordResetButton)
+                .addGap(18, 18, 18)
+                .addComponent(setupButton, javax.swing.GroupLayout.DEFAULT_SIZE, 155, Short.MAX_VALUE)
+                .addContainerGap())
             .addGroup(panelLayout.createSequentialGroup()
-                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelLayout.createSequentialGroup()
-                        .addGap(70, 70, 70)
-                        .addComponent(UserNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelLayout.createSequentialGroup()
-                        .addGap(64, 64, 64)
-                        .addComponent(PassWordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(68, 68, 68)
+                .addComponent(SubmitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(panelLayout.createSequentialGroup()
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(panelLayout.createSequentialGroup()
+                            .addGap(70, 70, 70)
+                            .addComponent(PasswordFeild, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(panelLayout.createSequentialGroup()
+                            .addGap(88, 88, 88)
+                            .addComponent(PassWordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(UserNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(UsernameFeild, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         panelLayout.setVerticalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
+                .addContainerGap()
                 .addComponent(UserNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(UsernameFeild, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(PassWordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(PasswordFeild, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addComponent(SubmitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -168,7 +169,7 @@ public class Login extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(82, Short.MAX_VALUE)
+                .addContainerGap(51, Short.MAX_VALUE)
                 .addComponent(panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(23, 23, 23))
         );
@@ -261,6 +262,10 @@ public class Login extends javax.swing.JFrame {
     private void hideButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hideButtonActionPerformed
         this.setExtendedState(JFrame.ICONIFIED);
     }//GEN-LAST:event_hideButtonActionPerformed
+
+    private void PasswordFeildActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFeildActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PasswordFeildActionPerformed
      private boolean AreFieldsFull(String arr[]){
         
         for (String a : arr){

@@ -129,42 +129,46 @@ public class Register extends javax.swing.JFrame {
         setResizable(false);
         setSize(new java.awt.Dimension(753, 480));
 
-        submitButton.setFont(new java.awt.Font("Caladea", 1, 28)); // NOI18N
+        submitButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 28)); // NOI18N
         submitButton.setForeground(new java.awt.Color(255, 255, 255));
         submitButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/front-arrow.png"))); // NOI18N
         submitButton.setText("Continue");
         submitButton.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         submitButton.addActionListener(this::submitButtonActionPerformed);
 
-        roleLabel.setFont(new java.awt.Font("Caladea", 1, 20)); // NOI18N
+        roleLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         roleLabel.setForeground(new java.awt.Color(255, 255, 255));
         roleLabel.setText("Select role");
 
-        title.setFont(new java.awt.Font("Caladea", 1, 36)); // NOI18N
+        title.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 36)); // NOI18N
         title.setForeground(new java.awt.Color(255, 255, 255));
         title.setText("Register");
         title.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         title.setIconTextGap(15);
 
-        step.setFont(new java.awt.Font("Caladea", 1, 13)); // NOI18N
+        step.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
         step.setForeground(new java.awt.Color(255, 255, 255));
         step.setText("Step 1 of 3");
 
+        adminButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         adminButton.setForeground(new java.awt.Color(255, 255, 255));
         adminButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/admin.png"))); // NOI18N
         adminButton.setText("Admin");
         adminButton.addActionListener(this::adminButtonActionPerformed);
 
+        cashierButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         cashierButton.setForeground(new java.awt.Color(255, 255, 255));
         cashierButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/cashier.png"))); // NOI18N
         cashierButton.setText("Cashier");
         cashierButton.addActionListener(this::cashierButtonActionPerformed);
 
+        auditorButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         auditorButton.setForeground(new java.awt.Color(255, 255, 255));
         auditorButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/auditor.png"))); // NOI18N
         auditorButton.setText("Auditor");
         auditorButton.addActionListener(this::auditorButtonActionPerformed);
 
+        accountantButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         accountantButton.setForeground(new java.awt.Color(255, 255, 255));
         accountantButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/accountant.png"))); // NOI18N
         accountantButton.setText("Accountant");
@@ -201,25 +205,25 @@ public class Register extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        backButton3.setFont(new java.awt.Font("Caladea", 1, 28)); // NOI18N
+        backButton3.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 28)); // NOI18N
         backButton3.setForeground(new java.awt.Color(255, 255, 255));
         backButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back-arrow.png"))); // NOI18N
         backButton3.setLabel("Back");
         backButton3.addActionListener(this::backButton3ActionPerformed);
 
-        userNameField.setFont(new java.awt.Font("Caladea", 1, 25)); // NOI18N
+        userNameField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 25)); // NOI18N
         userNameField.setForeground(new java.awt.Color(255, 255, 255));
 
-        organizationLabel.setFont(new java.awt.Font("Caladea", 1, 20)); // NOI18N
+        organizationLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         organizationLabel.setForeground(new java.awt.Color(255, 255, 255));
         organizationLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         organizationLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/person2.png"))); // NOI18N
         organizationLabel.setText("User name");
 
-        companyField.setFont(new java.awt.Font("Caladea", 1, 25)); // NOI18N
+        companyField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 25)); // NOI18N
         companyField.setForeground(new java.awt.Color(255, 255, 255));
 
-        userNameLabel.setFont(new java.awt.Font("Caladea", 1, 20)); // NOI18N
+        userNameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         userNameLabel.setForeground(new java.awt.Color(255, 255, 255));
         userNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         userNameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/company.png"))); // NOI18N
@@ -241,7 +245,7 @@ public class Register extends javax.swing.JFrame {
                 .addContainerGap(46, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(57, 57, 57)
-                .addComponent(organizationLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(organizationLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -264,6 +268,7 @@ public class Register extends javax.swing.JFrame {
         closeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close.png"))); // NOI18N
         closeButton.addActionListener(this::closeButtonActionPerformed);
 
+        infoLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         infoLabel.setForeground(new java.awt.Color(255, 255, 255));
         infoLabel.setText("Choose your role to set the right permissions");
 
@@ -294,7 +299,7 @@ public class Register extends javax.swing.JFrame {
                         .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(register1Layout.createSequentialGroup()
                                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 114, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 186, Short.MAX_VALUE)
                                 .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                         .addComponent(rolePanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -307,6 +312,7 @@ public class Register extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(submitButton))))
                     .addGroup(register1Layout.createSequentialGroup()
+                        .addGap(45, 45, 45)
                         .addComponent(title)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -320,18 +326,18 @@ public class Register extends javax.swing.JFrame {
         register1Layout.setVerticalGroup(
             register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(register1Layout.createSequentialGroup()
-                .addGap(5, 5, 5)
                 .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(register1Layout.createSequentialGroup()
+                        .addGap(5, 5, 5)
                         .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(closeButton)
                             .addComponent(hideButton))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, 33, Short.MAX_VALUE)
-                        .addComponent(step)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(step))
                     .addGroup(register1Layout.createSequentialGroup()
-                        .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addContainerGap()
+                        .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
                 .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register1Layout.createSequentialGroup()
                         .addComponent(roleLabel)
@@ -349,51 +355,55 @@ public class Register extends javax.swing.JFrame {
 
         register2.setForeground(new java.awt.Color(255, 255, 255));
 
-        title1.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        title1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 30)); // NOI18N
         title1.setForeground(new java.awt.Color(255, 255, 255));
         title1.setText("Register your business");
 
-        continueButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        continueButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         continueButton.setForeground(new java.awt.Color(255, 255, 255));
         continueButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/front-arrow.png"))); // NOI18N
         continueButton.setText("Continue");
         continueButton.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         continueButton.addActionListener(this::continueButtonActionPerformed);
 
-        backButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        backButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         backButton.setForeground(new java.awt.Color(255, 255, 255));
         backButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back-arrow.png"))); // NOI18N
         backButton.setText("Back");
         backButton.addActionListener(this::backButtonActionPerformed);
 
-        stepLabel.setFont(new java.awt.Font("Caladea", 1, 13)); // NOI18N
+        stepLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
         stepLabel.setForeground(new java.awt.Color(255, 255, 255));
         stepLabel.setText("Step 2 of 3");
 
+        warningLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         warningLabel.setForeground(new java.awt.Color(255, 255, 255));
         warningLabel.setText("Your TIN must match your EFRIS registration exactly");
 
-        VATfield.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        VATfield.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         VATfield.setForeground(new java.awt.Color(255, 255, 255));
+        VATfield.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        VATlabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        VATlabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
         VATlabel.setForeground(new java.awt.Color(255, 255, 255));
         VATlabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/VAT-icon.png"))); // NOI18N
         VATlabel.setText("VAT Registration");
 
-        businessNameField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        businessNameField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         businessNameField.setForeground(new java.awt.Color(255, 255, 255));
+        businessNameField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        businessnameLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        businessnameLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
         businessnameLabel.setForeground(new java.awt.Color(255, 255, 255));
         businessnameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/company.png"))); // NOI18N
-        businessnameLabel.setText("Registered business name");
+        businessnameLabel.setText("Business name");
 
-        TINfield.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        TINfield.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         TINfield.setForeground(new java.awt.Color(255, 255, 255));
+        TINfield.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         TINfield.addActionListener(this::TINfieldActionPerformed);
 
-        TINlabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        TINlabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
         TINlabel.setForeground(new java.awt.Color(255, 255, 255));
         TINlabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/TIN-icon.png"))); // NOI18N
         TINlabel.setText("Business TIN");
@@ -403,64 +413,58 @@ public class Register extends javax.swing.JFrame {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(17, 17, 17)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(businessNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 302, Short.MAX_VALUE)
-                            .addComponent(TINfield, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(VATfield, javax.swing.GroupLayout.Alignment.LEADING)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(81, 81, 81)
-                        .addComponent(VATlabel)))
+                    .addComponent(VATlabel)
+                    .addComponent(businessnameLabel)
+                    .addComponent(TINlabel)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(businessNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 302, Short.MAX_VALUE)
+                        .addComponent(TINfield, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(VATfield, javax.swing.GroupLayout.Alignment.LEADING)))
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(75, 75, 75)
-                .addComponent(TINlabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(29, Short.MAX_VALUE)
-                .addComponent(businessnameLabel)
-                .addGap(28, 28, 28))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
+                .addGap(27, 27, 27)
                 .addComponent(TINlabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(TINfield, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addComponent(businessnameLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(businessNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)
+                .addGap(18, 18, 18)
                 .addComponent(VATlabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(12, 12, 12)
                 .addComponent(VATfield, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
-        emailField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        emailField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         emailField.setForeground(new java.awt.Color(255, 255, 255));
+        emailField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        emailLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        emailLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
         emailLabel.setForeground(new java.awt.Color(255, 255, 255));
         emailLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/email.png"))); // NOI18N
         emailLabel.setText("Business email");
 
-        phoneField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        phoneField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         phoneField.setForeground(new java.awt.Color(255, 255, 255));
+        phoneField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        phoneLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        phoneLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
         phoneLabel.setForeground(new java.awt.Color(255, 255, 255));
         phoneLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/phone.png"))); // NOI18N
         phoneLabel.setText("Phone");
 
-        addressField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        addressField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         addressField.setForeground(new java.awt.Color(255, 255, 255));
+        addressField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        addressLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        addressLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
         addressLabel.setForeground(new java.awt.Color(255, 255, 255));
         addressLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/location.png"))); // NOI18N
         addressLabel.setText("Business address");
@@ -469,24 +473,17 @@ public class Register extends javax.swing.JFrame {
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap(15, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(emailField, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
-                            .addComponent(phoneField)
-                            .addComponent(addressField)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGap(112, 112, 112)
-                                .addComponent(phoneLabel)))
-                        .addGap(18, 18, 18))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(emailLabel)
-                        .addGap(78, 78, 78))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(addressLabel)
-                        .addGap(56, 56, 56))))
+                    .addComponent(emailLabel)
+                    .addComponent(addressLabel)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(emailField, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                        .addComponent(phoneField)
+                        .addComponent(addressField))
+                    .addComponent(phoneLabel))
+                .addGap(18, 18, 18))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -536,7 +533,7 @@ public class Register extends javax.swing.JFrame {
                             .addGroup(register2Layout.createSequentialGroup()
                                 .addGap(12, 12, 12)
                                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 154, Short.MAX_VALUE)
                                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(18, 18, 18))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
@@ -576,45 +573,48 @@ public class Register extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
 
-        createButton.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        createButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         createButton.setForeground(new java.awt.Color(255, 255, 255));
         createButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/front-arrow.png"))); // NOI18N
         createButton.setText("Create account");
         createButton.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         createButton.addActionListener(this::createButtonActionPerformed);
 
-        title2.setFont(new java.awt.Font("Liberation Sans", 1, 30)); // NOI18N
+        title2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 30)); // NOI18N
         title2.setForeground(new java.awt.Color(255, 255, 255));
         title2.setText("Set your password");
 
-        stepLabel1.setFont(new java.awt.Font("Caladea", 1, 13)); // NOI18N
+        stepLabel1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
         stepLabel1.setForeground(new java.awt.Color(255, 255, 255));
         stepLabel1.setText("Step 3 of 3");
 
+        infoLabel1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         infoLabel1.setForeground(new java.awt.Color(255, 255, 255));
         infoLabel1.setText("One last step to secure your account");
 
-        requirementsLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        requirementsLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         requirementsLabel.setForeground(new java.awt.Color(255, 255, 255));
         requirementsLabel.setText("Password requirements");
 
-        backButton2.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        backButton2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         backButton2.setForeground(new java.awt.Color(255, 255, 255));
         backButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back-arrow.png"))); // NOI18N
         backButton2.setText("Back");
         backButton2.addActionListener(this::backButton2ActionPerformed);
 
-        confirmField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        confirmField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         confirmField.setForeground(new java.awt.Color(255, 255, 255));
+        confirmField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        confirmLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        confirmLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         confirmLabel.setForeground(new java.awt.Color(255, 255, 255));
         confirmLabel.setText("Confirm password");
 
-        passwordField.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        passwordField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         passwordField.setForeground(new java.awt.Color(255, 255, 255));
+        passwordField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        passwordLabel.setFont(new java.awt.Font("Liberation Sans", 1, 20)); // NOI18N
+        passwordLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         passwordLabel.setForeground(new java.awt.Color(255, 255, 255));
         passwordLabel.setText("Password");
 
@@ -630,12 +630,11 @@ public class Register extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(passwordField, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
-                    .addComponent(confirmField))
+                    .addComponent(confirmField)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addComponent(confirmLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(confirmLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -657,12 +656,16 @@ public class Register extends javax.swing.JFrame {
         closeButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close.png"))); // NOI18N
         closeButton2.addActionListener(this::closeButton2ActionPerformed);
 
+        jCheckBox2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         jCheckBox2.setText("Atleast 8 characters");
 
+        jCheckBox3.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         jCheckBox3.setText("Both upper and lower case");
 
+        jCheckBox4.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         jCheckBox4.setText("Atleast one number");
 
+        jCheckBox1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         jCheckBox1.setText("Special character");
 
         javax.swing.GroupLayout register3Layout = new javax.swing.GroupLayout(register3);
@@ -687,7 +690,7 @@ public class Register extends javax.swing.JFrame {
                         .addContainerGap())
                     .addGroup(register3Layout.createSequentialGroup()
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 86, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
                         .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
                                 .addComponent(infoLabel1)
@@ -735,7 +738,7 @@ public class Register extends javax.swing.JFrame {
                         .addComponent(jCheckBox1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jCheckBox4)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
                 .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(backButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(createButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
