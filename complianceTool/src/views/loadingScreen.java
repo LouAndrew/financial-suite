@@ -71,7 +71,7 @@ public class loadingScreen extends javax.swing.JFrame {
         timer.start();
     }
     private void changeScreen(){
-        new Login().setVisible(true);
+        new login().setVisible(true);
         this.dispose();
     }
     
