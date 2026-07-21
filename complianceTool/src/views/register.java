@@ -840,7 +840,7 @@ public class register extends javax.swing.JFrame {
     }//GEN-LAST:event_accountantButtonActionPerformed
 
     private void backButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButton3ActionPerformed
-        Login lg = new Login();
+        login lg = new login();
         lg.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backButton3ActionPerformed
@@ -865,7 +865,7 @@ public class register extends javax.swing.JFrame {
     private void createButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createButtonActionPerformed
         final String fields[] = {passwordField.getText(), confirmField.getText(),getUserRole()};
         if (AreFieldsFull(fields)){
-            mainView mv = new mainView();
+            mainDash mv = new mainDash();
             mv.setVisible(true);
             this.dispose();
         }else{

@@ -249,7 +249,7 @@ public class login extends javax.swing.JFrame {
     private void SubmitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitButtonActionPerformed
         final String fields[]= {""+PasswordFeild.getPassword(), UsernameFeild.getText() };
         if (AreFieldsFull(fields)){
-            mainView mv = new mainView();
+            mainDash mv = new mainDash();
             mv.setVisible(true);
             this.dispose();
         }else{
