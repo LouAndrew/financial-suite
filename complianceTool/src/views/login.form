@@ -34,6 +34,9 @@
   </Layout>
   <SubComponents>
     <Container class="javax.swing.JPanel" name="jPanel1">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new GradientPanel(&#xa;    new java.awt.Color(10, 20, 14),&#xa;    new java.awt.Color(26, 58, 36)&#xa;);"/>
+      </AuxValues>
 
       <Layout>
         <DimensionLayout dim="0">
@@ -69,6 +72,9 @@
       </Layout>
       <SubComponents>
         <Container class="javax.swing.JPanel" name="jPanel2">
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new compliancetool.RoundedPanel(&#xa;    new java.awt.Color(0x1A2420),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
+          </AuxValues>
 
           <Layout>
             <DimensionLayout dim="0">

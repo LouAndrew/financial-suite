@@ -4,6 +4,7 @@
  */
 package views;
 
+import compliancetool.GradientPanel;
 import javax.swing.JOptionPane;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -37,8 +38,15 @@ public class login extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        jPanel1 = new GradientPanel(
+            new java.awt.Color(10, 20, 14),
+            new java.awt.Color(26, 58, 36)
+        );
+        jPanel2 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x1A2420),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         panel = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
             new java.awt.Color(0x2A3A32),

@@ -4,7 +4,6 @@
  */
 package compliancetool;
 
-import views.Login;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import javax.swing.UIManager;
