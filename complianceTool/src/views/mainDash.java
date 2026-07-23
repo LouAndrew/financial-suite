@@ -4,6 +4,7 @@
  */
 package views;
 
+import compliancetool.DatabaseTableLoader;
 import compliancetool.GradientPanel;
 import compliancetool.RoundedBorder;
 import compliancetool.RoundedPanel;
@@ -41,10 +42,19 @@ public class mainDash extends javax.swing.JFrame {
     /**
      * Creates new form mainDash
      */
+    private static final String DB_URL = "jdbc:postgresql://localhost:5432/postgres";
+    private static final String DB_USER = "postgres";
+    private static final String DB_PASSWORD = "louis@2";
     public mainDash() {
         setUndecorated(true);
         setLocation(120,80);
         initComponents();
+        DefaultTableModel tb = (DefaultTableModel) customerTable.getModel();
+        loadTableData("customer",tb);
+        DefaultTableModel tr = (DefaultTableModel) productsTable.getModel();
+        loadTableData("product",tr);
+        DefaultTableModel tp = (DefaultTableModel) queueTable.getModel();
+        loadTableData("submission_queue",tr);
         togglePanel("dashboard");
         displayLast6MonthsLabels();
         seedDemoDashboardData(invoiceTable);
@@ -67,6 +77,32 @@ public class mainDash extends javax.swing.JFrame {
                      );
             jPanel1.setOpaque(false);
             jPanel1.setBorder(borderFailed);
+    }
+    private void loadTableData(String tableName, DefaultTableModel tableModel) {
+        // Show loading indicator
+        // Create loader with parameters
+        DatabaseTableLoader loader = new DatabaseTableLoader(
+            DB_URL,
+            DB_USER, 
+            DB_PASSWORD,
+            tableName,
+            tableModel
+        );
+        
+        // Add progress listener (optional)
+        loader.addPropertyChangeListener(evt -> {
+            if ("progress".equals(evt.getPropertyName())) {
+                int progress = (Integer) evt.getNewValue();
+                if (progress < 100) {
+                    //statusLabel.setText("Loading... " + progress + "%");
+                } else {
+                    //statusLabel.setText("Load complete");
+                }
+            }
+        });
+        
+        // Execute in background
+        loader.execute();
     }
 
     /**
@@ -2043,7 +2079,7 @@ public class mainDash extends javax.swing.JFrame {
     }
  
     // ---- Typed, one-per-table convenience wrappers ----
- 
+ //these functions will be used with the database to display data retrieved from it
     /** invoiceTable (dashboard) columns: Invoice#, Customer, Date, Amount, Status */
     private void addDashboardInvoiceRow(String invoiceNumber, String customer, String date, String amount, String status) {
        insertRow(invoiceTable, invoiceNumber, customer, date, amount, status);
@@ -2261,59 +2297,6 @@ public class mainDash extends javax.swing.JFrame {
     50, 1
 )*/
     }
-    // Replaces a NetBeans-generated JPanel with a RoundedPanel
-// keeping all its children and layout position intact
-    /*private RoundedPanel swapPanel(JPanel original, Color bg, Color border) {
-
-        // 1. get the parent container and its layout
-        Container parent = original.getParent();
-        LayoutManager layout = parent.getLayout();
-
-        // 2. create the replacement
-        RoundedPanel replacement = new RoundedPanel(bg, border, 12, 1);
-        replacement.setLayout(original.getLayout());
-        replacement.setPreferredSize(original.getPreferredSize());
-        replacement.setMinimumSize(original.getMinimumSize());
-        replacement.setMaximumSize(original.getMaximumSize());
-        replacement.setBounds(original.getBounds());
-
-        // 3. move all children across
-        for (Component child : original.getComponents()) {
-            replacement.add(child);
-        }
-
-        // 4. figure out the constraint (works for BorderLayout and GridBagLayout)
-        Object constraint = null;
-        if (layout instanceof BorderLayout bl) {
-           constraint = bl.getConstraints(original);
-        } else if (layout instanceof GridBagLayout gbl) {
-           constraint = gbl.getConstraints(original);
-        }
-
-        // 5. swap in the parent
-        int index = getComponentIndex(parent, original);
-        parent.remove(original);
-
-        if (constraint != null) {
-           parent.add(replacement, constraint, index);
-        } else {
-           parent.add(replacement, index);
-        }
-
-        parent.revalidate();
-        parent.repaint();
-
-        return replacement;
-    }
-
-    // Helper — finds position of a component in its parent
-    private int getComponentIndex(Container parent, Component comp) {
-        for (int i = 0; i < parent.getComponentCount(); i++) {
-            if (parent.getComponent(i) == comp) return i;
-        }
-        return -1;
-    }
-    */
     // Replaces a NetBeans-generated JPanel with a RoundedPanel
     // keeping all its children and layout position intact
     private RoundedPanel swapPanel(JPanel original, Color bg, Color border) {
