@@ -3,6 +3,7 @@ package compliancetool;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,6 +46,20 @@ public class DatabaseTableLoader extends SwingWorker<Void, Void> {
     
     @Override
     protected Void doInBackground() {
+        String fields[] = {};
+        if ("customer".equals(tableName)){
+            fields = new String[]{"name","tin","phone","email","address"};
+        }
+        if ("product".equals(tableName)){
+            fields = new String[]{"code","name","unit_price","vat_rate_id"};
+        }
+        if ("invoice".equals(tableName)){
+            loadRecentInvoices();
+        }
+        if ("invoice_line".equals(tableName)){
+            loadVATReportTable();
+        }
+            
         // Validate table name (security - prevent SQL injection)
         if (!tableName.matches("^[a-zA-Z_][a-zA-Z0-9_]*$")) {
             error = new SQLException("Invalid table name: " + tableName);
@@ -52,7 +67,8 @@ public class DatabaseTableLoader extends SwingWorker<Void, Void> {
         }
         
         // Create parameterized query (table name can't be parameterized, but we validated it)
-        String query = "SELECT * FROM " + tableName;
+        String columnList = String.join(", ", fields);
+        String query = "SELECT " + columnList + " FROM " + tableName;
         
         try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
              Statement stmt = conn.createStatement();
@@ -142,4 +158,133 @@ public class DatabaseTableLoader extends SwingWorker<Void, Void> {
     public String getStatusMessage() {
         return statusMessage;
     }
+    public void loadRecentInvoices() {
+
+    tableModel.setRowCount(0);
+    tableModel.setColumnCount(0);
+
+    // Match your exact column headers
+    String[] headers = {
+        "Invoice#", "Customer", "Date", "Amount", "Status"
+    };
+    for (String h : headers) {
+        tableModel.addColumn(h);
+    }
+
+    String query = """
+        SELECT
+            i.invoice_number,
+            c.name,
+            i.issue_date,
+            i.grand_total,
+            i.status
+        FROM invoice i
+        JOIN customer c ON i.customer_id = c.id
+        ORDER BY i.issue_date DESC
+        LIMIT 10
+    """;
+
+    try (Connection conn  = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+         Statement stmt   = conn.createStatement();
+         ResultSet rs     = stmt.executeQuery(query)) {
+
+        while (rs.next()) {
+            Object[] row = {
+                rs.getString("invoice_number"),
+                rs.getString("name"),
+                rs.getDate("issue_date"),
+                rs.getBigDecimal("grand_total"),
+                rs.getString("status")
+            };
+            tableModel.addRow(row);
+        }
+
+    } catch (Exception e) {
+        /*e.printStackTrace();
+        JOptionPane.showMessageDialog(this,
+            "Failed to load invoices:\n" + e.getMessage(),
+            "Database Error",
+            JOptionPane.ERROR_MESSAGE
+        );*/
+    }
+    }
+    public void loadVATReportTable() {
+
+    tableModel.setRowCount(0);
+    tableModel.setColumnCount(0);
+
+    String[] headers = {
+        "Period", "Taxable sales", "Output VAT", "Status"
+    };
+    for (String h : headers) {
+        tableModel.addColumn(h);
+    }
+
+    String query = """
+        SELECT
+            TO_CHAR(DATE_TRUNC('month', i.issue_date), 'Month YYYY') AS period,
+            DATE_TRUNC('month', i.issue_date) AS period_date,
+            COALESCE(SUM(
+                CASE WHEN vr.name = 'Standard'
+                THEN il.line_subtotal ELSE 0 END
+            ), 0) AS taxable_sales,
+            COALESCE(SUM(
+                CASE WHEN vr.name = 'Standard'
+                THEN il.line_vat ELSE 0 END
+            ), 0) AS output_vat
+        FROM invoice i
+        JOIN invoice_line il ON il.invoice_id  = i.id
+        JOIN vat_rate     vr ON il.vat_rate_id = vr.id
+        WHERE i.status = 'SUBMITTED'
+        GROUP BY DATE_TRUNC('month', i.issue_date)
+        ORDER BY DATE_TRUNC('month', i.issue_date) DESC
+    """;
+
+    try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+         Statement stmt  = conn.createStatement();
+         ResultSet rs    = stmt.executeQuery(query)) {
+
+        LocalDate today = LocalDate.now();
+
+        while (rs.next()) {
+            // Determine if this period is filed or still due
+            // Current month = Due, past months = Filed
+            java.sql.Date periodDate = rs.getDate("period_date");
+            LocalDate period = periodDate.toLocalDate();
+
+            String status;
+            if (period.getYear()  == today.getYear()
+             && period.getMonthValue() == today.getMonthValue()) {
+                status = "Due";      // current month not filed yet
+            } else {
+                status = "Filed";    // past months assumed filed
+            }
+
+            Object[] row = {
+                rs.getString("period").trim(),
+                rs.getBigDecimal("taxable_sales"),
+                rs.getBigDecimal("output_vat"),
+                status
+            };
+            tableModel.addRow(row);
+        }
+
+    } catch (Exception e) {
+       /* e.printStackTrace();
+        JOptionPane.showMessageDialog(this,
+            "Failed to load VAT report:\n" + e.getMessage(),
+            "Database Error",
+            JOptionPane.ERROR_MESSAGE
+        );*/
+    }
+    }
+    
+
+// Format numbers as UGX with thousands separator
+private String formatUGX(java.math.BigDecimal amount) {
+    if (amount == null) return "0";
+    return java.text.NumberFormat
+        .getNumberInstance()
+        .format(amount);
+}
 }

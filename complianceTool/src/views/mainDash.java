@@ -18,6 +18,10 @@ import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JFrame;
@@ -51,10 +55,18 @@ public class mainDash extends javax.swing.JFrame {
         initComponents();
         DefaultTableModel tb = (DefaultTableModel) customerTable.getModel();
         loadTableData("customer",tb);
+        
         DefaultTableModel tr = (DefaultTableModel) productsTable.getModel();
         loadTableData("product",tr);
-        DefaultTableModel tp = (DefaultTableModel) queueTable.getModel();
-        loadTableData("submission_queue",tr);
+        
+        DefaultTableModel tp = (DefaultTableModel) invoiceTable.getModel();
+        loadTableData("invoice",tp);
+        
+        DefaultTableModel tl = (DefaultTableModel) queueTable.getModel();
+        loadTableData("submission_queue",tl);
+        
+        loadVATStatCards(1,2026);
+        
         togglePanel("dashboard");
         displayLast6MonthsLabels();
         seedDemoDashboardData(invoiceTable);
@@ -78,6 +90,68 @@ public class mainDash extends javax.swing.JFrame {
             jPanel1.setOpaque(false);
             jPanel1.setBorder(borderFailed);
     }
+    private String formatUGX(java.math.BigDecimal amount) {
+
+    // safety check — if database returns null, show 0
+    if (amount == null) return "00";
+
+    // NumberFormat.getNumberInstance() adds commas every 3 digits
+    // e.g. 4212000 becomes 4,212,000
+    return java.text.NumberFormat
+        .getNumberInstance()
+        .format(amount);
+}
+    //this is for the stat cards
+    public void loadVATStatCards(int month, int year) {
+
+    String query = """
+        SELECT
+            COALESCE(SUM(CASE WHEN vr.name = 'Standard'
+                THEN il.line_subtotal ELSE 0 END), 0) AS taxable_sales,
+            COALESCE(SUM(CASE WHEN vr.name = 'Standard'
+                THEN il.line_vat ELSE 0 END), 0)      AS output_vat,
+            COALESCE(SUM(CASE WHEN vr.name = 'Zero-rated'
+                THEN il.line_subtotal ELSE 0 END), 0) AS zero_rated,
+            COALESCE(SUM(CASE WHEN vr.name = 'Exempt'
+                THEN il.line_subtotal ELSE 0 END), 0) AS exempt
+        FROM invoice i
+        JOIN invoice_line il ON il.invoice_id  = i.id
+        JOIN vat_rate     vr ON il.vat_rate_id = vr.id
+        WHERE i.status = 'SUBMITTED'
+          AND EXTRACT(MONTH FROM i.issue_date) = ?
+          AND EXTRACT(YEAR  FROM i.issue_date) = ?
+    """;
+
+    try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD);
+         PreparedStatement ps = conn.prepareStatement(query)) {
+
+        ps.setInt(1, month);
+        ps.setInt(2, year);
+
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            // Update your 4 stat card labels
+            // replace these with your actual label variable names
+            jLabel2.setText(
+                formatUGX(rs.getBigDecimal("output_vat"))
+            );
+            jLabel4.setText(
+                formatUGX(rs.getBigDecimal("taxable_sales"))
+            );
+            jLabel6.setText(
+                formatUGX(rs.getBigDecimal("zero_rated"))
+            );
+            jLabel8.setText(
+                formatUGX(rs.getBigDecimal("exempt"))
+            );
+        }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+    //with this function we shall be able to edit the data retrieved from the DB
     private void loadTableData(String tableName, DefaultTableModel tableModel) {
         // Show loading indicator
         // Create loader with parameters
@@ -241,28 +315,28 @@ public class mainDash extends javax.swing.JFrame {
         productsTable = new javax.swing.JTable();
         tableHeading3 = new javax.swing.JLabel();
         VATreportsPanel = new javax.swing.JPanel();
-        jPanel3 = new compliancetool.RoundedPanel(
+        vatPanelCard1 = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jPanel4 = new compliancetool.RoundedPanel(
+        vatPanelCard2 = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jPanel5 = new compliancetool.RoundedPanel(
+        vatPanelCard3 = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jPanel6 = new compliancetool.RoundedPanel(
+        vatPanelCard4 = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
             new java.awt.Color(0x2A3A32),
             50, 1
@@ -1199,121 +1273,118 @@ public class mainDash extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("JetBrains Mono", 1, 24)); // NOI18N
         jLabel1.setText("Output VAT");
 
-        jLabel2.setFont(new java.awt.Font("JetBrains Mono", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("JetBrains Mono", 1, 60)); // NOI18N
         jLabel2.setText("00");
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
+        javax.swing.GroupLayout vatPanelCard1Layout = new javax.swing.GroupLayout(vatPanelCard1);
+        vatPanelCard1.setLayout(vatPanelCard1Layout);
+        vatPanelCard1Layout.setHorizontalGroup(
+            vatPanelCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vatPanelCard1Layout.createSequentialGroup()
                 .addContainerGap(33, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addGroup(vatPanelCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, vatPanelCard1Layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(27, 27, 27))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, vatPanelCard1Layout.createSequentialGroup()
                         .addComponent(jLabel2)
-                        .addGap(76, 76, 76))))
+                        .addGap(59, 59, 59))))
         );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        vatPanelCard1Layout.setVerticalGroup(
+            vatPanelCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vatPanelCard1Layout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(35, 35, 35))
         );
 
         jLabel3.setFont(new java.awt.Font("JetBrains Mono", 1, 24)); // NOI18N
         jLabel3.setText("Taxable sales");
 
-        jLabel4.setFont(new java.awt.Font("JetBrains Mono", 1, 36)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("JetBrains Mono", 1, 60)); // NOI18N
         jLabel4.setText("00");
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
+        javax.swing.GroupLayout vatPanelCard2Layout = new javax.swing.GroupLayout(vatPanelCard2);
+        vatPanelCard2.setLayout(vatPanelCard2Layout);
+        vatPanelCard2Layout.setHorizontalGroup(
+            vatPanelCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vatPanelCard2Layout.createSequentialGroup()
+                .addGroup(vatPanelCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(vatPanelCard2Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jLabel3))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(75, 75, 75)
-                        .addComponent(jLabel4)))
+                    .addGroup(vatPanelCard2Layout.createSequentialGroup()
+                        .addGap(59, 59, 59)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
+        vatPanelCard2Layout.setVerticalGroup(
+            vatPanelCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vatPanelCard2Layout.createSequentialGroup()
                 .addContainerGap(17, Short.MAX_VALUE)
                 .addComponent(jLabel3)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel4)
-                .addGap(32, 32, 32))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(37, 37, 37))
         );
 
         jLabel5.setFont(new java.awt.Font("JetBrains Mono", 1, 24)); // NOI18N
         jLabel5.setText("Zero-rated");
 
-        jLabel6.setFont(new java.awt.Font("JetBrains Mono", 1, 36)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("JetBrains Mono", 1, 60)); // NOI18N
         jLabel6.setText("00");
 
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(57, 57, 57)
-                        .addComponent(jLabel6))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
+        javax.swing.GroupLayout vatPanelCard3Layout = new javax.swing.GroupLayout(vatPanelCard3);
+        vatPanelCard3.setLayout(vatPanelCard3Layout);
+        vatPanelCard3Layout.setHorizontalGroup(
+            vatPanelCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vatPanelCard3Layout.createSequentialGroup()
+                .addGroup(vatPanelCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(vatPanelCard3Layout.createSequentialGroup()
                         .addGap(28, 28, 28)
-                        .addComponent(jLabel5)))
+                        .addComponent(jLabel5))
+                    .addGroup(vatPanelCard3Layout.createSequentialGroup()
+                        .addGap(63, 63, 63)
+                        .addComponent(jLabel6)))
                 .addContainerGap(32, Short.MAX_VALUE))
         );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        vatPanelCard3Layout.setVerticalGroup(
+            vatPanelCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, vatPanelCard3Layout.createSequentialGroup()
+                .addContainerGap(18, Short.MAX_VALUE)
                 .addComponent(jLabel5)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel6)
-                .addGap(31, 31, 31))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(36, 36, 36))
         );
 
         jLabel7.setFont(new java.awt.Font("JetBrains Mono", 1, 24)); // NOI18N
         jLabel7.setText("Exempt");
 
-        jLabel8.setFont(new java.awt.Font("JetBrains Mono", 1, 36)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("JetBrains Mono", 1, 60)); // NOI18N
         jLabel8.setText("00");
 
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(55, 55, 55)
-                        .addComponent(jLabel8))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(35, 35, 35)
-                        .addComponent(jLabel7)))
-                .addContainerGap(82, Short.MAX_VALUE))
+        javax.swing.GroupLayout vatPanelCard4Layout = new javax.swing.GroupLayout(vatPanelCard4);
+        vatPanelCard4.setLayout(vatPanelCard4Layout);
+        vatPanelCard4Layout.setHorizontalGroup(
+            vatPanelCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vatPanelCard4Layout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addGroup(vatPanelCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel7))
+                .addContainerGap(46, Short.MAX_VALUE))
         );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
+        vatPanelCard4Layout.setVerticalGroup(
+            vatPanelCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vatPanelCard4Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(jLabel7)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel8)
-                .addGap(26, 26, 26))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(36, Short.MAX_VALUE))
         );
 
         jTable1.setForeground(new java.awt.Color(51, 51, 51));
@@ -1409,13 +1480,13 @@ public class mainDash extends javax.swing.JFrame {
                         .addGap(15, 15, 15))
                     .addGroup(VATreportsPanelLayout.createSequentialGroup()
                         .addGap(53, 53, 53)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(vatPanelCard1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(48, 48, 48)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(vatPanelCard2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(48, 48, 48)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(vatPanelCard3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 108, Short.MAX_VALUE)
+                        .addComponent(vatPanelCard4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(43, 43, 43))))
         );
         VATreportsPanelLayout.setVerticalGroup(
@@ -1423,10 +1494,10 @@ public class mainDash extends javax.swing.JFrame {
             .addGroup(VATreportsPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(VATreportsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(vatPanelCard4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(vatPanelCard1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(vatPanelCard3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(vatPanelCard2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(VATreportsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
@@ -1846,7 +1917,7 @@ public class mainDash extends javax.swing.JFrame {
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 9, Short.MAX_VALUE)
+                .addGap(0, 85, Short.MAX_VALUE)
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -2061,11 +2132,6 @@ public class mainDash extends javax.swing.JFrame {
         if (selected >= 0) {
            ((DefaultTableModel) table.getModel()).removeRow(selected);
         }
-    }
- 
-    /** Clears every row from a table while keeping its columns intact. */
-    private void clearTable(JTable table) {
-        ((DefaultTableModel) table.getModel()).setRowCount(0);
     }
  
     private String getColumnNames(JTable table) {
@@ -2449,10 +2515,6 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
@@ -2509,6 +2571,10 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JLabel tableTitle;
     private javax.swing.JLabel tableTitle3;
     private javax.swing.JLabel timeLabel;
+    private javax.swing.JPanel vatPanelCard1;
+    private javax.swing.JPanel vatPanelCard2;
+    private javax.swing.JPanel vatPanelCard3;
+    private javax.swing.JPanel vatPanelCard4;
     private javax.swing.JPanel view6;
     private javax.swing.JLabel warningLabel;
     // End of variables declaration//GEN-END:variables
