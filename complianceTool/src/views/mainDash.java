@@ -18,14 +18,19 @@ import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.beans.Statement;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
@@ -49,6 +54,21 @@ public class mainDash extends javax.swing.JFrame {
     private static final String DB_URL = "jdbc:postgresql://localhost:5432/postgres";
     private static final String DB_USER = "postgres";
     private static final String DB_PASSWORD = "louis@2";
+    
+    // ── Current logged in user ──────────────────────────
+    private int currentUserId;
+
+    // ── Current selected customer ───────────────────────
+    private int currentCustomerId = -1;
+
+    // ── Invoice totals ──────────────────────────────────
+    private java.math.BigDecimal currentSubtotal   = java.math.BigDecimal.ZERO;
+    private java.math.BigDecimal currentVATTotal    = java.math.BigDecimal.ZERO;
+    private java.math.BigDecimal currentGrandTotal  = java.math.BigDecimal.ZERO;
+
+    // ── Line items table model ──────────────────────────
+    private javax.swing.table.DefaultTableModel lineItemModel;
+    
     public mainDash() {
         setUndecorated(true);
         setLocation(120,80);
@@ -92,65 +112,94 @@ public class mainDash extends javax.swing.JFrame {
     }
     private String formatUGX(java.math.BigDecimal amount) {
 
-    // safety check — if database returns null, show 0
-    if (amount == null) return "00";
+        // safety check — if database returns null, show 0
+        if (amount == null) return "00";
 
-    // NumberFormat.getNumberInstance() adds commas every 3 digits
-    // e.g. 4212000 becomes 4,212,000
-    return java.text.NumberFormat
-        .getNumberInstance()
-        .format(amount);
-}
+        // NumberFormat.getNumberInstance() adds commas every 3 digits
+        // e.g. 4212000 becomes 4,212,000
+        return java.text.NumberFormat
+            .getNumberInstance()
+            .format(amount);
+    }
     //this is for the stat cards
     public void loadVATStatCards(int month, int year) {
 
-    String query = """
-        SELECT
-            COALESCE(SUM(CASE WHEN vr.name = 'Standard'
-                THEN il.line_subtotal ELSE 0 END), 0) AS taxable_sales,
-            COALESCE(SUM(CASE WHEN vr.name = 'Standard'
-                THEN il.line_vat ELSE 0 END), 0)      AS output_vat,
-            COALESCE(SUM(CASE WHEN vr.name = 'Zero-rated'
-                THEN il.line_subtotal ELSE 0 END), 0) AS zero_rated,
-            COALESCE(SUM(CASE WHEN vr.name = 'Exempt'
-                THEN il.line_subtotal ELSE 0 END), 0) AS exempt
-        FROM invoice i
-        JOIN invoice_line il ON il.invoice_id  = i.id
-        JOIN vat_rate     vr ON il.vat_rate_id = vr.id
-        WHERE i.status = 'SUBMITTED'
-          AND EXTRACT(MONTH FROM i.issue_date) = ?
-          AND EXTRACT(YEAR  FROM i.issue_date) = ?
-    """;
+        String query = """
+            SELECT
+                COALESCE(SUM(CASE WHEN vr.name = 'Standard'
+                    THEN il.line_subtotal ELSE 0 END), 0) AS taxable_sales,
+                COALESCE(SUM(CASE WHEN vr.name = 'Standard'
+                    THEN il.line_vat ELSE 0 END), 0)      AS output_vat,
+                COALESCE(SUM(CASE WHEN vr.name = 'Zero-rated'
+                    THEN il.line_subtotal ELSE 0 END), 0) AS zero_rated,
+                COALESCE(SUM(CASE WHEN vr.name = 'Exempt'
+                    THEN il.line_subtotal ELSE 0 END), 0) AS exempt
+            FROM invoice i
+            JOIN invoice_line il ON il.invoice_id  = i.id
+            JOIN vat_rate     vr ON il.vat_rate_id = vr.id
+            WHERE i.status = 'SUBMITTED'
+              AND EXTRACT(MONTH FROM i.issue_date) = ?
+              AND EXTRACT(YEAR  FROM i.issue_date) = ?
+            """;
 
-    try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD);
-         PreparedStatement ps = conn.prepareStatement(query)) {
+        try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD);
+            PreparedStatement ps = conn.prepareStatement(query)) {
 
-        ps.setInt(1, month);
-        ps.setInt(2, year);
+            ps.setInt(1, month);
+            ps.setInt(2, year);
 
-        ResultSet rs = ps.executeQuery();
+            ResultSet rs = ps.executeQuery();
 
-        if (rs.next()) {
-            // Update your 4 stat card labels
-            // replace these with your actual label variable names
-            jLabel2.setText(
-                formatUGX(rs.getBigDecimal("output_vat"))
-            );
-            jLabel4.setText(
-                formatUGX(rs.getBigDecimal("taxable_sales"))
-            );
-            jLabel6.setText(
-                formatUGX(rs.getBigDecimal("zero_rated"))
-            );
-            jLabel8.setText(
-                formatUGX(rs.getBigDecimal("exempt"))
-            );
+            if (rs.next()) {
+                // Update your 4 stat card labels
+                // replace these with your actual label variable names
+                jLabel2.setText(formatUGX(rs.getBigDecimal("output_vat")));
+                jLabel4.setText(formatUGX(rs.getBigDecimal("taxable_sales")));
+                jLabel6.setText(formatUGX(rs.getBigDecimal("zero_rated")));
+                jLabel8.setText(formatUGX(rs.getBigDecimal("exempt")));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    private void loadCustomers() {
+        customerBox.removeAllItems();
+        customerBox.addItem("-- Select customer --");
+
+        String query = "SELECT id, name, tin FROM customer WHERE active = true ORDER BY name";
+
+        try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD);
+             Statement stmt  = conn.createStatement();
+             ResultSet rs    = stmt.executeQuery(query)) {
+
+            while (rs.next()) {
+                // store the whole customer as an object in the dropdown
+                customerBox.addItem(new CustomerItem(rs.getInt("id"),rs.getString("name"),rs.getString("tin")));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Simple class to hold customer data inside the dropdown
+    class CustomerItem {
+        int    id;
+        String name;
+        String tin;
+
+        CustomerItem(int id, String name, String tin) {
+            this.id   = id;
+            this.name = name;
+            this.tin  = tin;
         }
 
-    } catch (Exception e) {
-        e.printStackTrace();
+        @Override
+        public String toString() {
+            return name; // what the dropdown displays
+        }
     }
-}
     //with this function we shall be able to edit the data retrieved from the DB
     private void loadTableData(String tableName, DefaultTableModel tableModel) {
         // Show loading indicator
@@ -914,6 +963,7 @@ public class mainDash extends javax.swing.JFrame {
         customerLabel.setText("Customer");
 
         customerBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        customerBox.addActionListener(this::customerBoxActionPerformed);
 
         customerTINlabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
         customerTINlabel.setText("Customer TIN");
@@ -958,9 +1008,11 @@ public class mainDash extends javax.swing.JFrame {
 
         submitButton2.setFont(new java.awt.Font("JetBrains Mono", 1, 13)); // NOI18N
         submitButton2.setText("Save & submit to URA");
+        submitButton2.addActionListener(this::submitButton2ActionPerformed);
 
         draftButton.setFont(new java.awt.Font("JetBrains Mono", 1, 13)); // NOI18N
         draftButton.setText("Save as draft");
+        draftButton.addActionListener(this::draftButtonActionPerformed);
 
         warningLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 13)); // NOI18N
         warningLabel.setText("All required fields validated -ready to submit to URA");
@@ -2061,6 +2113,150 @@ public class mainDash extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_logoutButtonActionPerformed
 
+    private void customerBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customerBoxActionPerformed
+        Object selected = customerBox.getSelectedItem();
+
+        if (selected instanceof CustomerItem customer) {
+            TINfield.setText(customer.tin);
+            currentCustomerId = customer.id;
+        } else {
+            TINfield.setText("");
+            currentCustomerId = -1;
+        }
+    }//GEN-LAST:event_customerBoxActionPerformed
+
+    private void draftButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_draftButtonActionPerformed
+        if (!validateInvoice()) return;
+           saveInvoice("DRAFT");
+    }//GEN-LAST:event_draftButtonActionPerformed
+
+    private void submitButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButton2ActionPerformed
+        if (!validateInvoice()) return;
+           saveInvoice("SUBMITTED");
+    }//GEN-LAST:event_submitButton2ActionPerformed
+
+    private void saveInvoice(String status) {
+
+        String insertInvoice = """
+            INSERT INTO invoice (
+                invoice_number, customer_id, created_by,
+                issue_date, due_date, currency, payment_terms,
+                subtotal, vat_total, grand_total,
+                wht_amount, amount_payable, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+        """;
+
+        String insertLine = """
+            INSERT INTO invoice_line (
+                invoice_id, description,
+                quantity, unit_price, vat_rate_id,
+                line_subtotal, line_vat, line_total, sort_order
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """;
+
+        try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD)) {
+            conn.setAutoCommit(false); // transaction — all or nothing
+
+            // ── Insert invoice header ───────────────────
+            PreparedStatement psInvoice = conn.prepareStatement(
+                insertInvoice,
+                Statement.RETURN_GENERATED_KEYS
+            );
+
+            String invoiceNumber = generateInvoiceNumber(conn);
+
+            psInvoice.setString(1, invoiceNumber);
+            psInvoice.setInt(2,    currentCustomerId);
+            psInvoice.setInt(3,    currentUserId);        // logged in user
+            psInvoice.setDate(4,   java.sql.Date.valueOf(LocalDate.now()));
+            psInvoice.setDate(5,   null);                 // due date if you have it
+            psInvoice.setString(6, "UGX");
+            psInvoice.setString(7, "Net 30");
+            psInvoice.setBigDecimal(8,  currentSubtotal);
+            psInvoice.setBigDecimal(9,  currentVATTotal);
+            psInvoice.setBigDecimal(10, currentGrandTotal);
+            psInvoice.setBigDecimal(11, currentGrandTotal); // amount payable
+            psInvoice.setString(12, status);
+
+            psInvoice.executeUpdate();
+
+            // Get the generated invoice ID
+            ResultSet keys = psInvoice.getGeneratedKeys();
+            int invoiceId = 0;
+            if (keys.next()) invoiceId = keys.getInt(1);
+
+            // ── Insert each line item ───────────────────
+            PreparedStatement psLine = conn.prepareStatement(insertLine);
+
+            for (int row = 0; row < lineItemModel.getRowCount(); row++) {
+                BigDecimal qty   = new BigDecimal(
+                    lineItemModel.getValueAt(row, 1).toString());
+                BigDecimal price = new BigDecimal(
+                    lineItemModel.getValueAt(row, 2).toString());
+                BigDecimal vatAmt = new BigDecimal(
+                    lineItemModel.getValueAt(row, 4).toString());
+                BigDecimal lineSub = qty.multiply(price)
+                    .setScale(0, RoundingMode.HALF_UP);
+                BigDecimal lineTotal = lineSub.add(vatAmt);
+
+                psLine.setInt(1,        invoiceId);
+                psLine.setString(2,     lineItemModel.getValueAt(row, 0).toString());
+                psLine.setBigDecimal(3, qty);
+                psLine.setBigDecimal(4, price);
+                psLine.setInt(5,        1);  // vat_rate_id — get from product
+                psLine.setBigDecimal(6, lineSub);
+                psLine.setBigDecimal(7, vatAmt);
+                psLine.setBigDecimal(8, lineTotal);
+                psLine.setInt(9,        row);
+
+                psLine.addBatch();
+            }
+
+            psLine.executeBatch();
+            conn.commit(); // save everything
+
+            JOptionPane.showMessageDialog(this,
+                "Invoice " + invoiceNumber + " saved successfully.",
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE
+            );
+
+            // Clear the form for next invoice
+            clearForm();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                "Failed to save invoice:\n" + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    // Generate next invoice number from DB
+    private String generateInvoiceNumber(Connection conn) throws Exception {
+        String query = "SELECT COUNT(*) + 1 AS next FROM invoice";
+        ResultSet rs = conn.createStatement().executeQuery(query);
+        rs.next();
+        int next = rs.getInt("next");
+        return String.format("INV-%d-%04d",
+            LocalDate.now().getYear(), next);
+    }
+
+    // Reset form after save
+    private void clearForm() {
+        customerBox.setSelectedIndex(0);
+        TINfield.setText("");
+        lineItemModel.setRowCount(0);
+        subtotalValue.setText("00");
+        VATvalue.setText("00");
+        grandTotalValue.setText("00");
+        currentCustomerId  = -1;
+        currentSubtotal    = BigDecimal.ZERO;
+        currentVATTotal    = BigDecimal.ZERO;
+        currentGrandTotal  = BigDecimal.ZERO;
+    }
     private void togglePanel(String board){
         Map<String, JPanel> panel = new HashMap<> (){{
             put("dashboard",dashboardPanel);
