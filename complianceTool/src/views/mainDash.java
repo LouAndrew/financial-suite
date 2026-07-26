@@ -18,13 +18,13 @@ import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
-import java.beans.Statement;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
@@ -69,10 +69,17 @@ public class mainDash extends javax.swing.JFrame {
     // ── Line items table model ──────────────────────────
     private javax.swing.table.DefaultTableModel lineItemModel;
     
+    // ── Parallel lists for customer combobox ────────────────
+    private java.util.List<Integer> customerIds  = new java.util.ArrayList<>();
+    private java.util.List<String>  customerTINs = new java.util.ArrayList<>();
+    
     public mainDash() {
         setUndecorated(true);
         setLocation(120,80);
         initComponents();
+        // Tell Java this combobox holds CustomerItem objects not Strings
+        customerIds  = new java.util.ArrayList<>();
+        customerTINs = new java.util.ArrayList<>();
         DefaultTableModel tb = (DefaultTableModel) customerTable.getModel();
         loadTableData("customer",tb);
         
@@ -86,6 +93,7 @@ public class mainDash extends javax.swing.JFrame {
         loadTableData("submission_queue",tl);
         
         loadVATStatCards(1,2026);
+        loadCustomers();
         
         togglePanel("dashboard");
         displayLast6MonthsLabels();
@@ -166,38 +174,27 @@ public class mainDash extends javax.swing.JFrame {
     private void loadCustomers() {
         customerBox.removeAllItems();
         customerBox.addItem("-- Select customer --");
+        customerIds.clear();
+        customerTINs.clear();
 
-        String query = "SELECT id, name, tin FROM customer WHERE active = true ORDER BY name";
+        customerIds.add(-1);   // placeholder for blank first item
+        customerTINs.add("");
 
-        try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD);
-             Statement stmt  = conn.createStatement();
-             ResultSet rs    = stmt.executeQuery(query)) {
+        String query = "SELECT id, name, tin FROM customer " +
+                       "WHERE active = true ORDER BY name";
+
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+             java.sql.Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
 
             while (rs.next()) {
-                // store the whole customer as an object in the dropdown
-                customerBox.addItem(new CustomerItem(rs.getInt("id"),rs.getString("name"),rs.getString("tin")));
+                customerBox.addItem(rs.getString("name"));
+                customerIds.add(rs.getInt("id"));
+                customerTINs.add(rs.getString("tin"));
             }
 
         } catch (Exception e) {
             e.printStackTrace();
-        }
-    }
-
-    // Simple class to hold customer data inside the dropdown
-    class CustomerItem {
-        int    id;
-        String name;
-        String tin;
-
-        CustomerItem(int id, String name, String tin) {
-            this.id   = id;
-            this.name = name;
-            this.tin  = tin;
-        }
-
-        @Override
-        public String toString() {
-            return name; // what the dropdown displays
         }
     }
     //with this function we shall be able to edit the data retrieved from the DB
@@ -227,7 +224,53 @@ public class mainDash extends javax.swing.JFrame {
         // Execute in background
         loader.execute();
     }
+    private boolean validateInvoice() {
 
+        // 1. Customer must be selected
+        if (customerBox.getSelectedIndex() <= 0) {
+            UIAnimator.shake(customerBox);
+            JOptionPane.showMessageDialog(this,
+                "Please select a customer.",
+                "Validation Error",
+                JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+
+        // 2. Must have at least one line item
+        if (lineItemModel.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this,
+                "Add at least one line item.",
+                "Validation Error",
+                JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+
+        // 3. Every line item must have a product selected
+        for (int row = 0; row < lineItemModel.getRowCount(); row++) {
+            Object product = lineItemModel.getValueAt(row, 0);
+            if (product == null
+             || product.toString().isBlank()
+             || product.toString().contains("Select")) {
+                JOptionPane.showMessageDialog(this,
+                    "Row " + (row + 1) + " is missing a product.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
+                return false;
+            }
+        }
+
+        // 4. Grand total must be greater than zero
+        if (currentGrandTotal.compareTo(java.math.BigDecimal.ZERO) <= 0) {
+            JOptionPane.showMessageDialog(this,
+                "Grand total must be greater than zero.",
+                "Validation Error",
+                JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+
+        // All checks passed
+        return true;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -2114,17 +2157,22 @@ public class mainDash extends javax.swing.JFrame {
     }//GEN-LAST:event_logoutButtonActionPerformed
 
     private void customerBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customerBoxActionPerformed
-        Object selected = customerBox.getSelectedItem();
+        int index = customerBox.getSelectedIndex();
 
-        if (selected instanceof CustomerItem customer) {
-            TINfield.setText(customer.tin);
-            currentCustomerId = customer.id;
-        } else {
+        // Guard — lists not loaded yet or blank item selected
+        if (index <= 0
+         || customerIds.isEmpty()
+         || index >= customerIds.size()) {
             TINfield.setText("");
             currentCustomerId = -1;
+            return;
         }
+
+        TINfield.setText(customerTINs.get(index));
+        currentCustomerId = customerIds.get(index);
     }//GEN-LAST:event_customerBoxActionPerformed
 
+    
     private void draftButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_draftButtonActionPerformed
         if (!validateInvoice()) return;
            saveInvoice("DRAFT");
