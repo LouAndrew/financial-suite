@@ -4,6 +4,7 @@
  */
 package views;
 
+import compliancetool.InvoiceDueDateManager;
 import compliancetool.DatabaseTableLoader;
 import compliancetool.GradientPanel;
 import compliancetool.RoundedBorder;
@@ -26,6 +27,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JFrame;
@@ -94,6 +97,10 @@ public class mainDash extends javax.swing.JFrame {
         
         loadVATStatCards(1,2026);
         loadCustomers();
+        insertCurrencies();
+        setTodayDate();
+        setupPaymentOptions();
+        setupPaymentTerms();
         
         togglePanel("dashboard");
         displayLast6MonthsLabels();
@@ -361,7 +368,7 @@ public class mainDash extends javax.swing.JFrame {
         customerTINlabel = new javax.swing.JLabel();
         invoiceDateLabel = new javax.swing.JLabel();
         dueDateLabel = new javax.swing.JLabel();
-        inoviceDateBox = new javax.swing.JComboBox<>();
+        invoiceDateBox = new javax.swing.JComboBox<>();
         dueDateBox = new javax.swing.JComboBox<>();
         currencyLabel = new javax.swing.JLabel();
         paymentTermsLabel = new javax.swing.JLabel();
@@ -1017,7 +1024,7 @@ public class mainDash extends javax.swing.JFrame {
         dueDateLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
         dueDateLabel.setText("Due date");
 
-        inoviceDateBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        invoiceDateBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         dueDateBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -1167,7 +1174,7 @@ public class mainDash extends javax.swing.JFrame {
                             .addComponent(customerLabel)
                             .addComponent(customerBox, 0, 180, Short.MAX_VALUE)
                             .addComponent(invoiceDateLabel)
-                            .addComponent(inoviceDateBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(invoiceDateBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(currencyLabel)
                             .addComponent(currencyBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1224,7 +1231,7 @@ public class mainDash extends javax.swing.JFrame {
                     .addComponent(dueDateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(inoviceDateBox, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                    .addComponent(invoiceDateBox, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
                     .addComponent(dueDateBox))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(newInvoicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -2681,7 +2688,131 @@ public class mainDash extends javax.swing.JFrame {
         jPanel1.repaint();   // force redraw with new colours
         UIAnimator.pulse(jPanel1);
     }
-    
+    /**
+     * Get invoice date with optional override
+     * @param useToday If true, returns today's date regardless of UI
+     */
+    private LocalDate getInvoiceDate() {
+        return LocalDate.now();
+    }
+    private void setTodayDate() {
+        invoiceDateBox.removeAllItems();
+        //invoiceDateBox.addItem("-- Select customer --");
+        // Get today's date
+        LocalDate today = LocalDate.now();
+
+        // Format it as you want
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy");
+        String todayString = today.format(formatter);
+
+        // Set it as the selected item in combo box
+        invoiceDateBox.setSelectedItem(todayString);
+
+        // OR if combo box doesn't contain today's date yet:
+        if (invoiceDateBox.getSelectedIndex() == -1) {
+            invoiceDateBox.addItem(todayString);
+            invoiceDateBox.setSelectedItem(todayString);
+        }
+    }
+    private void insertCurrencies() {
+        currencyBox.removeAllItems();
+        currencyBox.addItem("UGX - Ugandan Shilling");
+        currencyBox.addItem("KES - Kenyan Shilling");
+        currencyBox.addItem("USD - US Dollar");
+        currencyBox.addItem("EUR - Euro");
+        currencyBox.addItem("GBP - British Pound");
+        currencyBox.addItem("TZS - Tanzanian Shilling");
+        currencyBox.addItem("RWF - Rwandan Franc");
+        currencyBox.setSelectedIndex(0); // Select first item
+    }
+    /**
+     * Payment options for tax invoicing system
+     */
+    private void setupPaymentOptions() {
+        // === BASIC PAYMENT OPTIONS ===
+        String[] paymentOptions = {
+            "Cash",
+            "Bank Transfer",
+            "Mobile Money",
+            "Cheque",
+            "Credit Card",
+            "Debit Card",
+            "POS Payment",
+            "Online Payment"
+        };
+
+        paymentTermsBox.removeAllItems();
+        for (String option : paymentOptions) {
+            paymentTermsBox.addItem(option);
+        }
+        paymentTermsBox.setSelectedIndex(0);
+    }
+    /**
+     * Setup payment terms combo box for invoice system
+     */
+    private void setupPaymentTerms() {
+        // Payment terms with descriptions
+        String[][] terms = {
+            {"Due on Receipt", "Payment expected immediately"},
+            {"Net 7", "Payment within 7 days"},
+            {"Net 15", "Payment within 15 days"},
+            {"Net 30", "Payment within 30 days (Most Common)"},
+            {"Net 45", "Payment within 45 days"},
+            {"Net 60", "Payment within 60 days"},
+            {"Net 90", "Payment within 90 days"},
+            {"End of Month (EOM)", "Payment by end of current month"},
+            {"EOM + 15", "Payment by 15th of next month"}
+        };
+
+        dueDateBox.removeAllItems();
+        for (String[] term : terms) {
+            dueDateBox.addItem(term[0]); // Display name only
+            // Store description as client property
+            dueDateBox.putClientProperty("desc_" + term[0], term[1]);
+        }
+
+        // Set default to Net 30 (most common)
+        dueDateBox.setSelectedItem("Net 30");
+
+        // Add listener
+        dueDateBox.addActionListener(e -> onPaymentTermChange());
+
+        // Initial update
+        onPaymentTermChange();
+    }
+
+    /**
+     * Handle payment term change
+     */
+    private void onPaymentTermChange() {
+        String selectedTerm = (String) dueDateBox.getSelectedItem();
+        if (selectedTerm == null) return;
+
+        // Get description
+        String description = (String) dueDateBox.getClientProperty("desc_" + selectedTerm);
+        //termDescriptionLabel.setText(description);
+
+        // Calculate due date
+        LocalDate invoiceDate = getInvoiceDate(); // Get from date picker
+        LocalDate dueDate = InvoiceDueDateManager.calculateDueDate(invoiceDate, selectedTerm);
+
+        // Update due date display
+        dueDateLabel.setText("Due Date: " + dueDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+
+        // Show status
+        String status = InvoiceDueDateManager.getDueDateStatus(dueDate);
+        //statusLabel.setText(status);
+
+        // Update status color
+        if (InvoiceDueDateManager.isOverdue(dueDate)) {
+           // statusLabel.setForeground(Color.RED);
+        } else {
+            //statusLabel.setForeground(Color.BLACK);
+        }
+
+        // Update payment terms display
+        //paymentSummaryLabel.setText("Payment Terms: " + selectedTerm);
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField APIEndpointField;
@@ -2728,8 +2859,8 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JLabel grandTotalValue;
     private javax.swing.JPanel graphView;
     private javax.swing.JButton hideButton;
-    private javax.swing.JComboBox<String> inoviceDateBox;
     private javax.swing.JButton invoiceButton;
+    private javax.swing.JComboBox<String> invoiceDateBox;
     private javax.swing.JLabel invoiceDateLabel;
     private javax.swing.JPanel invoicePanel;
     private javax.swing.JTextField invoicePrefixField;

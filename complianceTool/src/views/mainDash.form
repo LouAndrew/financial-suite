@@ -1070,7 +1070,7 @@
                                           <Component id="customerLabel" alignment="0" min="-2" max="-2" attributes="0"/>
                                           <Component id="customerBox" alignment="0" pref="180" max="32767" attributes="0"/>
                                           <Component id="invoiceDateLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                          <Component id="inoviceDateBox" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="invoiceDateBox" alignment="0" max="32767" attributes="0"/>
                                           <Component id="currencyLabel" alignment="0" min="-2" max="-2" attributes="0"/>
                                           <Component id="currencyBox" alignment="0" max="32767" attributes="0"/>
                                       </Group>
@@ -1148,7 +1148,7 @@
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="inoviceDateBox" alignment="0" pref="40" max="32767" attributes="0"/>
+                                  <Component id="invoiceDateBox" alignment="0" pref="40" max="32767" attributes="0"/>
                                   <Component id="dueDateBox" alignment="0" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
@@ -1248,7 +1248,7 @@
                         <Property name="text" type="java.lang.String" value="Due date"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JComboBox" name="inoviceDateBox">
+                    <Component class="javax.swing.JComboBox" name="invoiceDateBox">
                       <Properties>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="4">
