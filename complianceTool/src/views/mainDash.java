@@ -1050,6 +1050,14 @@ public class mainDash extends javax.swing.JFrame {
                 "Product", "Quantity", "Unit price", "VAT %", "VAT amount"
             }
         ));
+        invoiceTable2.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                invoiceTable2FocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                invoiceTable2FocusLost(evt);
+            }
+        });
         scrollPane2.setViewportView(invoiceTable2);
 
         addLineButton.setFont(new java.awt.Font("JetBrains Mono", 0, 13)); // NOI18N
@@ -2190,6 +2198,80 @@ public class mainDash extends javax.swing.JFrame {
            saveInvoice("SUBMITTED");
     }//GEN-LAST:event_submitButton2ActionPerformed
 
+    private void invoiceTable2FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_invoiceTable2FocusGained
+        recalculateTotals();
+    }//GEN-LAST:event_invoiceTable2FocusGained
+
+    private void invoiceTable2FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_invoiceTable2FocusLost
+        recalculateTotals();
+    }//GEN-LAST:event_invoiceTable2FocusLost
+
+    private void recalculateTotals() {
+
+        BigDecimal subtotal  = BigDecimal.ZERO;
+        BigDecimal vatTotal  = BigDecimal.ZERO;
+
+        for (int row = 0; row < lineItemModel.getRowCount(); row++) {
+
+            Object qtyObj   = lineItemModel.getValueAt(row, 1); // Quantity column
+            Object priceObj = lineItemModel.getValueAt(row, 2); // Unit price column
+            Object vatObj   = lineItemModel.getValueAt(row, 3); // VAT % column
+
+            // skip rows that are not filled in yet
+            if (qtyObj == null || priceObj == null
+             || qtyObj.toString().isBlank()
+             || priceObj.toString().isBlank()) {
+                continue;
+            }
+
+            try {
+                BigDecimal qty   = new BigDecimal(qtyObj.toString().trim());
+                BigDecimal price = new BigDecimal(priceObj.toString().trim());
+
+                // Parse VAT rate — handle "18%", "18", "0.18" etc
+                String vatStr = vatObj != null
+                    ? vatObj.toString().replace("%", "").trim()
+                    : "18";
+                if (vatStr.isBlank()) vatStr = "18";
+
+                BigDecimal vatRate = new BigDecimal(vatStr)
+                    .divide(new BigDecimal("100"));
+
+                // Line calculations
+                BigDecimal lineSub = qty.multiply(price)
+                    .setScale(0, RoundingMode.HALF_UP);
+                BigDecimal lineVAT = lineSub.multiply(vatRate)
+                    .setScale(0, RoundingMode.HALF_UP);
+
+                // Write VAT amount back into column 4 of this row
+                // Temporarily remove listener to avoid infinite loop
+                lineItemModel.removeTableModelListener(
+                    lineItemModel.getTableModelListeners()[0]
+                );
+                lineItemModel.setValueAt(lineVAT, row, 4);
+                lineItemModel.addTableModelListener(e -> recalculateTotals());
+
+                subtotal = subtotal.add(lineSub);
+                vatTotal = vatTotal.add(lineVAT);
+
+            } catch (NumberFormatException ignored) {
+                // skip rows with non-numeric values
+            }
+        }
+
+        BigDecimal grandTotal = subtotal.add(vatTotal);
+
+        // Save to class fields for use when saving the invoice
+        currentSubtotal   = subtotal;
+        currentVATTotal   = vatTotal;
+        currentGrandTotal = grandTotal;
+
+        // Update the three card labels
+        // replace with your actual label names
+        subtotalValue.setText(formatUGX(subtotal));
+        VATvalue.setText(formatUGX(vatTotal));
+        grandTotalValue.setText(formatUGX(grandTotal));
+    }
     private void saveInvoice(String status) {
 
         String insertInvoice = """
