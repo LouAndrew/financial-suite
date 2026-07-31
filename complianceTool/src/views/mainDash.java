@@ -19,6 +19,7 @@ import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.BasicStroke;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Connection;
@@ -38,6 +39,13 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
+//import org.jfree.chart.ChartFactory;
+//import org.jfree.chart.ChartPanel;
+//import org.jfree.chart.JFreeChart;
+//import org.jfree.chart.plot.CategoryPlot;
+//import org.jfree.chart.renderer.category.BarRenderer;
+////import org.jfree.chart.renderer.category.StandardBarPainter;
+//import org.jfree.data.category.DefaultCategoryDataset;
 
 /**
  *
@@ -353,6 +361,7 @@ public class mainDash extends javax.swing.JFrame {
         VATstatusLabel = new javax.swing.JLabel();
         jPanel15 = new javax.swing.JPanel();
         submissionStatus = new javax.swing.JLabel();
+        barChartPanel = new javax.swing.JPanel();
         invoicePanel = new javax.swing.JPanel();
         newInvoice = new javax.swing.JButton();
         searchBar = new javax.swing.JTextField();
@@ -844,6 +853,17 @@ public class mainDash extends javax.swing.JFrame {
             .addComponent(submissionStatus, javax.swing.GroupLayout.DEFAULT_SIZE, 24, Short.MAX_VALUE)
         );
 
+        javax.swing.GroupLayout barChartPanelLayout = new javax.swing.GroupLayout(barChartPanel);
+        barChartPanel.setLayout(barChartPanelLayout);
+        barChartPanelLayout.setHorizontalGroup(
+            barChartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        barChartPanelLayout.setVerticalGroup(
+            barChartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 269, Short.MAX_VALUE)
+        );
+
         javax.swing.GroupLayout dashBoardLayout = new javax.swing.GroupLayout(dashBoard);
         dashBoard.setLayout(dashBoardLayout);
         dashBoardLayout.setHorizontalGroup(
@@ -859,22 +879,25 @@ public class mainDash extends javax.swing.JFrame {
                         .addContainerGap(19, Short.MAX_VALUE))
                     .addGroup(dashBoardLayout.createSequentialGroup()
                         .addGap(33, 33, 33)
-                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(barChartPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(dashBoardLayout.createSequentialGroup()
-                                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(dashBoardLayout.createSequentialGroup()
-                                .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(46, 46, 46)
-                                .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(41, 41, 41)
-                                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(dashBoardLayout.createSequentialGroup()
+                                        .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(dashBoardLayout.createSequentialGroup()
+                                        .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(46, 46, 46)
+                                        .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(41, 41, 41)
+                                        .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 0, Short.MAX_VALUE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addGap(25, 25, 25))))
         );
         dashBoardLayout.setVerticalGroup(
@@ -895,7 +918,9 @@ public class mainDash extends javax.swing.JFrame {
                         .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(287, 287, 287)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(barChartPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(graphView, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1050,14 +1075,6 @@ public class mainDash extends javax.swing.JFrame {
                 "Product", "Quantity", "Unit price", "VAT %", "VAT amount"
             }
         ));
-        invoiceTable2.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                invoiceTable2FocusGained(evt);
-            }
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                invoiceTable2FocusLost(evt);
-            }
-        });
         scrollPane2.setViewportView(invoiceTable2);
 
         addLineButton.setFont(new java.awt.Font("JetBrains Mono", 0, 13)); // NOI18N
@@ -2111,6 +2128,14 @@ public class mainDash extends javax.swing.JFrame {
 
     private void addLineButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addLineButtonActionPerformed
         insertBlankRow(invoiceTable2);
+        lineItemModel.addRow(new Object[]{
+            "",      // Product — user selects from dropdown
+            1,       // Quantity default
+            0,       // Unit price — fills from product
+            "18%",   // VAT % default
+            0        // VAT amount — calculated automatically
+        });
+        recalculateTotals();
     }//GEN-LAST:event_addLineButtonActionPerformed
 
     private void addCustomerButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addCustomerButton2ActionPerformed
@@ -2198,26 +2223,22 @@ public class mainDash extends javax.swing.JFrame {
            saveInvoice("SUBMITTED");
     }//GEN-LAST:event_submitButton2ActionPerformed
 
-    private void invoiceTable2FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_invoiceTable2FocusGained
-        recalculateTotals();
-    }//GEN-LAST:event_invoiceTable2FocusGained
-
-    private void invoiceTable2FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_invoiceTable2FocusLost
-        recalculateTotals();
-    }//GEN-LAST:event_invoiceTable2FocusLost
+    // Class-level flag
+    private boolean recalculating = false;
 
     private void recalculateTotals() {
+        if (recalculating) return; // prevent re-entry
+        recalculating = true;
 
         BigDecimal subtotal  = BigDecimal.ZERO;
         BigDecimal vatTotal  = BigDecimal.ZERO;
 
         for (int row = 0; row < lineItemModel.getRowCount(); row++) {
 
-            Object qtyObj   = lineItemModel.getValueAt(row, 1); // Quantity column
-            Object priceObj = lineItemModel.getValueAt(row, 2); // Unit price column
-            Object vatObj   = lineItemModel.getValueAt(row, 3); // VAT % column
+            Object qtyObj   = lineItemModel.getValueAt(row, 1);
+            Object priceObj = lineItemModel.getValueAt(row, 2);
+            Object vatObj   = lineItemModel.getValueAt(row, 3);
 
-            // skip rows that are not filled in yet
             if (qtyObj == null || priceObj == null
              || qtyObj.toString().isBlank()
              || priceObj.toString().isBlank()) {
@@ -2228,49 +2249,39 @@ public class mainDash extends javax.swing.JFrame {
                 BigDecimal qty   = new BigDecimal(qtyObj.toString().trim());
                 BigDecimal price = new BigDecimal(priceObj.toString().trim());
 
-                // Parse VAT rate — handle "18%", "18", "0.18" etc
                 String vatStr = vatObj != null
-                    ? vatObj.toString().replace("%", "").trim()
-                    : "18";
+                    ? vatObj.toString().replace("%", "").trim() : "18";
                 if (vatStr.isBlank()) vatStr = "18";
 
                 BigDecimal vatRate = new BigDecimal(vatStr)
                     .divide(new BigDecimal("100"));
 
-                // Line calculations
                 BigDecimal lineSub = qty.multiply(price)
                     .setScale(0, RoundingMode.HALF_UP);
                 BigDecimal lineVAT = lineSub.multiply(vatRate)
                     .setScale(0, RoundingMode.HALF_UP);
 
-                // Write VAT amount back into column 4 of this row
-                // Temporarily remove listener to avoid infinite loop
-                lineItemModel.removeTableModelListener(
-                    lineItemModel.getTableModelListeners()[0]
-                );
+                // Safe to write back — recalculating flag stops re-entry
                 lineItemModel.setValueAt(lineVAT, row, 4);
-                lineItemModel.addTableModelListener(e -> recalculateTotals());
 
                 subtotal = subtotal.add(lineSub);
                 vatTotal = vatTotal.add(lineVAT);
 
-            } catch (NumberFormatException ignored) {
-                // skip rows with non-numeric values
-            }
+            } catch (NumberFormatException ignored) {}
         }
 
         BigDecimal grandTotal = subtotal.add(vatTotal);
 
-        // Save to class fields for use when saving the invoice
         currentSubtotal   = subtotal;
         currentVATTotal   = vatTotal;
         currentGrandTotal = grandTotal;
 
-        // Update the three card labels
-        // replace with your actual label names
+        // Update the three cards
         subtotalValue.setText(formatUGX(subtotal));
         VATvalue.setText(formatUGX(vatTotal));
         grandTotalValue.setText(formatUGX(grandTotal));
+
+        recalculating = false;
     }
     private void saveInvoice(String status) {
 
@@ -2895,7 +2906,91 @@ public class mainDash extends javax.swing.JFrame {
         // Update payment terms display
         //paymentSummaryLabel.setText("Payment Terms: " + selectedTerm);
     }
-    
+//    private void setupBarChart() {
+//
+//        // Create dataset with real monthly invoice data
+//        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+//
+//        // Replace with your real DB query
+//        String query = """
+//            SELECT TO_CHAR(issue_date, 'Mon') AS month,
+//                   COUNT(*) AS total
+//            FROM invoice
+//            WHERE issue_date >= CURRENT_DATE - INTERVAL '6 months'
+//            GROUP BY DATE_TRUNC('month', issue_date),
+//                     TO_CHAR(issue_date, 'Mon')
+//            ORDER BY DATE_TRUNC('month', issue_date)
+//        """;
+//
+//        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+//             java.sql.Statement stmt = conn.createStatement();
+//             ResultSet rs = stmt.executeQuery(query)) {
+//
+//            while (rs.next()) {
+//                dataset.addValue(
+//                    rs.getInt("total"),
+//                    "Invoices",
+//                    rs.getString("month")
+//                );
+//            }
+//
+//        } catch (Exception e) {
+//            // fallback to sample data if DB fails
+//            dataset.addValue(30, "Invoices", "Feb");
+//            dataset.addValue(45, "Invoices", "Mar");
+//            dataset.addValue(38, "Invoices", "Apr");
+//            dataset.addValue(52, "Invoices", "May");
+//            dataset.addValue(60, "Invoices", "Jun");
+//            dataset.addValue(50, "Invoices", "Jul");
+//            e.printStackTrace();
+//        }
+//
+//        // Create the chart
+//        JFreeChart chart = ChartFactory.createBarChart(
+//            null,          // no title — your label above handles that
+//            null,          // no x axis label
+//            null,          // no y axis label
+//            dataset
+//        );
+//
+//        // Style to match your dark theme
+//        chart.setBackgroundPaint(new Color(0x0F1A14));
+//        chart.removeLegend();
+//
+//        org.jfree.chart.plot.CategoryPlot plot = chart.getCategoryPlot();
+//        plot.setBackgroundPaint(new Color(0x0F1A14));
+//        plot.setOutlineVisible(false);
+//        plot.setRangeGridlinePaint(new Color(0x2A3A32));
+//        plot.setRangeGridlineStroke(new BasicStroke(0.5f));
+//        plot.getDomainAxis().setTickLabelPaint(new Color(0x6B8070));
+//        plot.getRangeAxis().setTickLabelPaint(new Color(0x6B8070));
+//        plot.getDomainAxis().setAxisLineVisible(false);
+//        plot.getRangeAxis().setAxisLineVisible(false);
+//
+//        // Style the bars
+//        org.jfree.chart.renderer.category.BarRenderer renderer =
+//            (org.jfree.chart.renderer.category.BarRenderer)
+//            plot.getRenderer();
+//        renderer.setSeriesPaint(0, new Color(0x2A7A4F));
+//        renderer.setBarPainter(
+//            new org.jfree.chart.renderer.category.StandardBarPainter()
+//        );
+//        renderer.setShadowVisible(false);
+//        renderer.setMaximumBarWidth(0.4);
+//
+//        // Add to your NetBeans panel
+//        // replace chartPanel with your actual JPanel variable name
+//        ChartPanel chartPanel = new ChartPanel(chart);
+//        chartPanel.setBackground(new Color(0x0F1A14));
+//        chartPanel.setBorder(null);
+//
+//        // THIS is the key line — use your real panel name from NetBeans
+//        barChartPanel.setLayout(new BorderLayout());
+//        barChartPanel.removeAll();
+//        barChartPanel.add(chartPanel, BorderLayout.CENTER);
+//        barChartPanel.revalidate();
+//        barChartPanel.repaint();
+//    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField APIEndpointField;
     private javax.swing.JLabel APIEndpointLabel;
@@ -2914,6 +3009,7 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JLabel amountLabel;
     private javax.swing.JLabel amountLabel2;
     private javax.swing.JLabel amountLabel3;
+    private javax.swing.JPanel barChartPanel;
     private javax.swing.JTextField certificateField;
     private javax.swing.JLabel certificateLabel;
     private javax.swing.JLabel clientIDLabel;

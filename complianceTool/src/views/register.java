@@ -4,6 +4,7 @@
  */
 package views;
 
+import compliancetool.UIAnimator;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
@@ -12,6 +13,11 @@ import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
 /**
  *
@@ -26,6 +32,22 @@ public class register extends javax.swing.JFrame {
      */
     private String roles[];
     private String userRole = "";
+    
+    // Temporary storage across all 3 steps
+    private String tempUsername    = "";
+    private String tempCompanyName = "";  // stored in full_name column
+    private String tempRole        = "";
+    private String tempEmail       = "";
+    private String tempPassword    = "";
+
+    // Track which role button is selected
+    private javax.swing.JButton selectedRoleBtn = null;
+
+    // DB connection
+    private static final String DB_URL      = "jdbc:postgresql://localhost:5432/postgres";
+    private static final String DB_USER     = "postgres";
+    private static final String DB_PASSWORD = "louis@2";
+    
     public register() {
         this.roles = new String[]{"Admin","Cashier","Auditor","Accountant"};
         setLocation(300,100);
@@ -68,9 +90,9 @@ public class register extends javax.swing.JFrame {
             50, 1
         );
         userNameField = new javax.swing.JTextField();
-        organizationLabel = new javax.swing.JLabel();
+        nameLabel = new javax.swing.JLabel();
         companyField = new javax.swing.JTextField();
-        userNameLabel = new javax.swing.JLabel();
+        companyNameLabel = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         infoLabel = new javax.swing.JLabel();
         register2 = new javax.swing.JPanel();
@@ -113,10 +135,10 @@ public class register extends javax.swing.JFrame {
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        confirmField = new javax.swing.JTextField();
         confirmLabel = new javax.swing.JLabel();
-        passwordField = new javax.swing.JTextField();
         passwordLabel = new javax.swing.JLabel();
+        confirmPasswordField = new javax.swing.JPasswordField();
+        passwordFieldd = new javax.swing.JPasswordField();
         jCheckBox2 = new javax.swing.JCheckBox();
         jCheckBox3 = new javax.swing.JCheckBox();
         jCheckBox4 = new javax.swing.JCheckBox();
@@ -211,20 +233,20 @@ public class register extends javax.swing.JFrame {
         userNameField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 25)); // NOI18N
         userNameField.setForeground(new java.awt.Color(255, 255, 255));
 
-        organizationLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
-        organizationLabel.setForeground(new java.awt.Color(255, 255, 255));
-        organizationLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        organizationLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/person2.png"))); // NOI18N
-        organizationLabel.setText("User name");
+        nameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        nameLabel.setForeground(new java.awt.Color(255, 255, 255));
+        nameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        nameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/person2.png"))); // NOI18N
+        nameLabel.setText("User name");
 
         companyField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 25)); // NOI18N
         companyField.setForeground(new java.awt.Color(255, 255, 255));
 
-        userNameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
-        userNameLabel.setForeground(new java.awt.Color(255, 255, 255));
-        userNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        userNameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/company.png"))); // NOI18N
-        userNameLabel.setText("Company name");
+        companyNameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        companyNameLabel.setForeground(new java.awt.Color(255, 255, 255));
+        companyNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        companyNameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/company.png"))); // NOI18N
+        companyNameLabel.setText("Company name");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -238,22 +260,22 @@ public class register extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(45, 45, 45)
-                .addComponent(userNameLabel)
+                .addComponent(companyNameLabel)
                 .addContainerGap(46, Short.MAX_VALUE))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(57, 57, 57)
-                .addComponent(organizationLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(nameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(35, 35, 35)
-                .addComponent(organizationLabel)
+                .addComponent(nameLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(userNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
-                .addComponent(userNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(companyNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(companyField, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30))
@@ -404,7 +426,7 @@ public class register extends javax.swing.JFrame {
                         .addComponent(businessNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 302, Short.MAX_VALUE)
                         .addComponent(TINfield, javax.swing.GroupLayout.Alignment.LEADING)
                         .addComponent(VATfield, javax.swing.GroupLayout.Alignment.LEADING)))
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 15, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -505,7 +527,7 @@ public class register extends javax.swing.JFrame {
                             .addGroup(register2Layout.createSequentialGroup()
                                 .addGap(12, 12, 12)
                                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 246, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 231, Short.MAX_VALUE)
                                 .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(18, 18, 18))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
@@ -570,21 +592,19 @@ public class register extends javax.swing.JFrame {
         backButton2.setText("Back");
         backButton2.addActionListener(this::backButton2ActionPerformed);
 
-        confirmField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
-        confirmField.setForeground(new java.awt.Color(255, 255, 255));
-        confirmField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-
         confirmLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         confirmLabel.setForeground(new java.awt.Color(255, 255, 255));
         confirmLabel.setText("Confirm password");
 
-        passwordField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
-        passwordField.setForeground(new java.awt.Color(255, 255, 255));
-        passwordField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-
         passwordLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
         passwordLabel.setForeground(new java.awt.Color(255, 255, 255));
         passwordLabel.setText("Password");
+
+        confirmPasswordField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        confirmPasswordField.setText("jPasswordField1");
+
+        passwordFieldd.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        passwordFieldd.setText("jPasswordField1");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -593,29 +613,29 @@ public class register extends javax.swing.JFrame {
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addGap(99, 99, 99)
                 .addComponent(passwordLabel)
-                .addContainerGap(106, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(37, Short.MAX_VALUE)
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(passwordField, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
-                    .addComponent(confirmField)
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addGap(19, 19, 19)
-                        .addComponent(confirmLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(confirmLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(confirmPasswordField, javax.swing.GroupLayout.DEFAULT_SIZE, 232, Short.MAX_VALUE)
+                    .addComponent(passwordFieldd))
+                .addContainerGap(37, Short.MAX_VALUE))
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
                 .addGap(39, 39, 39)
                 .addComponent(passwordLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 63, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(passwordFieldd, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
                 .addComponent(confirmLabel)
-                .addGap(18, 18, 18)
-                .addComponent(confirmField, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(confirmPasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(40, 40, 40))
         );
 
         jCheckBox2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
@@ -640,8 +660,8 @@ public class register extends javax.swing.JFrame {
                     .addGroup(register3Layout.createSequentialGroup()
                         .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
-                                .addComponent(title2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(title2))
                             .addGroup(register3Layout.createSequentialGroup()
                                 .addComponent(backButton2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -783,60 +803,94 @@ public class register extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-                                                              
-    private boolean doPasswordsMatch(){
-        if(passwordField.getText() == confirmField.getText()){ 
-            return true;
-        }else{ 
-            return false; 
+    
+    private boolean usernameExists(String username) {
+        String query = "SELECT COUNT(*) FROM users WHERE username = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setString(1, username);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) return rs.getInt(1) > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-    }
-    private boolean isPasswordLong(){
-        if(passwordField.getText().length() >= 8){
-            return true;
-        }else{
-            return false;
-        }
-    }
-    private boolean PasswordContainsChar(){
-        String characters[] = {};
-        for (String cha : characters){
-            if (passwordField.getText().contains(cha)){
-               return true;
-            } 
-        }
-        return false;
-    }
-    private boolean PasswordContainsNum(){
-        return false;
-    }
-    private boolean PasswordContainsUpperLower(){
         return false;
     }
     private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
-        String fields[] = {userNameField.getText(), companyField.getText(),getUserRole()};
-        if(AreFieldsFull(fields)){
-            toggleWindow("step2");
-        }else{
-            JOptionPane.showMessageDialog(this,"Fields Empty","Error",JOptionPane.ERROR_MESSAGE);
+        String username    = userNameField.getText().trim();
+        String companyName = companyField.getText().trim();
+        if (username.isEmpty()) {
+            UIAnimator.shake(nameLabel);
+            JOptionPane.showMessageDialog(this,
+                "Please enter a username.",
+                "Required", JOptionPane.WARNING_MESSAGE);
+            return;
         }
+
+        if (username.length() < 3) {
+            UIAnimator.shake(nameLabel);
+            JOptionPane.showMessageDialog(this,
+                "Username must be at least 3 characters.",
+                "Too short", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Validate company name
+        if (companyName.isEmpty()) {
+            UIAnimator.shake(companyNameLabel);
+            JOptionPane.showMessageDialog(this,
+                "Please enter a company name.",
+                "Required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Validate role selected
+        if (tempRole.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                "Please select a role.",
+                "Required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Check username not already taken
+        if (usernameExists(username)) {
+            UIAnimator.shake(nameLabel);
+            JOptionPane.showMessageDialog(this,
+                "That username is already taken. Choose another.",
+                "Username taken", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // All good — store temporarily
+        tempUsername    = username;
+        tempCompanyName = companyName;
+
+        toggleWindow("step2");
+        // Move to Step 2 (email + password panel)
+        // replace with however you switch panels
+//        String fields[] = {userNameField.getText(), companyField.getText(),getUserRole()};
+//        if(AreFieldsFull(fields)){
+//            toggleWindow("step2");
+//        }else{
+//            JOptionPane.showMessageDialog(this,"Fields Empty","Error",JOptionPane.ERROR_MESSAGE);
+//        }
 
     }//GEN-LAST:event_submitButtonActionPerformed
 
     private void adminButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_adminButtonActionPerformed
-        setUserRole(roles[0]);
+        tempRole = roles[0];
     }//GEN-LAST:event_adminButtonActionPerformed
 
     private void cashierButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashierButtonActionPerformed
-        setUserRole(roles[1]);
+        tempRole = roles[1];
     }//GEN-LAST:event_cashierButtonActionPerformed
 
     private void auditorButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_auditorButtonActionPerformed
-        setUserRole(roles[2]);
+        tempRole = roles[2];
     }//GEN-LAST:event_auditorButtonActionPerformed
 
     private void accountantButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_accountantButtonActionPerformed
-        setUserRole(roles[3]);
+        tempRole = roles[3];
     }//GEN-LAST:event_accountantButtonActionPerformed
 
     private void backButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButton3ActionPerformed
@@ -846,12 +900,26 @@ public class register extends javax.swing.JFrame {
     }//GEN-LAST:event_backButton3ActionPerformed
 
     private void continueButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_continueButtonActionPerformed
-        String[] fields = {TINfield.getText(), businessNameField.getText(), VATfield.getText(), addressField.getText(), phoneField.getText(), emailField.getText()};
-        if (AreFieldsFull(fields)){
-            toggleWindow("step3");
-        }else{
-            JOptionPane.showMessageDialog(this,"Fields empty","Error",JOptionPane.ERROR_MESSAGE);
+        String email = emailField.getText().trim();
+
+        if (email.isEmpty() || !email.contains("@")) {
+            UIAnimator.shake(emailLabel);
+            JOptionPane.showMessageDialog(this,
+                "Please enter a valid email address.",
+                "Invalid email", JOptionPane.WARNING_MESSAGE);
+            return;
         }
+
+        tempEmail    = email;
+        toggleWindow("step3");
+//        String[] fields = {TINfield.getText(), businessNameField.getText(), VATfield.getText(), addressField.getText(), phoneField.getText(), emailField.getText()};
+//        // Validate username
+//        
+//        if (AreFieldsFull(fields)){
+//            toggleWindow("step3");
+//        }else{
+//            JOptionPane.showMessageDialog(this,"Fields empty","Error",JOptionPane.ERROR_MESSAGE);
+//        }
     }//GEN-LAST:event_continueButtonActionPerformed
 
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
@@ -863,16 +931,94 @@ public class register extends javax.swing.JFrame {
     }//GEN-LAST:event_TINfieldActionPerformed
 
     private void createButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createButtonActionPerformed
-        final String fields[] = {passwordField.getText(), confirmField.getText(),getUserRole()};
-        if (AreFieldsFull(fields)){
-            mainDash mv = new mainDash();
-            mv.setVisible(true);
-            this.dispose();
-        }else{
-            JOptionPane.showMessageDialog(this,"Fields empty","Error",JOptionPane.ERROR_MESSAGE);
+        String password = new String(passwordFieldd.getPassword());
+        String confirm  = new String(confirmPasswordField.getPassword());
+        
+        if (password.length() < 8) {
+            UIAnimator.shake(passwordLabel);
+            JOptionPane.showMessageDialog(this,
+                "Password must be at least 8 characters.",
+                "Too short", JOptionPane.WARNING_MESSAGE);
+            return;
         }
+
+        if (!password.equals(confirm)) {
+            UIAnimator.shake(confirmLabel);
+            JOptionPane.showMessageDialog(this,
+                "Passwords do not match.",
+                "Mismatch", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        tempPassword = password;
+        finalizeRegistration();
+//        final String fields[] = {password, confirm,getUserRole()};
+//        if (AreFieldsFull(fields)){
+//            mainDash mv = new mainDash();
+//            mv.setVisible(true);
+//            this.dispose();
+//        }else{
+//            JOptionPane.showMessageDialog(this,"Fields empty","Error",JOptionPane.ERROR_MESSAGE);
+//        }
     }//GEN-LAST:event_createButtonActionPerformed
 
+    // On Step 3 Create Account / Finish button
+    private void finalizeRegistration() {
+
+        // Hash the password before storing
+        // Simple SHA-256 hash — use BCrypt in production
+        String passwordHash = hashPassword(tempPassword);
+
+        String query = """
+            INSERT INTO users (
+                username, password_hash, full_name,
+                email, role, active
+            ) VALUES (?, ?, ?, ?, CAST(? AS user_role), true)
+        """;
+
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, tempUsername);
+            ps.setString(2, passwordHash);
+            ps.setString(3, tempCompanyName);  // stored in full_name
+            ps.setString(4, tempEmail);
+            ps.setString(5, tempRole);         // ADMIN, ACCOUNTANT, CASHIER, AUDITOR
+
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(this,
+                "Account created successfully!\nYou can now log in.",
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE);
+
+            // Go to login
+            new login().setVisible(true);
+            dispose();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                "Failed to create account:\n" + e.getMessage(),
+                "Error",
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Simple password hash — replace with BCrypt for production
+    private String hashPassword(String password) {
+        try {
+            java.security.MessageDigest md =
+                java.security.MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes());
+            StringBuilder hex = new StringBuilder();
+            for (byte b : hash) {
+                hex.append(String.format("%02x", b));
+            }
+            return hex.toString();
+        } catch (Exception e) {
+            return password; // fallback — never use in production
+        }
+    }
     private void backButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButton2ActionPerformed
         toggleWindow("step2");
     }//GEN-LAST:event_backButton2ActionPerformed
@@ -935,6 +1081,7 @@ public class register extends javax.swing.JFrame {
                 fram.setLocation(me.getXOnScreen()-x,me.getYOnScreen()-y);
             }
         });
+        
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField TINfield;
@@ -954,8 +1101,9 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JButton cashierButton;
     private javax.swing.JButton closeButton3;
     private javax.swing.JTextField companyField;
-    private javax.swing.JTextField confirmField;
+    private javax.swing.JLabel companyNameLabel;
     private javax.swing.JLabel confirmLabel;
+    private javax.swing.JPasswordField confirmPasswordField;
     private javax.swing.JButton continueButton;
     private javax.swing.JButton createButton;
     private javax.swing.JTextField emailField;
@@ -974,8 +1122,8 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
-    private javax.swing.JLabel organizationLabel;
-    private javax.swing.JTextField passwordField;
+    private javax.swing.JLabel nameLabel;
+    private javax.swing.JPasswordField passwordFieldd;
     private javax.swing.JLabel passwordLabel;
     private javax.swing.JTextField phoneField;
     private javax.swing.JLabel phoneLabel;
@@ -994,7 +1142,6 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JLabel title1;
     private javax.swing.JLabel title2;
     private javax.swing.JTextField userNameField;
-    private javax.swing.JLabel userNameLabel;
     private javax.swing.JLabel warningLabel;
     // End of variables declaration//GEN-END:variables
 }
