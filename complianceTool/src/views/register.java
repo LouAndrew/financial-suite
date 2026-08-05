@@ -49,7 +49,7 @@ public class register extends javax.swing.JFrame {
     private static final String DB_PASSWORD = "louis@2";
     
     public register() {
-        this.roles = new String[]{"Admin","Cashier","Auditor","Accountant"};
+        this.roles = new String[]{"ADMIN","CASHIER","AUDITOR","ACCOUNTANT"};
         setLocation(300,100);
         setUndecorated(true);
         initComponents();
