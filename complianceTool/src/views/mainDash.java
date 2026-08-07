@@ -53,6 +53,7 @@ import javax.swing.table.TableModel;
  */
 public class mainDash extends javax.swing.JFrame {
     
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(mainDash.class.getName());
     private RoundedPanel cardFailed;
     private RoundedPanel cardSubmitted;
@@ -68,6 +69,8 @@ public class mainDash extends javax.swing.JFrame {
     
     // ── Current logged in user ──────────────────────────
     private int currentUserId;
+    private String currentFullName;
+    private String currentRole;
 
     // ── Current selected customer ───────────────────────
     private int currentCustomerId = -1;
@@ -84,10 +87,15 @@ public class mainDash extends javax.swing.JFrame {
     private java.util.List<Integer> customerIds  = new java.util.ArrayList<>();
     private java.util.List<String>  customerTINs = new java.util.ArrayList<>();
     
-    public mainDash() {
+    public mainDash(int userId, String fullName, String role) {
         setUndecorated(true);
         setLocation(120,80);
         initComponents();
+        
+        this.currentUserId   = userId;
+        this.currentFullName = fullName;
+        this.currentRole     = role;
+    
         // Tell Java this combobox holds CustomerItem objects not Strings
         customerIds  = new java.util.ArrayList<>();
         customerTINs = new java.util.ArrayList<>();

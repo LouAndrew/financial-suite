@@ -4,6 +4,7 @@
  */
 package views;
 
+import compliancetool.GradientPanel;
 import compliancetool.UIAnimator;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -34,11 +35,11 @@ public class register extends javax.swing.JFrame {
     private String userRole = "";
     
     // Temporary storage across all 3 steps
-    private String tempUsername    = "";
-    private String tempCompanyName = "";  // stored in full_name column
-    private String tempRole        = "";
-    private String tempEmail       = "";
-    private String tempPassword    = "";
+    private String tempFullName = "";    // replaces tempUsername
+    private String tempCompanyName = "";
+    private String tempRole = "";
+    private String tempEmail = "";
+    private String tempPassword = "";
 
     // Track which role button is selected
     private javax.swing.JButton selectedRoleBtn = null;
@@ -66,10 +67,21 @@ public class register extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        jPanel1 = new GradientPanel(
+            new java.awt.Color(10, 20, 14),
+            new java.awt.Color(26, 58, 36)
+        );
+        jPanel2 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x0A140E),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         registerView = new javax.swing.JLayeredPane();
-        register1 = new javax.swing.JPanel();
+        register1 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x0A140E),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         submitButton = new javax.swing.JButton();
         roleLabel = new javax.swing.JLabel();
         title = new javax.swing.JLabel();
@@ -95,7 +107,11 @@ public class register extends javax.swing.JFrame {
         companyNameLabel = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         infoLabel = new javax.swing.JLabel();
-        register2 = new javax.swing.JPanel();
+        register2 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x0A140E),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         title1 = new javax.swing.JLabel();
         continueButton = new javax.swing.JButton();
         backButton = new javax.swing.JButton();
@@ -123,7 +139,11 @@ public class register extends javax.swing.JFrame {
         phoneLabel = new javax.swing.JLabel();
         addressField = new javax.swing.JTextField();
         addressLabel = new javax.swing.JLabel();
-        register3 = new javax.swing.JPanel();
+        register3 = new compliancetool.RoundedPanel(
+            new java.awt.Color(0x0A140E),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         createButton = new javax.swing.JButton();
         title2 = new javax.swing.JLabel();
         stepLabel1 = new javax.swing.JLabel();
@@ -804,11 +824,12 @@ public class register extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    private boolean usernameExists(String username) {
-        String query = "SELECT COUNT(*) FROM users WHERE username = ?";
+    // Replace usernameExists with this
+    private boolean fullNameExists(String fullName) {
+        String query = "SELECT COUNT(*) FROM users WHERE full_name = ?";
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
              PreparedStatement ps = conn.prepareStatement(query)) {
-            ps.setString(1, username);
+            ps.setString(1, fullName);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) return rs.getInt(1) > 0;
         } catch (Exception e) {
@@ -817,9 +838,9 @@ public class register extends javax.swing.JFrame {
         return false;
     }
     private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
-        String username    = userNameField.getText().trim();
+        String fullName    = userNameField.getText().trim();
         String companyName = companyField.getText().trim();
-        if (username.isEmpty()) {
+        if (fullName.isEmpty()) {
             UIAnimator.shake(nameLabel);
             JOptionPane.showMessageDialog(this,
                 "Please enter a username.",
@@ -827,7 +848,7 @@ public class register extends javax.swing.JFrame {
             return;
         }
 
-        if (username.length() < 3) {
+        if (fullName.length() < 3) {
             UIAnimator.shake(nameLabel);
             JOptionPane.showMessageDialog(this,
                 "Username must be at least 3 characters.",
@@ -852,8 +873,8 @@ public class register extends javax.swing.JFrame {
             return;
         }
 
-        // Check username not already taken
-        if (usernameExists(username)) {
+        // Check fullName not already taken
+        if (fullNameExists(fullName)) {
             UIAnimator.shake(nameLabel);
             JOptionPane.showMessageDialog(this,
                 "That username is already taken. Choose another.",
@@ -862,7 +883,7 @@ public class register extends javax.swing.JFrame {
         }
 
         // All good — store temporarily
-        tempUsername    = username;
+        tempFullName    = fullName;
         tempCompanyName = companyName;
 
         toggleWindow("step2");
@@ -913,7 +934,7 @@ public class register extends javax.swing.JFrame {
         tempEmail    = email;
         toggleWindow("step3");
 //        String[] fields = {TINfield.getText(), businessNameField.getText(), VATfield.getText(), addressField.getText(), phoneField.getText(), emailField.getText()};
-//        // Validate username
+//        // Validate fullName
 //        
 //        if (AreFieldsFull(fields)){
 //            toggleWindow("step3");
@@ -963,47 +984,71 @@ public class register extends javax.swing.JFrame {
 
     // On Step 3 Create Account / Finish button
     private void finalizeRegistration() {
-
-        // Hash the password before storing
-        // Simple SHA-256 hash — use BCrypt in production
         String passwordHash = hashPassword(tempPassword);
 
-        String query = """
+        String insertUser = """
             INSERT INTO users (
-                username, password_hash, full_name,
+                full_name, password_hash,
                 email, role, active
-            ) VALUES (?, ?, ?, ?, CAST(? AS user_role), true)
+            ) VALUES (?, ?, ?, CAST(? AS user_role), true)
         """;
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
-             PreparedStatement ps = conn.prepareStatement(query)) {
+        String insertProfile = """
+            INSERT INTO company_profile (
+                user_id, business_name, tin,
+                vat_number, address, phone, email
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        """;
 
-            ps.setString(1, tempUsername);
-            ps.setString(2, passwordHash);
-            ps.setString(3, tempCompanyName);  // stored in full_name
-            ps.setString(4, tempEmail);
-            ps.setString(5, tempRole);         // ADMIN, ACCOUNTANT, CASHIER, AUDITOR
+        try (Connection conn = DriverManager.getConnection(
+                DB_URL, DB_USER, DB_PASSWORD)) {
 
-            ps.executeUpdate();
+            conn.setAutoCommit(false); // both succeed or both fail
+
+            // ── Insert user ─────────────────────────────
+            PreparedStatement psUser = conn.prepareStatement(
+                insertUser, Statement.RETURN_GENERATED_KEYS
+            );
+            // Then when binding:
+            psUser.setString(1, tempFullName);     // was tempUsername
+            psUser.setString(2, passwordHash);
+            psUser.setString(3, tempEmail);
+            psUser.setString(4, tempRole);
+            psUser.executeUpdate();
+
+            // Get the new user's ID
+            ResultSet keys = psUser.getGeneratedKeys();
+            int newUserId = 0;
+            if (keys.next()) newUserId = keys.getInt(1);
+
+            // ── Insert company profile ───────────────────
+            PreparedStatement psProfile = conn.prepareStatement(insertProfile);
+            psProfile.setInt(1,    newUserId);
+            psProfile.setString(2, businessNameField.getText().trim());
+            psProfile.setString(3, TINfield.getText().trim());
+            psProfile.setString(4, VATfield.getText().trim());
+            psProfile.setString(5, addressField.getText().trim());
+            psProfile.setString(6, phoneField.getText().trim());
+            psProfile.setString(7, tempEmail);
+            psProfile.executeUpdate();
+
+            conn.commit(); // save both together
 
             JOptionPane.showMessageDialog(this,
                 "Account created successfully!\nYou can now log in.",
-                "Success",
-                JOptionPane.INFORMATION_MESSAGE);
+                "Success", JOptionPane.INFORMATION_MESSAGE);
 
-            // Go to login
             new login().setVisible(true);
             dispose();
 
         } catch (Exception e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(this,
-                "Failed to create account:\n" + e.getMessage(),
-                "Error",
-                JOptionPane.ERROR_MESSAGE);
+                "Registration failed:\n" + e.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
+    
     // Simple password hash — replace with BCrypt for production
     private String hashPassword(String password) {
         try {
