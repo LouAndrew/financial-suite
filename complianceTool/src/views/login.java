@@ -5,7 +5,6 @@
 package views;
 
 import compliancetool.GradientPanel;
-import javax.swing.JOptionPane;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
@@ -22,6 +21,15 @@ public class login extends javax.swing.JFrame {
     /**
      * Creates new form login
      */
+    private static final String DB_URL      = "jdbc:postgresql://localhost:5432/postgres";
+    private static final String DB_USER     = "postgres";
+    private static final String DB_PASSWORD = "louis@2";
+
+    // Store logged in user details for passing to mainDash
+    private int    loggedInUserId   = -1;
+    private String loggedInFullName = "";
+    private String loggedInRole     = "";
+
     public login() {
         setUndecorated(true);
         setLocation(300,100);
@@ -257,16 +265,82 @@ public class login extends javax.swing.JFrame {
     }//GEN-LAST:event_PasswordFeildActionPerformed
 
     private void SubmitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitButtonActionPerformed
-        final String fields[]= {""+PasswordFeild.getPassword(), UsernameFeild.getText() };
-        if (AreFieldsFull(fields)){
-            mainDash mv = new mainDash();
-            mv.setVisible(true);
-            this.dispose();
-        }else{
-            JOptionPane.showMessageDialog(this, "Empty fields","Login failed",JOptionPane.ERROR_MESSAGE);
+        String fullName = UsernameFeild.getText().trim();  // now full name not username
+        String password = new String(PasswordFeild.getPassword()).trim();
+
+        // 1. Check fields are not empty
+        if (fullName.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                "Please enter your full name.",
+                "Login failed", JOptionPane.ERROR_MESSAGE);
+            UsernameFeild.requestFocus();
+            return;
+        }
+
+        if (password.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                "Please enter your password.",
+                "Login failed", JOptionPane.ERROR_MESSAGE);
+            PasswordFeild.requestFocus();
+            return;
+        }
+
+        // 2. Hash the password the same way registration did
+        String hashedPassword = hashPassword(password);
+
+        // 3. Query the database
+        String query = """
+            SELECT id, full_name, role
+            FROM users
+            WHERE full_name = ?
+              AND password_hash = ?
+              AND active = true
+        """;
+
+        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(
+                 DB_URL, DB_USER, DB_PASSWORD);
+             java.sql.PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, fullName);
+            ps.setString(2, hashedPassword);
+
+            java.sql.ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                // Login successful
+                loggedInUserId   = rs.getInt("id");
+                loggedInFullName = rs.getString("full_name");
+                loggedInRole     = rs.getString("role");
+
+                // Update last_login timestamp
+                updateLastLogin(loggedInUserId, conn);
+
+                // Log the login event
+                logLoginEvent(loggedInUserId, loggedInFullName);
+
+                // Open main dashboard passing user details
+                mainDash mv = new mainDash(loggedInUserId, loggedInFullName, loggedInRole);
+                mv.setVisible(true);
+                this.dispose();
+
+            } else {
+                // Wrong name or password
+                JOptionPane.showMessageDialog(this,
+                    "Incorrect name or password. Please try again.",
+                    "Login failed", JOptionPane.ERROR_MESSAGE);
+                PasswordFeild.setText("");
+                PasswordFeild.requestFocus();
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                "Could not connect to database:\n" + e.getMessage(),
+                "Connection error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_SubmitButtonActionPerformed
 
+    
     private void setupButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_setupButtonActionPerformed
 
         register rg = new register();
@@ -282,6 +356,53 @@ public class login extends javax.swing.JFrame {
         this.setExtendedState(JFrame.ICONIFIED);
     }//GEN-LAST:event_hideButtonActionPerformed
 
+    // Hash password — must match exactly what register.java uses
+    private String hashPassword(String password) {
+        try {
+            java.security.MessageDigest md =
+                java.security.MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes());
+            StringBuilder hex = new StringBuilder();
+            for (byte b : hash) {
+                hex.append(String.format("%02x", b));
+            }
+            return hex.toString();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+
+    // Update last_login timestamp when user signs in
+    private void updateLastLogin(int userId, java.sql.Connection conn) {
+        String query = "UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = ?";
+        try (java.sql.PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, userId);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Write login event to audit log
+    private void logLoginEvent(int userId, String fullName) {
+        String query = """
+            INSERT INTO audit_log (
+                user_id, action, table_name,
+                record_id, description
+            ) VALUES (?, CAST('LOGIN' AS audit_action), 'users', ?, ?)
+        """;
+        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(
+                 DB_URL, DB_USER, DB_PASSWORD);
+             java.sql.PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, userId);
+            ps.setInt(2, userId);
+            ps.setString(3, fullName + " logged in");
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
     private boolean AreFieldsFull(String arr[]){
         
         for (String a : arr){
