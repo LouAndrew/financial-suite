@@ -2586,7 +2586,6 @@ public class mainDash extends javax.swing.JFrame {
             }
         }
         VATLiability += (amount * 0.18);
-        System.out.println(amount);
         return Math.round(VATLiability);
     }
     private void seedDemoDashboardData(JTable table){
