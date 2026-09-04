@@ -5,6 +5,8 @@
 package views;
 
 import compliancetool.GradientPanel;
+import compliancetool.RoundedBorder;
+import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
@@ -29,11 +31,18 @@ public class login extends javax.swing.JFrame {
     private int    loggedInUserId   = -1;
     private String loggedInFullName = "";
     private String loggedInRole     = "";
-
+    private RoundedBorder panelBorder = new RoundedBorder(
+                new Color(0x0A140E),   // fill colour
+                new Color(0x2E3A22),   // border colour 
+                12, 1                  // radius, thickness
+        );
     public login() {
         setUndecorated(true);
         setLocation(300,100);
         initComponents();
+        netConnectivityPanel.setOpaque(false);
+        netConnectivityPanel.setBorder(panelBorder);
+        isOnInternet();
         moveWindow(this);
     }
 
@@ -69,18 +78,15 @@ public class login extends javax.swing.JFrame {
         passwordResetButton = new javax.swing.JButton();
         heading = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jPanel15 = new javax.swing.JPanel();
+        netConnectivityPanel = new javax.swing.JPanel();
         networkConnectivityLabel = new javax.swing.JLabel();
         closeButton = new javax.swing.JButton();
         hideButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-
         UsernameFeild.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         UsernameFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        UsernameFeild.setText("Louis Andrew");
         UsernameFeild.setBorder(null);
         UsernameFeild.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -102,7 +108,6 @@ public class login extends javax.swing.JFrame {
 
         PasswordFeild.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         PasswordFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        PasswordFeild.setText("louisandrew");
         PasswordFeild.setBorder(null);
         PasswordFeild.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -180,17 +185,17 @@ public class login extends javax.swing.JFrame {
         networkConnectivityLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 10)); // NOI18N
         networkConnectivityLabel.setText("System not connected to Internet");
 
-        javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
-        jPanel15.setLayout(jPanel15Layout);
-        jPanel15Layout.setHorizontalGroup(
-            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel15Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(networkConnectivityLabel)
-                .addContainerGap(15, Short.MAX_VALUE))
+        javax.swing.GroupLayout netConnectivityPanelLayout = new javax.swing.GroupLayout(netConnectivityPanel);
+        netConnectivityPanel.setLayout(netConnectivityPanelLayout);
+        netConnectivityPanelLayout.setHorizontalGroup(
+            netConnectivityPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, netConnectivityPanelLayout.createSequentialGroup()
+                .addContainerGap(28, Short.MAX_VALUE)
+                .addComponent(networkConnectivityLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(35, 35, 35))
         );
-        jPanel15Layout.setVerticalGroup(
-            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        netConnectivityPanelLayout.setVerticalGroup(
+            netConnectivityPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(networkConnectivityLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
         );
 
@@ -198,21 +203,21 @@ public class login extends javax.swing.JFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(45, 45, 45)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(heading, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(52, 52, 52))
-                    .addComponent(jLabel2))
+                        .addGap(45, 45, 45)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(heading, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(52, 52, 52))
+                            .addComponent(jLabel2)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addComponent(netConnectivityPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 91, Short.MAX_VALUE)
                 .addComponent(panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(29, 29, 29))
-            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(27, 27, 27)
-                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(398, Short.MAX_VALUE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -225,13 +230,10 @@ public class login extends javax.swing.JFrame {
                         .addGap(47, 47, 47)
                         .addComponent(heading, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(33, 33, 33)
-                        .addComponent(jLabel2)))
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(netConnectivityPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(40, Short.MAX_VALUE))
-            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(328, 328, 328)
-                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(59, Short.MAX_VALUE)))
         );
 
         closeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close.png"))); // NOI18N
@@ -247,7 +249,7 @@ public class login extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(47, 47, 47)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addContainerGap(51, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(hideButton)
@@ -447,6 +449,24 @@ public class login extends javax.swing.JFrame {
     private boolean ValidatePasswordField(){
         return PasswordFeild.getPassword().equals("");
     }
+    
+    private boolean isOnInternet(){
+        try {
+            // Try to reach Google's DNS server
+            // If it responds within 2000ms — internet is available
+            java.net.InetAddress address = java.net.InetAddress.getByName("8.8.8.8");
+            networkConnectivityLabel.setText("Connected to Internet");
+            panelBorder.setBorderColor(new Color(0x4DC98A));  // green
+            netConnectivityPanel.repaint();
+
+            return address.isReachable(2000);
+        } catch (Exception e) {
+            networkConnectivityLabel.setText("Not connected to Internet");
+            panelBorder.setBorderColor(new Color(0xE05C5C)); 
+            netConnectivityPanel.repaint();
+            return false;
+        }
+    }
     /**
      * @param args the command line arguments
      */
@@ -480,8 +500,8 @@ public class login extends javax.swing.JFrame {
     private javax.swing.JButton hideButton;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel netConnectivityPanel;
     private javax.swing.JLabel networkConnectivityLabel;
     private javax.swing.JPanel panel;
     private javax.swing.JButton passwordResetButton;
