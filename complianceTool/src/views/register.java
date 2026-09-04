@@ -19,6 +19,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import javax.swing.JCheckBox;
 
 /**
  *
@@ -159,10 +160,10 @@ public class register extends javax.swing.JFrame {
         passwordLabel = new javax.swing.JLabel();
         confirmPasswordField = new javax.swing.JPasswordField();
         passwordFieldd = new javax.swing.JPasswordField();
-        jCheckBox2 = new javax.swing.JCheckBox();
-        jCheckBox3 = new javax.swing.JCheckBox();
-        jCheckBox4 = new javax.swing.JCheckBox();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        checkBox1 = new javax.swing.JCheckBox();
+        checkBox2 = new javax.swing.JCheckBox();
+        checkBox4 = new javax.swing.JCheckBox();
+        checkBox3 = new javax.swing.JCheckBox();
         hideButton3 = new javax.swing.JButton();
         closeButton3 = new javax.swing.JButton();
 
@@ -223,8 +224,7 @@ public class register extends javax.swing.JFrame {
                     .addGroup(rolePanelLayout.createSequentialGroup()
                         .addComponent(cashierButton, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(auditorButton, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addComponent(auditorButton, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(rolePanelLayout.createSequentialGroup()
                         .addComponent(adminButton, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -301,55 +301,47 @@ public class register extends javax.swing.JFrame {
                 .addGap(30, 30, 30))
         );
 
-        infoLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
-        infoLabel.setForeground(new java.awt.Color(255, 255, 255));
-        infoLabel.setText("Choose your role to set the right permissions");
-
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(infoLabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGap(0, 372, Short.MAX_VALUE)
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(infoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGap(0, 32, Short.MAX_VALUE)
         );
+
+        infoLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        infoLabel.setForeground(new java.awt.Color(255, 255, 255));
+        infoLabel.setText("Choose your role to set the right permissions");
 
         javax.swing.GroupLayout register1Layout = new javax.swing.GroupLayout(register1);
         register1.setLayout(register1Layout);
         register1Layout.setHorizontalGroup(
             register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(register1Layout.createSequentialGroup()
-                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGap(34, 34, 34)
+                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(register1Layout.createSequentialGroup()
-                        .addContainerGap()
                         .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(register1Layout.createSequentialGroup()
-                                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 258, Short.MAX_VALUE)
-                                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(rolePanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(roleLabel))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register1Layout.createSequentialGroup()
-                                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(22, 22, 22))))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register1Layout.createSequentialGroup()
-                                .addComponent(backButton3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(submitButton))))
+                                .addGap(11, 11, 11)
+                                .addComponent(title)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 236, Short.MAX_VALUE)
+                        .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(roleLabel)
+                            .addComponent(infoLabel)
+                            .addComponent(rolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(step)
+                                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(register1Layout.createSequentialGroup()
-                        .addGap(45, 45, 45)
-                        .addComponent(title)
+                        .addComponent(backButton3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(step)))
-                .addContainerGap())
+                        .addComponent(submitButton)))
+                .addGap(20, 20, 20))
         );
         register1Layout.setVerticalGroup(
             register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -357,24 +349,27 @@ public class register extends javax.swing.JFrame {
                 .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(register1Layout.createSequentialGroup()
                         .addGap(43, 43, 43)
-                        .addComponent(step))
-                    .addGroup(register1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 56, Short.MAX_VALUE)
-                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(step)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register1Layout.createSequentialGroup()
-                        .addComponent(roleLabel)
-                        .addGap(1, 1, 1)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
+                .addComponent(roleLabel)
+                .addGap(18, 18, 18)
+                .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(register1Layout.createSequentialGroup()
+                        .addComponent(infoLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(rolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(44, 44, 44)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(29, 29, 29)
                 .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(submitButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(backButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                .addGap(21, 21, 21))
         );
 
         register2.setForeground(new java.awt.Color(255, 255, 255));
@@ -514,13 +509,13 @@ public class register extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
                 .addComponent(addressLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(addressField, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
                 .addComponent(phoneLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(phoneField, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
+                .addGap(20, 20, 20)
                 .addComponent(emailLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(emailField, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -533,53 +528,52 @@ public class register extends javax.swing.JFrame {
             register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(register2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(register2Layout.createSequentialGroup()
+                .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, register2Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(title1)
                         .addGap(203, 203, 203))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(register2Layout.createSequentialGroup()
-                                .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(continueButton))
-                            .addGroup(register2Layout.createSequentialGroup()
-                                .addGap(12, 12, 12)
-                                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 231, Short.MAX_VALUE)
-                                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(register2Layout.createSequentialGroup()
+                        .addGap(12, 583, Short.MAX_VALUE)
+                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register2Layout.createSequentialGroup()
+                    .addGroup(register2Layout.createSequentialGroup()
                         .addGap(109, 109, 109)
                         .addComponent(warningLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(stepLabel)
-                        .addContainerGap())))
+                        .addGap(36, 36, 36))))
+            .addGroup(register2Layout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(register2Layout.createSequentialGroup()
+                .addGap(48, 48, 48)
+                .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(continueButton)
+                .addGap(39, 39, 39))
         );
         register2Layout.setVerticalGroup(
             register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(register2Layout.createSequentialGroup()
-                .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(register2Layout.createSequentialGroup()
-                        .addGap(50, 50, 50)
-                        .addComponent(stepLabel))
-                    .addGroup(register2Layout.createSequentialGroup()
-                        .addGap(8, 8, 8)
-                        .addComponent(title1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(warningLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(8, 8, 8)
+                .addComponent(title1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(warningLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(stepLabel))
                 .addGap(13, 13, 13)
                 .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(register2Layout.createSequentialGroup()
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
-                        .addGroup(register2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(continueButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap())
+                        .addGap(18, 18, 18)
+                        .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(30, Short.MAX_VALUE))
                     .addGroup(register2Layout.createSequentialGroup()
                         .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(continueButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
 
@@ -621,10 +615,13 @@ public class register extends javax.swing.JFrame {
         passwordLabel.setText("Password");
 
         confirmPasswordField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        confirmPasswordField.setText("jPasswordField1");
 
         passwordFieldd.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        passwordFieldd.setText("jPasswordField1");
+        passwordFieldd.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                passwordFielddKeyReleased(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -658,88 +655,77 @@ public class register extends javax.swing.JFrame {
                 .addGap(40, 40, 40))
         );
 
-        jCheckBox2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
-        jCheckBox2.setText("Atleast 8 characters");
+        checkBox1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox1.setText("Atleast 8 characters");
 
-        jCheckBox3.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
-        jCheckBox3.setText("Both upper and lower case");
+        checkBox2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox2.setText("Both upper and lower case");
 
-        jCheckBox4.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
-        jCheckBox4.setText("Atleast one number");
+        checkBox4.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox4.setText("Atleast one number");
 
-        jCheckBox1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
-        jCheckBox1.setText("Special character");
+        checkBox3.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox3.setText("Special character");
 
         javax.swing.GroupLayout register3Layout = new javax.swing.GroupLayout(register3);
         register3.setLayout(register3Layout);
         register3Layout.setHorizontalGroup(
             register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(register3Layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(register3Layout.createSequentialGroup()
-                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(title2))
-                            .addGroup(register3Layout.createSequentialGroup()
-                                .addComponent(backButton2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(createButton)))
-                        .addContainerGap())
+                        .addGap(67, 67, 67)
+                        .addComponent(backButton2))
                     .addGroup(register3Layout.createSequentialGroup()
-                        .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 196, Short.MAX_VALUE)
-                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
-                                .addComponent(infoLabel1)
-                                .addGap(138, 138, 138))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
-                                .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jCheckBox1)
-                                        .addComponent(jCheckBox3)
-                                        .addComponent(jCheckBox4)
-                                        .addComponent(jCheckBox2))
-                                    .addComponent(requirementsLabel))
-                                .addGap(53, 53, 53))))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(stepLabel1)
-                .addContainerGap())
+                        .addGap(34, 34, 34)
+                        .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 168, Short.MAX_VALUE)
+                .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
+                        .addComponent(infoLabel1)
+                        .addGap(138, 138, 138))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register3Layout.createSequentialGroup()
+                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(checkBox3)
+                                .addComponent(checkBox2)
+                                .addComponent(checkBox4)
+                                .addComponent(checkBox1))
+                            .addComponent(requirementsLabel)
+                            .addGroup(register3Layout.createSequentialGroup()
+                                .addComponent(createButton)
+                                .addGap(56, 56, 56))
+                            .addComponent(stepLabel1)
+                            .addComponent(title2))
+                        .addGap(53, 53, 53))))
         );
         register3Layout.setVerticalGroup(
             register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(register3Layout.createSequentialGroup()
                 .addContainerGap()
+                .addComponent(title2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(stepLabel1)
+                .addGap(52, 52, 52)
                 .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(register3Layout.createSequentialGroup()
-                        .addComponent(title2)
-                        .addGap(61, 61, 61)
-                        .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(register3Layout.createSequentialGroup()
-                        .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(register3Layout.createSequentialGroup()
-                                .addGap(110, 110, 110)
-                                .addComponent(infoLabel1))
-                            .addGroup(register3Layout.createSequentialGroup()
-                                .addGap(44, 44, 44)
-                                .addComponent(stepLabel1)))
+                        .addComponent(infoLabel1)
                         .addGap(46, 46, 46)
                         .addComponent(requirementsLabel)
                         .addGap(18, 18, 18)
-                        .addComponent(jCheckBox2)
+                        .addComponent(checkBox1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jCheckBox3)
+                        .addComponent(checkBox2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jCheckBox1)
+                        .addComponent(checkBox3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jCheckBox4)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                        .addComponent(checkBox4)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
                 .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(backButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(createButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                    .addComponent(createButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(backButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23))
         );
 
         registerView.setLayer(register1, javax.swing.JLayeredPane.DEFAULT_LAYER);
@@ -1076,6 +1062,48 @@ public class register extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_closeButton3ActionPerformed
 
+    private void passwordFielddKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_passwordFielddKeyReleased
+        JCheckBox checkBoxes[] = {checkBox1,checkBox2,checkBox3,checkBox4};
+        boolean Conditions[] = {
+            passwordFieldd.getPassword().length >= 8,
+            hasBothCases(new String(passwordFieldd.getPassword())),
+            containsSpecialCharacter(new String(passwordFieldd.getPassword())),
+            containsNumber(new String(passwordFieldd.getPassword()))
+        };
+        for (int i = 0;i < checkBoxes.length;i++){
+            if(Conditions[i] == true){
+                checkBoxes[i].setSelected(true);
+            }else{
+                checkBoxes[i].setSelected(false);
+            }
+        }
+    }//GEN-LAST:event_passwordFielddKeyReleased
+
+    private boolean hasBothCases(String password){
+        boolean containsUpper = false;
+        boolean containsLower = false;
+        
+        for (char c : password.toCharArray()){
+            if (Character.isUpperCase(c)) containsUpper = true;
+            if (Character.isLowerCase(c)) containsLower = true;
+        }
+        return containsUpper && containsLower;
+    }
+    private boolean containsNumber(String password){
+        boolean containsNum = false;
+        for (char c : password.toCharArray()){
+            if (Character.isDigit(c)) containsNum = true; 
+        }
+        return containsNum;
+    }
+    private boolean containsSpecialCharacter(String password){
+        boolean containsSpecialChar = false;
+        for (char c : password.toCharArray()){
+            if (!Character.isLetterOrDigit(c)) containsSpecialChar = true;
+        }
+        return containsSpecialChar;
+    }
+    
     private void toggleWindow(String board){
         Map<String, JPanel> panel = new HashMap<>(){{
            put("step1",register1);
@@ -1126,7 +1154,6 @@ public class register extends javax.swing.JFrame {
                 fram.setLocation(me.getXOnScreen()-x,me.getYOnScreen()-y);
             }
         });
-        
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField TINfield;
@@ -1144,6 +1171,10 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JTextField businessNameField;
     private javax.swing.JLabel businessnameLabel;
     private javax.swing.JButton cashierButton;
+    private javax.swing.JCheckBox checkBox1;
+    private javax.swing.JCheckBox checkBox2;
+    private javax.swing.JCheckBox checkBox3;
+    private javax.swing.JCheckBox checkBox4;
     private javax.swing.JButton closeButton3;
     private javax.swing.JTextField companyField;
     private javax.swing.JLabel companyNameLabel;
@@ -1156,10 +1187,6 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JButton hideButton3;
     private javax.swing.JLabel infoLabel;
     private javax.swing.JLabel infoLabel1;
-    private javax.swing.JCheckBox jCheckBox1;
-    private javax.swing.JCheckBox jCheckBox2;
-    private javax.swing.JCheckBox jCheckBox3;
-    private javax.swing.JCheckBox jCheckBox4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
