@@ -127,6 +127,7 @@ public class login extends javax.swing.JFrame {
 
         passwordResetButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 14)); // NOI18N
         passwordResetButton.setText("Forgot Password");
+        passwordResetButton.addActionListener(this::passwordResetButtonActionPerformed);
 
         javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
         panel.setLayout(panelLayout);
@@ -386,6 +387,12 @@ public class login extends javax.swing.JFrame {
     private void hideButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hideButtonActionPerformed
         this.setExtendedState(JFrame.ICONIFIED);
     }//GEN-LAST:event_hideButtonActionPerformed
+
+    private void passwordResetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordResetButtonActionPerformed
+        passwordResetWindow pw = new passwordResetWindow();
+        this.dispose();
+        pw.setVisible(true);
+    }//GEN-LAST:event_passwordResetButtonActionPerformed
 
     // Hash password — must match exactly what register.java uses
     private String hashPassword(String password) {
