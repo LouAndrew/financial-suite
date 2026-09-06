@@ -934,6 +934,7 @@
                                               <Component id="checkBox2" alignment="0" min="-2" max="-2" attributes="0"/>
                                               <Component id="checkBox4" alignment="0" min="-2" max="-2" attributes="0"/>
                                               <Component id="checkBox1" alignment="0" min="-2" max="-2" attributes="0"/>
+                                              <Component id="checkBox5" alignment="0" min="-2" max="-2" attributes="0"/>
                                           </Group>
                                           <Component id="requirementsLabel" alignment="1" min="-2" max="-2" attributes="0"/>
                                           <Group type="102" alignment="1" attributes="0">
@@ -971,6 +972,8 @@
                                       <Component id="checkBox3" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                       <Component id="checkBox4" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                      <Component id="checkBox5" min="-2" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace pref="33" max="32767" attributes="0"/>
@@ -1151,6 +1154,9 @@
                         </Property>
                         <Property name="text" type="java.lang.String" value="Atleast 8 characters"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="mouseReleased" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="checkBox1MouseReleased"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JCheckBox" name="checkBox2">
                       <Properties>
@@ -1159,6 +1165,9 @@
                         </Property>
                         <Property name="text" type="java.lang.String" value="Both upper and lower case"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkBox2ActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JCheckBox" name="checkBox4">
                       <Properties>
@@ -1167,6 +1176,9 @@
                         </Property>
                         <Property name="text" type="java.lang.String" value="Atleast one number"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkBox4ActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JCheckBox" name="checkBox3">
                       <Properties>
@@ -1175,6 +1187,20 @@
                         </Property>
                         <Property name="text" type="java.lang.String" value="Special character"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkBox3ActionPerformed"/>
+                      </Events>
+                    </Component>
+                    <Component class="javax.swing.JCheckBox" name="checkBox5">
+                      <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="JetBrains Mono ExtraBold" size="13" style="0"/>
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Passwords match"/>
+                      </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkBox5ActionPerformed"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>

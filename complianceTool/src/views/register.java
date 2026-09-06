@@ -164,6 +164,7 @@ public class register extends javax.swing.JFrame {
         checkBox2 = new javax.swing.JCheckBox();
         checkBox4 = new javax.swing.JCheckBox();
         checkBox3 = new javax.swing.JCheckBox();
+        checkBox5 = new javax.swing.JCheckBox();
         hideButton3 = new javax.swing.JButton();
         closeButton3 = new javax.swing.JButton();
 
@@ -657,15 +658,27 @@ public class register extends javax.swing.JFrame {
 
         checkBox1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         checkBox1.setText("Atleast 8 characters");
+        checkBox1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                checkBox1MouseReleased(evt);
+            }
+        });
 
         checkBox2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         checkBox2.setText("Both upper and lower case");
+        checkBox2.addActionListener(this::checkBox2ActionPerformed);
 
         checkBox4.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         checkBox4.setText("Atleast one number");
+        checkBox4.addActionListener(this::checkBox4ActionPerformed);
 
         checkBox3.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         checkBox3.setText("Special character");
+        checkBox3.addActionListener(this::checkBox3ActionPerformed);
+
+        checkBox5.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox5.setText("Passwords match");
+        checkBox5.addActionListener(this::checkBox5ActionPerformed);
 
         javax.swing.GroupLayout register3Layout = new javax.swing.GroupLayout(register3);
         register3.setLayout(register3Layout);
@@ -690,7 +703,8 @@ public class register extends javax.swing.JFrame {
                                 .addComponent(checkBox3)
                                 .addComponent(checkBox2)
                                 .addComponent(checkBox4)
-                                .addComponent(checkBox1))
+                                .addComponent(checkBox1)
+                                .addComponent(checkBox5))
                             .addComponent(requirementsLabel)
                             .addGroup(register3Layout.createSequentialGroup()
                                 .addComponent(createButton)
@@ -720,7 +734,9 @@ public class register extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(checkBox3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(checkBox4)))
+                        .addComponent(checkBox4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(checkBox5)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
                 .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(createButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1062,13 +1078,16 @@ public class register extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_closeButton3ActionPerformed
 
+    boolean checkBoxConditions[] = {false,false,false,false,false};
+    
     private void passwordFielddKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_passwordFielddKeyReleased
-        JCheckBox checkBoxes[] = {checkBox1,checkBox2,checkBox3,checkBox4};
+        JCheckBox checkBoxes[] = {checkBox1,checkBox2,checkBox3,checkBox4,checkBox5};
         boolean Conditions[] = {
             passwordFieldd.getPassword().length >= 8,
             hasBothCases(new String(passwordFieldd.getPassword())),
             containsSpecialCharacter(new String(passwordFieldd.getPassword())),
-            containsNumber(new String(passwordFieldd.getPassword()))
+            containsNumber(new String(passwordFieldd.getPassword())),
+            new String(passwordFieldd.getPassword()).matches(new String(confirmPasswordField.getPassword()))
         };
         for (int i = 0;i < checkBoxes.length;i++){
             if(Conditions[i] == true){
@@ -1076,8 +1095,29 @@ public class register extends javax.swing.JFrame {
             }else{
                 checkBoxes[i].setSelected(false);
             }
+            checkBoxConditions[i] = Conditions[i];
         }
     }//GEN-LAST:event_passwordFielddKeyReleased
+
+    private void checkBox1MouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_checkBox1MouseReleased
+        checkBox1.setSelected(checkBoxConditions[0]);
+    }//GEN-LAST:event_checkBox1MouseReleased
+
+    private void checkBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkBox2ActionPerformed
+       checkBox2.setSelected(checkBoxConditions[1]);
+    }//GEN-LAST:event_checkBox2ActionPerformed
+
+    private void checkBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkBox3ActionPerformed
+        checkBox3.setSelected(checkBoxConditions[2]);
+    }//GEN-LAST:event_checkBox3ActionPerformed
+
+    private void checkBox4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkBox4ActionPerformed
+        checkBox4.setSelected(checkBoxConditions[3]);
+    }//GEN-LAST:event_checkBox4ActionPerformed
+
+    private void checkBox5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkBox5ActionPerformed
+        checkBox5.setSelected(checkBoxConditions[4]);
+    }//GEN-LAST:event_checkBox5ActionPerformed
 
     private boolean hasBothCases(String password){
         boolean containsUpper = false;
@@ -1117,15 +1157,6 @@ public class register extends javax.swing.JFrame {
                 panel.get(key).setVisible(true);
             }
         }
-    }
-    private boolean AreFieldsFull(String arr[]){
-        
-        for (String a : arr){
-            if (a.isEmpty()){
-                return false;
-            }
-        }
-        return true;
     }
     private void setUserRole(String SelectedRole){
         this.userRole = SelectedRole;
@@ -1175,6 +1206,7 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JCheckBox checkBox2;
     private javax.swing.JCheckBox checkBox3;
     private javax.swing.JCheckBox checkBox4;
+    private javax.swing.JCheckBox checkBox5;
     private javax.swing.JButton closeButton3;
     private javax.swing.JTextField companyField;
     private javax.swing.JLabel companyNameLabel;
