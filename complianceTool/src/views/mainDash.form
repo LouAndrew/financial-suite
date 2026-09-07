@@ -111,7 +111,7 @@
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
-                      <EmptySpace min="0" pref="85" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="89" max="32767" attributes="0"/>
                       <Component id="jPanel7" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="jPanel8" max="-2" attributes="0"/>
@@ -458,16 +458,20 @@
                               <SubComponents>
                                 <Component class="javax.swing.JLabel" name="jLabel18">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Comic Relief" size="14" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="jLabel18" property="font" relativeSize="true" size="1"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="Monthly invoice volume"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="jLabel19">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Comic Relief" size="14" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="jLabel19" property="font" relativeSize="true" size="1"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="Last 6 months"/>
                                   </Properties>
@@ -533,6 +537,11 @@
                               <SubComponents>
                                 <Component class="javax.swing.JTable" name="invoiceTable">
                                   <Properties>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font component="invoiceTable" property="font" relativeSize="true" size="0"/>
+                                      </FontInfo>
+                                    </Property>
                                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="33" green="33" red="33" type="rgb"/>
                                     </Property>
@@ -562,21 +571,22 @@
                               <Layout>
                                 <DimensionLayout dim="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" alignment="0" attributes="0">
+                                      <Group type="102" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" alignment="0" attributes="0">
                                                   <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="comparisonLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                      <Component id="monthLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                  </Group>
+                                                  <Component id="comparisonLabel" min="-2" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
                                                   <EmptySpace min="-2" pref="61" max="-2" attributes="0"/>
                                                   <Component id="countLabel" min="-2" max="-2" attributes="0"/>
                                               </Group>
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <EmptySpace min="-2" pref="51" max="-2" attributes="0"/>
+                                                  <Component id="monthLabel" min="-2" max="-2" attributes="0"/>
+                                              </Group>
                                           </Group>
-                                          <EmptySpace pref="65" max="32767" attributes="0"/>
+                                          <EmptySpace pref="55" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -597,24 +607,30 @@
                               <SubComponents>
                                 <Component class="javax.swing.JLabel" name="monthLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="16" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="monthLabel" property="font" relativeSize="true" size="3"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="This month"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="countLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono ExtraLight" size="40" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="countLabel" property="font" relativeSize="true" size="27"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="00"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="comparisonLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="13" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="comparisonLabel" property="font" relativeSize="true" size="0"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="12 vs last month"/>
                                   </Properties>
@@ -630,23 +646,16 @@
                                 <DimensionLayout dim="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" alignment="0" attributes="0">
+                                          <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="VATlabel" min="-2" max="-2" attributes="0"/>
+                                              <Component id="timeLabel" min="-2" max="-2" attributes="0"/>
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
-                                                  <Component id="VATlabel" min="-2" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="timeLabel" min="-2" max="-2" attributes="0"/>
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <EmptySpace min="-2" pref="13" max="-2" attributes="0"/>
-                                                          <Component id="amountLabel" min="-2" max="-2" attributes="0"/>
-                                                      </Group>
-                                                  </Group>
+                                                  <EmptySpace min="-2" pref="13" max="-2" attributes="0"/>
+                                                  <Component id="amountLabel" min="-2" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <EmptySpace pref="53" max="32767" attributes="0"/>
+                                          <EmptySpace pref="36" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -667,24 +676,30 @@
                               <SubComponents>
                                 <Component class="javax.swing.JLabel" name="VATlabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="16" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="VATlabel" property="font" relativeSize="true" size="3"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="VAT liability"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="amountLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono ExtraLight" size="40" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="amountLabel" property="font" relativeSize="true" size="27"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="00"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="timeLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="13" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="timeLabel" property="font" relativeSize="true" size="0"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="March 2026"/>
                                   </Properties>
@@ -726,7 +741,7 @@
                                           <Component id="amountLabel2" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Component id="rateLabel" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace pref="12" max="32767" attributes="0"/>
+                                          <EmptySpace pref="19" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -734,24 +749,30 @@
                               <SubComponents>
                                 <Component class="javax.swing.JLabel" name="submittedLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="16" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="submittedLabel" property="font" relativeSize="true" size="3"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="Submitted"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="amountLabel2">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono ExtraLight" size="40" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="amountLabel2" property="font" relativeSize="true" size="27"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="00"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="rateLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="13" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="rateLabel" property="font" relativeSize="true" size="0"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="0% rate"/>
                                   </Properties>
@@ -766,16 +787,19 @@
                               <Layout>
                                 <DimensionLayout dim="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace min="-2" pref="79" max="-2" attributes="0"/>
-                                          <Component id="amountLabel3" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace max="32767" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="1" attributes="0">
-                                              <Component id="rateLabel2" min="-2" max="-2" attributes="0"/>
-                                              <Component id="pendingLabel" min="-2" max="-2" attributes="0"/>
+                                      <Group type="102" attributes="0">
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="1" attributes="0">
+                                                      <Component id="rateLabel2" min="-2" max="-2" attributes="0"/>
+                                                      <Component id="pendingLabel" min="-2" max="-2" attributes="0"/>
+                                                  </Group>
+                                              </Group>
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <EmptySpace min="-2" pref="53" max="-2" attributes="0"/>
+                                                  <Component id="amountLabel3" min="-2" max="-2" attributes="0"/>
+                                              </Group>
                                           </Group>
                                           <EmptySpace min="0" pref="35" max="32767" attributes="0"/>
                                       </Group>
@@ -798,24 +822,30 @@
                               <SubComponents>
                                 <Component class="javax.swing.JLabel" name="pendingLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="16" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="pendingLabel" property="font" relativeSize="true" size="3"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="Failed / pending"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="amountLabel3">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono ExtraLight" size="40" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="amountLabel3" property="font" relativeSize="true" size="27"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="00"/>
                                   </Properties>
                                 </Component>
                                 <Component class="javax.swing.JLabel" name="rateLabel2">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="13" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="rateLabel2" property="font" relativeSize="true" size="0"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="Needs attention"/>
                                   </Properties>
@@ -843,8 +873,10 @@
                               <SubComponents>
                                 <Component class="javax.swing.JLabel" name="VATstatusLabel">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="13" style="0"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font component="VATstatusLabel" property="font" relativeSize="true" size="0"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="VAT return due in 5 days"/>
                                   </Properties>
@@ -872,8 +904,10 @@
                               <SubComponents>
                                 <Component class="javax.swing.JLabel" name="submissionStatus">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="JetBrains Mono" size="10" style="1"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                                      <FontInfo relative="true">
+                                        <Font bold="true" component="submissionStatus" property="font" relativeSize="true" size="-3"/>
+                                      </FontInfo>
                                     </Property>
                                     <Property name="text" type="java.lang.String" value="3 invoices failed URA submission - retry now"/>
                                   </Properties>
@@ -920,7 +954,7 @@
                                           <Group type="102" alignment="1" attributes="0">
                                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                                               <Component id="tableTitle" min="-2" max="-2" attributes="0"/>
-                                              <EmptySpace pref="717" max="32767" attributes="0"/>
+                                              <EmptySpace pref="726" max="32767" attributes="0"/>
                                               <Component id="exportButton" min="-2" pref="121" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
@@ -970,8 +1004,10 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="newInvoice">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="0"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="newInvoice" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -984,8 +1020,10 @@
                     </Component>
                     <Component class="javax.swing.JTextField" name="searchBar">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="0"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="searchBar" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -998,8 +1036,10 @@
                     </Component>
                     <Component class="javax.swing.JComboBox" name="statusComboBox">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="0"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="statusComboBox" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1025,8 +1065,10 @@
                       <SubComponents>
                         <Component class="javax.swing.JTable" name="allInvoiceTable">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="URW Bookman" size="14" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="allInvoiceTable" property="font" relativeSize="true" size="1"/>
+                              </FontInfo>
                             </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="6" rowCount="0">
@@ -1049,16 +1091,20 @@
                     </Container>
                     <Component class="javax.swing.JLabel" name="tableTitle">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="URW Bookman" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="tableTitle" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="All invoices -March 2026"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JButton" name="exportButton">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="0"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="exportButton" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1133,7 +1179,7 @@
                                               <Component id="draftButton" min="-2" pref="180" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
-                                      <EmptySpace pref="201" max="32767" attributes="0"/>
+                                      <EmptySpace pref="250" max="32767" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Group type="102" alignment="1" attributes="0">
                                               <Component id="submitButton2" min="-2" max="-2" attributes="0"/>
@@ -1190,7 +1236,7 @@
                                   <Component id="addLineButton" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                              <Component id="scrollPane2" pref="90" max="32767" attributes="0"/>
+                              <Component id="scrollPane2" pref="98" max="32767" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -1220,16 +1266,30 @@
                   <SubComponents>
                     <Component class="javax.swing.JLabel" name="customerLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="customerLabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Customer"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JTextField" name="TINfield">
+                      <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="TINfield" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
+                      </Properties>
                     </Component>
                     <Component class="javax.swing.JComboBox" name="customerBox">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="customerBox" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="4">
                             <StringItem index="0" value="Item 1"/>
@@ -1248,30 +1308,41 @@
                     </Component>
                     <Component class="javax.swing.JLabel" name="customerTINlabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="customerTINlabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Customer TIN"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="invoiceDateLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="invoiceDateLabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Invoice date"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="dueDateLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="dueDateLabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Due date"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JComboBox" name="invoiceDateBox">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="invoiceDateBox" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="4">
                             <StringItem index="0" value="Item 1"/>
@@ -1287,6 +1358,11 @@
                     </Component>
                     <Component class="javax.swing.JComboBox" name="dueDateBox">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="dueDateBox" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="4">
                             <StringItem index="0" value="Item 1"/>
@@ -1302,22 +1378,31 @@
                     </Component>
                     <Component class="javax.swing.JLabel" name="currencyLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="currencyLabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Currency"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="paymentTermsLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="paymentTermsLabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Payment terms"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JComboBox" name="currencyBox">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="currencyBox" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="4">
                             <StringItem index="0" value="Item 1"/>
@@ -1333,6 +1418,11 @@
                     </Component>
                     <Component class="javax.swing.JComboBox" name="paymentTermsBox">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="paymentTermsBox" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="4">
                             <StringItem index="0" value="Item 1"/>
@@ -1350,8 +1440,10 @@
                     </Component>
                     <Component class="javax.swing.JLabel" name="tableHeadingLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="tableHeadingLabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Line items"/>
                       </Properties>
@@ -1365,8 +1457,10 @@
                       <SubComponents>
                         <Component class="javax.swing.JTable" name="invoiceTable2">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="14" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="invoiceTable2" property="font" relativeSize="true" size="1"/>
+                              </FontInfo>
                             </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="5" rowCount="0">
@@ -1397,8 +1491,10 @@
                     </Component>
                     <Component class="javax.swing.JButton" name="submitButton2">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="submitButton2" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Save &amp; submit to URA"/>
                       </Properties>
@@ -1408,8 +1504,10 @@
                     </Component>
                     <Component class="javax.swing.JButton" name="draftButton">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="draftButton" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Save as draft"/>
                       </Properties>
@@ -1419,8 +1517,10 @@
                     </Component>
                     <Component class="javax.swing.JLabel" name="warningLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="warningLabel" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="All required fields validated -ready to submit to URA"/>
                       </Properties>
@@ -1459,16 +1559,20 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="VATLabel">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono ExtraBold" size="18" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="VATLabel" property="font" relativeSize="true" size="5"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="VAT(18%)"/>
                           </Properties>
                         </Component>
                         <Component class="javax.swing.JLabel" name="VATvalue">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="30" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="VATvalue" property="font" relativeSize="true" size="17"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -1510,16 +1614,20 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="grandTotalLabel">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono ExtraBold" size="18" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="grandTotalLabel" property="font" relativeSize="true" size="5"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Grand total"/>
                           </Properties>
                         </Component>
                         <Component class="javax.swing.JLabel" name="grandTotalValue">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="30" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="grandTotalValue" property="font" relativeSize="true" size="17"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -1564,16 +1672,20 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="subtotalLabel">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono ExtraBold" size="18" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="subtotalLabel" property="font" relativeSize="true" size="5"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Sub total"/>
                           </Properties>
                         </Component>
                         <Component class="javax.swing.JLabel" name="subtotalValue">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="30" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="subtotalValue" property="font" relativeSize="true" size="17"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -1618,8 +1730,10 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="addCustomerButton2">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="0"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="addCustomerButton2" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1639,6 +1753,11 @@
                       <SubComponents>
                         <Component class="javax.swing.JTable" name="customerTable">
                           <Properties>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font component="customerTable" property="font" relativeSize="true" size="0"/>
+                              </FontInfo>
+                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="5" rowCount="0">
                                 <Column editable="true" title="Name" type="java.lang.String"/>
@@ -1657,8 +1776,10 @@
                     </Container>
                     <Component class="javax.swing.JLabel" name="tableHeading2">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="30" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="tableHeading2" property="font" relativeSize="true" size="17"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Customers"/>
                       </Properties>
@@ -1701,8 +1822,10 @@
                   <SubComponents>
                     <Component class="javax.swing.JButton" name="addProductButton3">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="0"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="addProductButton3" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1722,8 +1845,10 @@
                       <SubComponents>
                         <Component class="javax.swing.JTable" name="productsTable">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="15" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="productsTable" property="font" relativeSize="true" size="2"/>
+                              </FontInfo>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="33" green="33" red="33" type="rgb"/>
@@ -1745,8 +1870,10 @@
                     </Container>
                     <Component class="javax.swing.JLabel" name="tableHeading3">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono ExtraBold" size="30" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="tableHeading3" property="font" relativeSize="true" size="17"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Products &amp; Services"/>
                       </Properties>
@@ -1763,9 +1890,9 @@
                               <Component id="vatPanelCard1" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="48" max="-2" attributes="0"/>
                               <Component id="vatPanelCard2" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="48" max="-2" attributes="0"/>
+                              <EmptySpace pref="80" max="32767" attributes="0"/>
                               <Component id="vatPanelCard3" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace pref="78" max="32767" attributes="0"/>
+                              <EmptySpace min="-2" pref="74" max="-2" attributes="0"/>
                               <Component id="vatPanelCard4" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="43" max="-2" attributes="0"/>
                           </Group>
@@ -1847,16 +1974,20 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="jLabel1">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="24" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel1" property="font" relativeSize="true" size="11"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Output VAT"/>
                           </Properties>
                         </Component>
                         <Component class="javax.swing.JLabel" name="jLabel2">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="60" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel2" property="font" relativeSize="true" size="47"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -1879,7 +2010,7 @@
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
                                           <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                                          <Component id="jLabel4" min="-2" pref="73" max="-2" attributes="0"/>
+                                          <Component id="jLabel4" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                                   <EmptySpace max="32767" attributes="0"/>
@@ -1901,16 +2032,20 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="jLabel3">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="24" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel3" property="font" relativeSize="true" size="11"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Taxable sales"/>
                           </Properties>
                         </Component>
                         <Component class="javax.swing.JLabel" name="jLabel4">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="60" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel4" property="font" relativeSize="true" size="47"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -1955,16 +2090,20 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="jLabel5">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="24" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel5" property="font" relativeSize="true" size="11"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Zero-rated"/>
                           </Properties>
                         </Component>
                         <Component class="javax.swing.JLabel" name="jLabel6">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="60" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel6" property="font" relativeSize="true" size="47"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -2004,16 +2143,20 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="jLabel7">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="24" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel7" property="font" relativeSize="true" size="11"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Exempt"/>
                           </Properties>
                         </Component>
                         <Component class="javax.swing.JLabel" name="jLabel8">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="JetBrains Mono" size="60" style="1"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font bold="true" component="jLabel8" property="font" relativeSize="true" size="47"/>
+                              </FontInfo>
                             </Property>
                             <Property name="text" type="java.lang.String" value="00"/>
                           </Properties>
@@ -2029,6 +2172,11 @@
                       <SubComponents>
                         <Component class="javax.swing.JTable" name="jTable1">
                           <Properties>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                              <FontInfo relative="true">
+                                <Font component="jTable1" property="font" relativeSize="true" size="0"/>
+                              </FontInfo>
+                            </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="33" green="33" red="33" type="rgb"/>
                             </Property>
@@ -2049,8 +2197,10 @@
                     </Container>
                     <Component class="javax.swing.JButton" name="jButton1">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="13" style="0"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="jButton1" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2060,8 +2210,10 @@
                     </Component>
                     <Component class="javax.swing.JLabel" name="jLabel9">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="JetBrains Mono" size="25" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="jLabel9" property="font" relativeSize="true" size="12"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="VAT return summary - March 2026"/>
                       </Properties>
@@ -2162,34 +2314,27 @@
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
-                              <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="invoicePrefixLabel" alignment="1" min="-2" max="-2" attributes="0"/>
-                                  <Group type="102" alignment="1" attributes="0">
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Group type="102" alignment="0" attributes="0">
-                                              <EmptySpace min="-2" pref="214" max="-2" attributes="0"/>
-                                              <Component id="saveButton" min="-2" pref="145" max="-2" attributes="0"/>
-                                          </Group>
-                                          <Group type="102" alignment="0" attributes="0">
-                                              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Component id="IDField" alignment="0" min="-2" pref="325" max="-2" attributes="0"/>
-                                                  <Component id="clientIDLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                  <Component id="certificateLabel" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                  <Component id="certificateField" alignment="0" min="-2" pref="325" max="-2" attributes="0"/>
-                                                  <Component id="configurationTitle" alignment="0" min="-2" max="-2" attributes="0"/>
-                                              </Group>
-                                          </Group>
-                                      </Group>
-                                      <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                          <Component id="APIEndpointLabel" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="invoicePrefixField" alignment="1" min="-2" pref="145" max="-2" attributes="0"/>
-                                          <Component id="APIEndpointField" alignment="0" max="32767" attributes="0"/>
-                                      </Group>
-                                  </Group>
+                              <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="IDField" alignment="0" min="-2" pref="325" max="-2" attributes="0"/>
+                                  <Component id="clientIDLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="certificateLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="certificateField" alignment="0" min="-2" pref="325" max="-2" attributes="0"/>
+                                  <Component id="configurationTitle" alignment="0" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace pref="491" max="32767" attributes="0"/>
+                              <EmptySpace pref="425" max="32767" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="invoicePrefixField" min="-2" pref="145" max="-2" attributes="0"/>
+                                  <Component id="invoicePrefixLabel" min="-2" max="-2" attributes="0"/>
+                                  <Component id="APIEndpointField" min="-2" pref="145" max="-2" attributes="0"/>
+                                  <Component id="APIEndpointLabel" min="-2" pref="145" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="116" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="1" attributes="0">
+                              <EmptySpace max="32767" attributes="0"/>
+                              <Component id="saveButton" min="-2" pref="145" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="388" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -2218,9 +2363,9 @@
                                   <Component id="certificateField" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
                                   <Component id="invoicePrefixField" alignment="3" min="-2" pref="40" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace pref="178" max="32767" attributes="0"/>
+                              <EmptySpace pref="172" max="32767" attributes="0"/>
                               <Component id="saveButton" min="-2" pref="58" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -2228,46 +2373,61 @@
                   <SubComponents>
                     <Component class="javax.swing.JLabel" name="configurationTitle">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="URW Bookman" size="30" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="configurationTitle" property="font" relativeSize="true" size="17"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="URA API Configuration"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="clientIDLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="URW Bookman" size="20" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="clientIDLabel" property="font" relativeSize="true" size="7"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Client ID"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="APIEndpointLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="URW Bookman" size="20" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="APIEndpointLabel" property="font" relativeSize="true" size="7"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="API Endpoint"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="certificateLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="URW Bookman" size="20" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="certificateLabel" property="font" relativeSize="true" size="7"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Certificate (.p12)"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="invoicePrefixLabel">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="URW Bookman" size="20" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="invoicePrefixLabel" property="font" relativeSize="true" size="7"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Invoice prefix"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JTextField" name="IDField">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="IDField" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="33" green="33" red="33" type="rgb"/>
                         </Property>
@@ -2278,6 +2438,11 @@
                     </Component>
                     <Component class="javax.swing.JTextField" name="APIEndpointField">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="APIEndpointField" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="33" green="33" red="33" type="rgb"/>
                         </Property>
@@ -2285,6 +2450,11 @@
                     </Component>
                     <Component class="javax.swing.JTextField" name="certificateField">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="certificateField" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="33" green="33" red="33" type="rgb"/>
                         </Property>
@@ -2295,6 +2465,11 @@
                     </Component>
                     <Component class="javax.swing.JTextField" name="invoicePrefixField">
                       <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font component="invoicePrefixField" property="font" relativeSize="true" size="0"/>
+                          </FontInfo>
+                        </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="33" green="33" red="33" type="rgb"/>
                         </Property>
@@ -2305,8 +2480,10 @@
                     </Component>
                     <Component class="javax.swing.JButton" name="saveButton">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Liberation Sans" size="25" style="1"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                          <FontInfo relative="true">
+                            <Font bold="true" component="saveButton" property="font" relativeSize="true" size="12"/>
+                          </FontInfo>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Save"/>
                       </Properties>
@@ -2358,16 +2535,20 @@
               <SubComponents>
                 <Component class="javax.swing.JLabel" name="mainLabel">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="mainLabel" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Main"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JButton" name="dashBoardButton">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="dashBoardButton" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/images/dashboard.png"/>
@@ -2380,8 +2561,10 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="invoiceButton">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="invoiceButton" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/images/invoices.png"/>
@@ -2394,8 +2577,10 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="newInvoiceButton">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="newInvoiceButton" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/images/newInvoice.png"/>
@@ -2448,8 +2633,10 @@
               <SubComponents>
                 <Component class="javax.swing.JButton" name="customersButton">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="customersButton" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/images/customer.png"/>
@@ -2462,8 +2649,10 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="productsButton">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="productsButton" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/images/products.png"/>
@@ -2476,8 +2665,10 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="dataLabel">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="dataLabel" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Data"/>
                   </Properties>
@@ -2527,8 +2718,10 @@
               <SubComponents>
                 <Component class="javax.swing.JButton" name="VATbutton">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="VATbutton" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/images/VATreport.png"/>
@@ -2541,8 +2734,10 @@
                 </Component>
                 <Component class="javax.swing.JButton" name="submitButton">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="submitButton" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/images/queue.png"/>
@@ -2555,8 +2750,10 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="reportsLabel">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="JetBrains Mono" size="15" style="1"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                      <FontInfo relative="true">
+                        <Font bold="true" component="reportsLabel" property="font" relativeSize="true" size="2"/>
+                      </FontInfo>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Reports"/>
                   </Properties>
@@ -2565,8 +2762,10 @@
             </Container>
             <Component class="javax.swing.JButton" name="settingsButton">
               <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                  <FontInfo relative="true">
+                    <Font bold="true" component="settingsButton" property="font" relativeSize="true" size="2"/>
+                  </FontInfo>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/settings.png"/>
@@ -2579,8 +2778,10 @@
             </Component>
             <Component class="javax.swing.JButton" name="logoutButton">
               <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="JetBrains Mono ExtraBold" size="15" style="1"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.modules.form.editors2.FontEditor">
+                  <FontInfo relative="true">
+                    <Font bold="true" component="logoutButton" property="font" relativeSize="true" size="2"/>
+                  </FontInfo>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Log out"/>
               </Properties>

@@ -170,46 +170,46 @@ public class register extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        submitButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 28)); // NOI18N
+        submitButton.setFont(submitButton.getFont().deriveFont(submitButton.getFont().getStyle() | java.awt.Font.BOLD, submitButton.getFont().getSize()+15));
         submitButton.setForeground(new java.awt.Color(255, 255, 255));
         submitButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/front-arrow.png"))); // NOI18N
         submitButton.setText("Continue");
         submitButton.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         submitButton.addActionListener(this::submitButtonActionPerformed);
 
-        roleLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        roleLabel.setFont(roleLabel.getFont().deriveFont(roleLabel.getFont().getStyle() | java.awt.Font.BOLD, roleLabel.getFont().getSize()+7));
         roleLabel.setForeground(new java.awt.Color(255, 255, 255));
         roleLabel.setText("Select role");
 
-        title.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 36)); // NOI18N
+        title.setFont(title.getFont().deriveFont(title.getFont().getStyle() | java.awt.Font.BOLD, title.getFont().getSize()+23));
         title.setForeground(new java.awt.Color(255, 255, 255));
         title.setText("Register");
         title.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         title.setIconTextGap(15);
 
-        step.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
+        step.setFont(step.getFont().deriveFont(step.getFont().getStyle() | java.awt.Font.BOLD));
         step.setForeground(new java.awt.Color(255, 255, 255));
         step.setText("Step 1 of 3");
 
-        adminButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        adminButton.setFont(adminButton.getFont());
         adminButton.setForeground(new java.awt.Color(255, 255, 255));
         adminButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/admin.png"))); // NOI18N
         adminButton.setText("Admin");
         adminButton.addActionListener(this::adminButtonActionPerformed);
 
-        cashierButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        cashierButton.setFont(cashierButton.getFont());
         cashierButton.setForeground(new java.awt.Color(255, 255, 255));
         cashierButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/cashier.png"))); // NOI18N
         cashierButton.setText("Cashier");
         cashierButton.addActionListener(this::cashierButtonActionPerformed);
 
-        auditorButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        auditorButton.setFont(auditorButton.getFont());
         auditorButton.setForeground(new java.awt.Color(255, 255, 255));
         auditorButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/auditor.png"))); // NOI18N
         auditorButton.setText("Auditor");
         auditorButton.addActionListener(this::auditorButtonActionPerformed);
 
-        accountantButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        accountantButton.setFont(accountantButton.getFont());
         accountantButton.setForeground(new java.awt.Color(255, 255, 255));
         accountantButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/accountant.png"))); // NOI18N
         accountantButton.setText("Accountant");
@@ -245,25 +245,25 @@ public class register extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        backButton3.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 28)); // NOI18N
+        backButton3.setFont(backButton3.getFont().deriveFont(backButton3.getFont().getStyle() | java.awt.Font.BOLD, backButton3.getFont().getSize()+15));
         backButton3.setForeground(new java.awt.Color(255, 255, 255));
         backButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back-arrow.png"))); // NOI18N
         backButton3.setLabel("Back");
         backButton3.addActionListener(this::backButton3ActionPerformed);
 
-        userNameField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 25)); // NOI18N
+        userNameField.setFont(userNameField.getFont().deriveFont(userNameField.getFont().getStyle() | java.awt.Font.BOLD, userNameField.getFont().getSize()+12));
         userNameField.setForeground(new java.awt.Color(255, 255, 255));
 
-        nameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        nameLabel.setFont(nameLabel.getFont().deriveFont(nameLabel.getFont().getStyle() | java.awt.Font.BOLD, nameLabel.getFont().getSize()+7));
         nameLabel.setForeground(new java.awt.Color(255, 255, 255));
         nameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         nameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/person2.png"))); // NOI18N
         nameLabel.setText("User name");
 
-        companyField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 25)); // NOI18N
+        companyField.setFont(companyField.getFont().deriveFont(companyField.getFont().getStyle() | java.awt.Font.BOLD, companyField.getFont().getSize()+12));
         companyField.setForeground(new java.awt.Color(255, 255, 255));
 
-        companyNameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        companyNameLabel.setFont(companyNameLabel.getFont().deriveFont(companyNameLabel.getFont().getStyle() | java.awt.Font.BOLD, companyNameLabel.getFont().getSize()+7));
         companyNameLabel.setForeground(new java.awt.Color(255, 255, 255));
         companyNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         companyNameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/company.png"))); // NOI18N
@@ -313,7 +313,7 @@ public class register extends javax.swing.JFrame {
             .addGap(0, 32, Short.MAX_VALUE)
         );
 
-        infoLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        infoLabel.setFont(infoLabel.getFont());
         infoLabel.setForeground(new java.awt.Color(255, 255, 255));
         infoLabel.setText("Choose your role to set the right permissions");
 
@@ -330,7 +330,7 @@ public class register extends javax.swing.JFrame {
                             .addGroup(register1Layout.createSequentialGroup()
                                 .addGap(11, 11, 11)
                                 .addComponent(title)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 236, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 234, Short.MAX_VALUE)
                         .addGroup(register1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(roleLabel)
                             .addComponent(infoLabel)
@@ -351,7 +351,7 @@ public class register extends javax.swing.JFrame {
                     .addGroup(register1Layout.createSequentialGroup()
                         .addGap(43, 43, 43)
                         .addComponent(step)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, register1Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -375,55 +375,55 @@ public class register extends javax.swing.JFrame {
 
         register2.setForeground(new java.awt.Color(255, 255, 255));
 
-        title1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 30)); // NOI18N
+        title1.setFont(title1.getFont().deriveFont(title1.getFont().getStyle() | java.awt.Font.BOLD, title1.getFont().getSize()+17));
         title1.setForeground(new java.awt.Color(255, 255, 255));
         title1.setText("Register your business");
 
-        continueButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        continueButton.setFont(continueButton.getFont().deriveFont(continueButton.getFont().getStyle() | java.awt.Font.BOLD, continueButton.getFont().getSize()+7));
         continueButton.setForeground(new java.awt.Color(255, 255, 255));
         continueButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/front-arrow.png"))); // NOI18N
         continueButton.setText("Continue");
         continueButton.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         continueButton.addActionListener(this::continueButtonActionPerformed);
 
-        backButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        backButton.setFont(backButton.getFont().deriveFont(backButton.getFont().getStyle() | java.awt.Font.BOLD, backButton.getFont().getSize()+7));
         backButton.setForeground(new java.awt.Color(255, 255, 255));
         backButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back-arrow.png"))); // NOI18N
         backButton.setText("Back");
         backButton.addActionListener(this::backButtonActionPerformed);
 
-        stepLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
+        stepLabel.setFont(stepLabel.getFont().deriveFont(stepLabel.getFont().getStyle() | java.awt.Font.BOLD));
         stepLabel.setForeground(new java.awt.Color(255, 255, 255));
         stepLabel.setText("Step 2 of 3");
 
-        warningLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        warningLabel.setFont(warningLabel.getFont());
         warningLabel.setForeground(new java.awt.Color(255, 255, 255));
         warningLabel.setText("Your TIN must match your EFRIS registration exactly");
 
-        VATfield.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        VATfield.setFont(VATfield.getFont().deriveFont(VATfield.getFont().getStyle() | java.awt.Font.BOLD, VATfield.getFont().getSize()+7));
         VATfield.setForeground(new java.awt.Color(255, 255, 255));
         VATfield.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        VATlabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
+        VATlabel.setFont(VATlabel.getFont().deriveFont(VATlabel.getFont().getStyle() | java.awt.Font.BOLD, VATlabel.getFont().getSize()+7));
         VATlabel.setForeground(new java.awt.Color(255, 255, 255));
         VATlabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/VAT-icon.png"))); // NOI18N
         VATlabel.setText("VAT Registration");
 
-        businessNameField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        businessNameField.setFont(businessNameField.getFont().deriveFont(businessNameField.getFont().getStyle() | java.awt.Font.BOLD, businessNameField.getFont().getSize()+7));
         businessNameField.setForeground(new java.awt.Color(255, 255, 255));
         businessNameField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        businessnameLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
+        businessnameLabel.setFont(businessnameLabel.getFont().deriveFont(businessnameLabel.getFont().getStyle() | java.awt.Font.BOLD, businessnameLabel.getFont().getSize()+7));
         businessnameLabel.setForeground(new java.awt.Color(255, 255, 255));
         businessnameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/company.png"))); // NOI18N
         businessnameLabel.setText("Business name");
 
-        TINfield.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        TINfield.setFont(TINfield.getFont().deriveFont(TINfield.getFont().getStyle() | java.awt.Font.BOLD, TINfield.getFont().getSize()+7));
         TINfield.setForeground(new java.awt.Color(255, 255, 255));
         TINfield.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         TINfield.addActionListener(this::TINfieldActionPerformed);
 
-        TINlabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
+        TINlabel.setFont(TINlabel.getFont().deriveFont(TINlabel.getFont().getStyle() | java.awt.Font.BOLD, TINlabel.getFont().getSize()+7));
         TINlabel.setForeground(new java.awt.Color(255, 255, 255));
         TINlabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/TIN-icon.png"))); // NOI18N
         TINlabel.setText("Business TIN");
@@ -462,29 +462,29 @@ public class register extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        emailField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        emailField.setFont(emailField.getFont().deriveFont(emailField.getFont().getStyle() | java.awt.Font.BOLD, emailField.getFont().getSize()+7));
         emailField.setForeground(new java.awt.Color(255, 255, 255));
         emailField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        emailLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
+        emailLabel.setFont(emailLabel.getFont().deriveFont(emailLabel.getFont().getStyle() | java.awt.Font.BOLD, emailLabel.getFont().getSize()+7));
         emailLabel.setForeground(new java.awt.Color(255, 255, 255));
         emailLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/email.png"))); // NOI18N
         emailLabel.setText("Business email");
 
-        phoneField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        phoneField.setFont(phoneField.getFont().deriveFont(phoneField.getFont().getStyle() | java.awt.Font.BOLD, phoneField.getFont().getSize()+7));
         phoneField.setForeground(new java.awt.Color(255, 255, 255));
         phoneField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        phoneLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
+        phoneLabel.setFont(phoneLabel.getFont().deriveFont(phoneLabel.getFont().getStyle() | java.awt.Font.BOLD, phoneLabel.getFont().getSize()+7));
         phoneLabel.setForeground(new java.awt.Color(255, 255, 255));
         phoneLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/phone.png"))); // NOI18N
         phoneLabel.setText("Phone");
 
-        addressField.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        addressField.setFont(addressField.getFont().deriveFont(addressField.getFont().getStyle() | java.awt.Font.BOLD, addressField.getFont().getSize()+7));
         addressField.setForeground(new java.awt.Color(255, 255, 255));
         addressField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        addressLabel.setFont(new java.awt.Font("JetBrains Mono NL", 1, 20)); // NOI18N
+        addressLabel.setFont(addressLabel.getFont().deriveFont(addressLabel.getFont().getStyle() | java.awt.Font.BOLD, addressLabel.getFont().getSize()+7));
         addressLabel.setForeground(new java.awt.Color(255, 255, 255));
         addressLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/location.png"))); // NOI18N
         addressLabel.setText("Business address");
@@ -570,7 +570,7 @@ public class register extends javax.swing.JFrame {
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(30, Short.MAX_VALUE))
+                        .addContainerGap(34, Short.MAX_VALUE))
                     .addGroup(register2Layout.createSequentialGroup()
                         .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
@@ -578,18 +578,18 @@ public class register extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
 
-        createButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        createButton.setFont(createButton.getFont().deriveFont(createButton.getFont().getStyle() | java.awt.Font.BOLD, createButton.getFont().getSize()+7));
         createButton.setForeground(new java.awt.Color(255, 255, 255));
         createButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/front-arrow.png"))); // NOI18N
         createButton.setText("Create account");
         createButton.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         createButton.addActionListener(this::createButtonActionPerformed);
 
-        title2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 30)); // NOI18N
+        title2.setFont(title2.getFont().deriveFont(title2.getFont().getStyle() | java.awt.Font.BOLD, title2.getFont().getSize()+17));
         title2.setForeground(new java.awt.Color(255, 255, 255));
         title2.setText("Set your password");
 
-        stepLabel1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 13)); // NOI18N
+        stepLabel1.setFont(stepLabel1.getFont().deriveFont(stepLabel1.getFont().getStyle() | java.awt.Font.BOLD));
         stepLabel1.setForeground(new java.awt.Color(255, 255, 255));
         stepLabel1.setText("Step 3 of 3");
 
@@ -597,21 +597,21 @@ public class register extends javax.swing.JFrame {
         infoLabel1.setForeground(new java.awt.Color(255, 255, 255));
         infoLabel1.setText("One last step to secure your account");
 
-        requirementsLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        requirementsLabel.setFont(requirementsLabel.getFont().deriveFont(requirementsLabel.getFont().getStyle() | java.awt.Font.BOLD, requirementsLabel.getFont().getSize()+7));
         requirementsLabel.setForeground(new java.awt.Color(255, 255, 255));
         requirementsLabel.setText("Password requirements");
 
-        backButton2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        backButton2.setFont(backButton2.getFont().deriveFont(backButton2.getFont().getStyle() | java.awt.Font.BOLD, backButton2.getFont().getSize()+7));
         backButton2.setForeground(new java.awt.Color(255, 255, 255));
         backButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back-arrow.png"))); // NOI18N
         backButton2.setText("Back");
         backButton2.addActionListener(this::backButton2ActionPerformed);
 
-        confirmLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        confirmLabel.setFont(confirmLabel.getFont().deriveFont(confirmLabel.getFont().getStyle() | java.awt.Font.BOLD, confirmLabel.getFont().getSize()+7));
         confirmLabel.setForeground(new java.awt.Color(255, 255, 255));
         confirmLabel.setText("Confirm password");
 
-        passwordLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 20)); // NOI18N
+        passwordLabel.setFont(passwordLabel.getFont().deriveFont(passwordLabel.getFont().getStyle() | java.awt.Font.BOLD, passwordLabel.getFont().getSize()+7));
         passwordLabel.setForeground(new java.awt.Color(255, 255, 255));
         passwordLabel.setText("Password");
 
@@ -656,7 +656,7 @@ public class register extends javax.swing.JFrame {
                 .addGap(40, 40, 40))
         );
 
-        checkBox1.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox1.setFont(checkBox1.getFont());
         checkBox1.setText("Atleast 8 characters");
         checkBox1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseReleased(java.awt.event.MouseEvent evt) {
@@ -664,19 +664,19 @@ public class register extends javax.swing.JFrame {
             }
         });
 
-        checkBox2.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox2.setFont(checkBox2.getFont());
         checkBox2.setText("Both upper and lower case");
         checkBox2.addActionListener(this::checkBox2ActionPerformed);
 
-        checkBox4.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox4.setFont(checkBox4.getFont());
         checkBox4.setText("Atleast one number");
         checkBox4.addActionListener(this::checkBox4ActionPerformed);
 
-        checkBox3.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox3.setFont(checkBox3.getFont());
         checkBox3.setText("Special character");
         checkBox3.addActionListener(this::checkBox3ActionPerformed);
 
-        checkBox5.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
+        checkBox5.setFont(checkBox5.getFont());
         checkBox5.setText("Passwords match");
         checkBox5.addActionListener(this::checkBox5ActionPerformed);
 
@@ -737,7 +737,7 @@ public class register extends javax.swing.JFrame {
                         .addComponent(checkBox4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(checkBox5)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
                 .addGroup(register3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(createButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(backButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))

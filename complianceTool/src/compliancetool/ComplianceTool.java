@@ -18,6 +18,9 @@ public class ComplianceTool {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        
+        compliancetool.AppFonts.load();
+
         int borderRadius = 50;
         FlatLaf.registerCustomDefaultsSource("compliancetool");
         
@@ -36,6 +39,10 @@ public class ComplianceTool {
            UIManager.put("Panel.arc", borderRadius);
            UIManager.put("ScrollPane.arc",borderRadius);
            UIManager.put("Popup.dropShadowBorder", true);
+
+            // Set Space Grotesk as default font for all components
+           javax.swing.UIManager.put("defaultFont",
+           compliancetool.AppFonts.regular(13f));
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {

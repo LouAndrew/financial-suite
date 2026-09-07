@@ -94,13 +94,13 @@ public class login extends javax.swing.JFrame {
             }
         });
 
-        UserNameLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 24)); // NOI18N
+        UserNameLabel.setFont(UserNameLabel.getFont().deriveFont(UserNameLabel.getFont().getStyle() | java.awt.Font.BOLD, UserNameLabel.getFont().getSize()+11));
         UserNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         UserNameLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/person2.png"))); // NOI18N
         UserNameLabel.setText("User name");
         UserNameLabel.setIconTextGap(10);
 
-        PassWordLabel.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 24)); // NOI18N
+        PassWordLabel.setFont(PassWordLabel.getFont().deriveFont(PassWordLabel.getFont().getStyle() | java.awt.Font.BOLD, PassWordLabel.getFont().getSize()+11));
         PassWordLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         PassWordLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/password.png"))); // NOI18N
         PassWordLabel.setText("Password");
@@ -116,16 +116,16 @@ public class login extends javax.swing.JFrame {
         });
         PasswordFeild.addActionListener(this::PasswordFeildActionPerformed);
 
-        SubmitButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 18)); // NOI18N
+        SubmitButton.setFont(SubmitButton.getFont().deriveFont(SubmitButton.getFont().getStyle() | java.awt.Font.BOLD, SubmitButton.getFont().getSize()+7));
         SubmitButton.setText("Sign in");
         SubmitButton.setBorderPainted(false);
         SubmitButton.addActionListener(this::SubmitButtonActionPerformed);
 
-        setupButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 14)); // NOI18N
+        setupButton.setFont(setupButton.getFont().deriveFont(setupButton.getFont().getStyle() | java.awt.Font.BOLD, setupButton.getFont().getSize()+1));
         setupButton.setText("Setup account");
         setupButton.addActionListener(this::setupButtonActionPerformed);
 
-        passwordResetButton.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 14)); // NOI18N
+        passwordResetButton.setFont(passwordResetButton.getFont().deriveFont(passwordResetButton.getFont().getStyle() | java.awt.Font.BOLD, passwordResetButton.getFont().getSize()+1));
         passwordResetButton.setText("Forgot Password");
         passwordResetButton.addActionListener(this::passwordResetButtonActionPerformed);
 
@@ -177,14 +177,14 @@ public class login extends javax.swing.JFrame {
                 .addGap(6, 6, 6))
         );
 
-        heading.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 1, 30)); // NOI18N
+        heading.setFont(heading.getFont().deriveFont(heading.getFont().getStyle() | java.awt.Font.BOLD, heading.getFont().getSize()+17));
         heading.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         heading.setText("LOGIN");
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/axer2.png"))); // NOI18N
 
-        networkConnectivityLabel.setFont(new java.awt.Font("JetBrains Mono", 1, 10)); // NOI18N
-        networkConnectivityLabel.setText("System not connected to Internet");
+        networkConnectivityLabel.setFont(networkConnectivityLabel.getFont().deriveFont(networkConnectivityLabel.getFont().getStyle() | java.awt.Font.BOLD, networkConnectivityLabel.getFont().getSize()-3));
+        networkConnectivityLabel.setText("....");
 
         javax.swing.GroupLayout netConnectivityPanelLayout = new javax.swing.GroupLayout(netConnectivityPanel);
         netConnectivityPanel.setLayout(netConnectivityPanelLayout);
@@ -250,7 +250,7 @@ public class login extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(47, 47, 47)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(59, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(hideButton)
@@ -457,22 +457,50 @@ public class login extends javax.swing.JFrame {
         return PasswordFeild.getPassword().equals("");
     }
     
-    private boolean isOnInternet(){
-        try {
-            // Try to reach Google's DNS server
-            // If it responds within 2000ms — internet is available
-            java.net.InetAddress address = java.net.InetAddress.getByName("8.8.8.8");
-            networkConnectivityLabel.setText("Connected to Internet");
-            panelBorder.setBorderColor(new Color(0x4DC98A));  // green
-            netConnectivityPanel.repaint();
+    private void isOnInternet(){
+        new javax.swing.SwingWorker<Boolean, Void>() {
 
-            return address.isReachable(2000);
-        } catch (Exception e) {
-            networkConnectivityLabel.setText("Not connected to Internet");
-            panelBorder.setBorderColor(new Color(0xE05C5C)); 
-            netConnectivityPanel.repaint();
-            return false;
+        @Override
+        protected Boolean doInBackground() {
+            try {
+                java.net.URL url = new java.net.URL("http://clients3.google.com/generate_204");
+                java.net.HttpURLConnection conn =
+                    (java.net.HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(3000);
+                conn.setReadTimeout(3000);
+                conn.setRequestMethod("GET");
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0");
+                int responseCode = conn.getResponseCode();
+                conn.disconnect();
+                // Google returns 204 when connected
+                // any response at all means internet is working
+                return responseCode != -1;
+            } catch (Exception e) {
+                System.out.println("Connection check failed: " + e.getMessage());
+                return false;
+            }
         }
+
+        @Override
+        protected void done() {
+            try {
+                boolean connected = get();
+                if (connected) {
+                    networkConnectivityLabel.setText("Connected to Internet");
+                    panelBorder.setBorderColor(new java.awt.Color(0x4DC98A));
+                } else {
+                    networkConnectivityLabel.setText("Not connected to Internet");
+                    panelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+                }
+                netConnectivityPanel.repaint();
+            } catch (Exception e) {
+                networkConnectivityLabel.setText("Not connected to Internet");
+                panelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+                netConnectivityPanel.repaint();
+            }
+        }
+
+        }.execute();
     }
     /**
      * @param args the command line arguments
