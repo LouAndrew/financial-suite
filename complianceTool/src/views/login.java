@@ -88,11 +88,6 @@ public class login extends javax.swing.JFrame {
         UsernameFeild.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         UsernameFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         UsernameFeild.setBorder(null);
-        UsernameFeild.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                UsernameFeildMouseClicked(evt);
-            }
-        });
 
         UserNameLabel.setFont(UserNameLabel.getFont().deriveFont(UserNameLabel.getFont().getStyle() | java.awt.Font.BOLD, UserNameLabel.getFont().getSize()+11));
         UserNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -109,11 +104,6 @@ public class login extends javax.swing.JFrame {
         PasswordFeild.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         PasswordFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         PasswordFeild.setBorder(null);
-        PasswordFeild.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                PasswordFeildMouseClicked(evt);
-            }
-        });
         PasswordFeild.addActionListener(this::PasswordFeildActionPerformed);
 
         SubmitButton.setFont(SubmitButton.getFont().deriveFont(SubmitButton.getFont().getStyle() | java.awt.Font.BOLD, SubmitButton.getFont().getSize()+7));
@@ -283,14 +273,6 @@ public class login extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void UsernameFeildMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UsernameFeildMouseClicked
-        UsernameFeild.setText("");
-    }//GEN-LAST:event_UsernameFeildMouseClicked
-
-    private void PasswordFeildMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PasswordFeildMouseClicked
-        PasswordFeild.setText("");
-    }//GEN-LAST:event_PasswordFeildMouseClicked
 
     private void PasswordFeildActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFeildActionPerformed
         // TODO add your handling code here:
