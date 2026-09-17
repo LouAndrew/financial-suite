@@ -23,15 +23,15 @@ public class mainWindow extends javax.swing.JFrame {
         initComponents();
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         
-        jTable1.getColumnModel().getColumn(0).setPreferredWidth(30);
-        jTable1.getColumnModel().getColumn(1).setPreferredWidth(200);
+        orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
+        orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
         
               
     }
 
  public void addtable(int id, String name, int qty, double price) {
        
-     DefaultTableModel dt = (DefaultTableModel) jTable1.getModel();
+     DefaultTableModel dt = (DefaultTableModel) orderTable.getModel();
 
         // Create an ArrayList to store the row data
         List<Object> row = new ArrayList<>();
@@ -49,7 +49,7 @@ public class mainWindow extends javax.swing.JFrame {
 
     public void addtables(int id ,String Name,int Qty ,Double Price){
     
-        DefaultTableModel dt = (DefaultTableModel) jTable1.getModel();
+        DefaultTableModel dt = (DefaultTableModel) orderTable.getModel();
         
        DecimalFormat df = new DecimalFormat("00.00") ;       
        double totPrice = Price * Double.valueOf(Qty) ;
@@ -60,11 +60,11 @@ public class mainWindow extends javax.swing.JFrame {
         
         // product allready add chk
         
-        for (int row = 0; row < jTable1.getRowCount(); row++) {
+        for (int row = 0; row < orderTable.getRowCount(); row++) {
             
-            if (Name == jTable1.getValueAt(row, 1)) {
+            if (Name == orderTable.getValueAt(row, 1)) {
                 
-                dt.removeRow(jTable1.convertRowIndexToModel(row));
+                dt.removeRow(orderTable.convertRowIndexToModel(row));
                 
             } 
         }
@@ -89,19 +89,19 @@ public class mainWindow extends javax.swing.JFrame {
    public void cal(){
     //cal total table values
    
-   int numOfRow = jTable1.getRowCount() ;
+   int numOfRow = orderTable.getRowCount() ;
    double tot = 0.0 ;
    
        for (int i = 0; i < numOfRow; i++) {
            
-           double value = Double.valueOf(jTable1.getValueAt(i, 3).toString());
+           double value = Double.parseDouble(orderTable.getValueAt(i, 3).toString());
           
            tot += value ;
            
        }
        
        DecimalFormat df = new DecimalFormat("00.00") ;
-       total.setText(df.format(tot));
+       totalValueLabel.setText(df.format(tot));
     
        pay();
    
@@ -112,35 +112,35 @@ public class mainWindow extends javax.swing.JFrame {
         
         try {
             
-           b.setText("                         Dapp Code FKD \n");
-            b.setText(b.getText() + "                         589/ King Road, \n");
-            b.setText(b.getText() + "                         Colombo, Sri lanka, \n");
-            b.setText(b.getText() + "                         +9411 123456789, \n");
-            b.setText(b.getText() + "-------------------------------------------------------------------------\n");
-            b.setText(b.getText() + "  Item \t\tQty \tPrice" +"\n");
-            b.setText(b.getText() + "-------------------------------------------------------------------------\n");
+            recieptPanel.setText("                         Dapp Code FKD \n");
+            recieptPanel.setText(recieptPanel.getText() + "                         589/ King Road, \n");
+            recieptPanel.setText(recieptPanel.getText() + "                         Colombo, Sri lanka, \n");
+            recieptPanel.setText(recieptPanel.getText() + "                         +9411 123456789, \n");
+            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------\n");
+            recieptPanel.setText(recieptPanel.getText() + "  Item \t\tQty \tPrice" +"\n");
+            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------\n");
             
-            DefaultTableModel df = (DefaultTableModel) jTable1.getModel();
+            DefaultTableModel df = (DefaultTableModel) orderTable.getModel();
             
             // get table Product details
             
-            for (int i = 0; i < jTable1.getRowCount(); i++) {
+            for (int i = 0; i < orderTable.getRowCount(); i++) {
                 
                 String Name = df.getValueAt(i, 1).toString();
                 String Qty = df.getValueAt(i, 2).toString();
                 String Price = df.getValueAt(i, 3).toString();
                 
-                b.setText(b.getText() +"  "+ Name+"\t\t"+Qty +"\t"+Price + "\n");
+                recieptPanel.setText(recieptPanel.getText() +" "+ Name+"\t\t"+Qty +"\t"+Price + "\n");
             }
             
-            b.setText(b.getText() + "-------------------------------------------------------------------------\n");
-            b.setText(b.getText() + "Sub Total : " + total.getText() +"\n");
-            b.setText(b.getText() + "Cash      : " + pay.getText() +"\n");
-            b.setText(b.getText() + "Balance   : " + bal.getText() +"\n");
-            b.setText(b.getText() + "-------------------------------------------------------------------------\n");
-            b.setText(b.getText() + "                     Thanks For Your Business...!"+"\n");
-            b.setText(b.getText() + "-------------------------------------------------------------------------\n");
-            b.setText(b.getText() + "                     Software by Youtube.com/c/Dappcode"+"\n");
+            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------\n");
+            recieptPanel.setText(recieptPanel.getText() + "Sub Total : " + totalValueLabel.getText() +"\n");
+            recieptPanel.setText(recieptPanel.getText() + "Cash      : " + payField.getText() +"\n");
+            recieptPanel.setText(recieptPanel.getText() + "Balance   : " + balanceLabel.getText() +"\n");
+            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------\n");
+            recieptPanel.setText(recieptPanel.getText() + "              Thanks For Your Business...!"+"\n");
+            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------\n");
+            recieptPanel.setText(recieptPanel.getText() + "                 Software by LouisAndrew"+"\n");
             
            
        
@@ -159,8 +159,8 @@ public class mainWindow extends javax.swing.JFrame {
    public void pay(){
    // pat btn action
 
-    String totalText = total.getText();
-    String payText = pay.getText();
+    String totalText = totalValueLabel.getText();
+    String payText = payField.getText();
 
     // Check if the total or pay fields are empty or null
     
@@ -170,13 +170,13 @@ public class mainWindow extends javax.swing.JFrame {
     }
 
     try {
-        double tot = Double.valueOf(totalText);
-        double paid = Double.valueOf(payText);
+        double tot = Double.parseDouble(totalText);
+        double paid = Double.parseDouble(payText);
         double balance = paid - tot;
 
         DecimalFormat df = new DecimalFormat("00.00");
 
-        bal.setText(String.valueOf(df.format(balance)));
+        balanceLabel.setText(String.valueOf(df.format(balance)));
 
         Bill(); // Call your Bill method
         
@@ -210,24 +210,25 @@ public class mainWindow extends javax.swing.JFrame {
         jButton8 = new javax.swing.JButton();
         jButton9 = new javax.swing.JButton();
         q7 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
+        orderDetailsPanel = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        orderTable = new javax.swing.JTable();
         jScrollPane2 = new javax.swing.JScrollPane();
-        b = new javax.swing.JTextArea();
+        recieptPanel = new javax.swing.JTextArea();
         jPanel3 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        bal = new javax.swing.JLabel();
-        total = new javax.swing.JLabel();
-        pay = new javax.swing.JTextField();
-        jButton12 = new javax.swing.JButton();
-        jButton13 = new javax.swing.JButton();
+        totalLabel = new javax.swing.JLabel();
+        cashLabel = new javax.swing.JLabel();
+        BalanceLabel = new javax.swing.JLabel();
+        balanceLabel = new javax.swing.JLabel();
+        totalValueLabel = new javax.swing.JLabel();
+        payField = new javax.swing.JTextField();
+        payButton = new javax.swing.JButton();
+        deleteButton = new javax.swing.JButton();
         jButton10 = new javax.swing.JButton();
         jButton11 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setSize(new java.awt.Dimension(1370, 761));
 
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/1.jpg"))); // NOI18N
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -328,8 +329,8 @@ public class mainWindow extends javax.swing.JFrame {
         q7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         q7.setText("0");
 
-        jTable1.setFont(jTable1.getFont().deriveFont(jTable1.getFont().getSize()+1f));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        orderTable.setFont(orderTable.getFont().deriveFont(orderTable.getFont().getSize()+1f));
+        orderTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -337,48 +338,56 @@ public class mainWindow extends javax.swing.JFrame {
                 "ID", "Iteam", "Qty", "Price"
             }
         ));
-        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+        orderTable.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jTable1MouseClicked(evt);
+                orderTableMouseClicked(evt);
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(orderTable);
 
-        b.setColumns(20);
-        b.setFont(b.getFont());
-        b.setRows(5);
-        jScrollPane2.setViewportView(b);
+        recieptPanel.setColumns(20);
+        recieptPanel.setFont(recieptPanel.getFont());
+        recieptPanel.setRows(5);
+        jScrollPane2.setViewportView(recieptPanel);
 
         jPanel3.setToolTipText("Free POS Software.Simple POS for Small Businesses. Youtube.com/c/Dappcode and Youtube.com/@sasindu");
 
-        jLabel1.setFont(jLabel1.getFont().deriveFont(jLabel1.getFont().getStyle() | java.awt.Font.BOLD, jLabel1.getFont().getSize()+17));
-        jLabel1.setText("Total :");
+        totalLabel.setFont(totalLabel.getFont().deriveFont(totalLabel.getFont().getStyle() | java.awt.Font.BOLD, totalLabel.getFont().getSize()+17));
+        totalLabel.setText("Total :");
 
-        jLabel2.setFont(jLabel2.getFont().deriveFont(jLabel2.getFont().getStyle() | java.awt.Font.BOLD, jLabel2.getFont().getSize()+17));
-        jLabel2.setText("Cash :");
+        cashLabel.setFont(cashLabel.getFont().deriveFont(cashLabel.getFont().getStyle() | java.awt.Font.BOLD, cashLabel.getFont().getSize()+17));
+        cashLabel.setText("Cash :");
 
-        jLabel3.setFont(jLabel3.getFont().deriveFont(jLabel3.getFont().getStyle() | java.awt.Font.BOLD, jLabel3.getFont().getSize()+17));
-        jLabel3.setText("Balance :");
+        BalanceLabel.setFont(BalanceLabel.getFont().deriveFont(BalanceLabel.getFont().getStyle() | java.awt.Font.BOLD, BalanceLabel.getFont().getSize()+17));
+        BalanceLabel.setText("Balance :");
 
-        bal.setFont(bal.getFont().deriveFont(bal.getFont().getStyle() | java.awt.Font.BOLD, bal.getFont().getSize()+17));
-        bal.setText("00");
+        balanceLabel.setFont(balanceLabel.getFont().deriveFont(balanceLabel.getFont().getStyle() | java.awt.Font.BOLD, balanceLabel.getFont().getSize()+17));
+        balanceLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        balanceLabel.setText("00");
 
-        total.setFont(total.getFont().deriveFont(total.getFont().getStyle() | java.awt.Font.BOLD, total.getFont().getSize()+17));
-        total.setText("00");
+        totalValueLabel.setFont(totalValueLabel.getFont().deriveFont(totalValueLabel.getFont().getStyle() | java.awt.Font.BOLD, totalValueLabel.getFont().getSize()+17));
+        totalValueLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalValueLabel.setText("00");
 
-        pay.setFont(pay.getFont().deriveFont(pay.getFont().getSize()+17f));
-        pay.setText("0");
-        pay.addKeyListener(new java.awt.event.KeyAdapter() {
+        payField.setFont(payField.getFont().deriveFont(payField.getFont().getSize()+17f));
+        payField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        payField.setText("0");
+        payField.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                mainWindow.this.mouseEntered(evt);
+            }
+        });
+        payField.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
-                payKeyReleased(evt);
+                payFieldKeyReleased(evt);
             }
         });
 
-        jButton12.setFont(jButton12.getFont().deriveFont(jButton12.getFont().getStyle() | java.awt.Font.BOLD, jButton12.getFont().getSize()+23));
-        jButton12.setText("Pay & Print");
-        jButton12.addActionListener(new java.awt.event.ActionListener() {
+        payButton.setFont(payButton.getFont().deriveFont(payButton.getFont().getStyle() | java.awt.Font.BOLD, payButton.getFont().getSize()+23));
+        payButton.setText("Pay & Print");
+        payButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton12ActionPerformed(evt);
+                payButtonActionPerformed(evt);
             }
         });
 
@@ -387,22 +396,18 @@ public class mainWindow extends javax.swing.JFrame {
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
+                .addContainerGap(44, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cashLabel)
+                    .addComponent(BalanceLabel)
+                    .addComponent(totalLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(6, 6, 6))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(total, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pay, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)
-                    .addComponent(bal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
-                .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(payField, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)
+                    .addComponent(balanceLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)
+                    .addComponent(totalValueLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(payButton, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
@@ -412,57 +417,53 @@ public class mainWindow extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
-                            .addComponent(total))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(pay, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(totalLabel)
+                            .addComponent(totalValueLabel))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel3)
-                            .addComponent(bal)))
-                    .addComponent(jButton12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(payField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cashLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(BalanceLabel)
+                            .addComponent(balanceLabel)))
+                    .addComponent(payButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
-        jButton13.setFont(jButton13.getFont().deriveFont(jButton13.getFont().getStyle() | java.awt.Font.BOLD, jButton13.getFont().getSize()+11));
-        jButton13.setText("Delete");
-        jButton13.addActionListener(new java.awt.event.ActionListener() {
+        deleteButton.setFont(deleteButton.getFont().deriveFont(deleteButton.getFont().getStyle() | java.awt.Font.BOLD, deleteButton.getFont().getSize()+11));
+        deleteButton.setText("Delete");
+        deleteButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton13ActionPerformed(evt);
+                deleteButtonActionPerformed(evt);
             }
         });
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
+        javax.swing.GroupLayout orderDetailsPanelLayout = new javax.swing.GroupLayout(orderDetailsPanel);
+        orderDetailsPanel.setLayout(orderDetailsPanelLayout);
+        orderDetailsPanelLayout.setHorizontalGroup(
+            orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(orderDetailsPanelLayout.createSequentialGroup()
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+            .addGroup(orderDetailsPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 368, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(54, 54, 54)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(14, 14, 14))
+                .addGroup(orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(deleteButton, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 356, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap(10, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+        orderDetailsPanelLayout.setVerticalGroup(
+            orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(orderDetailsPanelLayout.createSequentialGroup()
+                .addGroup(orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(deleteButton, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18))
         );
@@ -518,7 +519,7 @@ public class mainWindow extends javax.swing.JFrame {
                             .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(q9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(orderDetailsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(59, 59, 59))
         );
         jPanel1Layout.setVerticalGroup(
@@ -530,7 +531,7 @@ public class mainWindow extends javax.swing.JFrame {
                     .addComponent(jButton11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(orderDetailsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -591,7 +592,6 @@ public class mainWindow extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        getAccessibleContext().setAccessibleName("");
         getAccessibleContext().setAccessibleDescription("");
 
         pack();
@@ -599,11 +599,11 @@ public class mainWindow extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // btn code
-        int i = Integer.valueOf(q1.getText());
+        int i = Integer.parseInt(q1.getText());
         ++i;
         q1.setText(String.valueOf(i));
         
-        addtables(1, "ZRW Combo  ", i, 2.99);
+        addtables(1, "ZRW Combo  ", i, 2000.0);
         
         cal();
         
@@ -611,11 +611,11 @@ public class mainWindow extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // btn code
-        int i = Integer.valueOf(q2.getText());
+        int i = Integer.parseInt(q2.getText());
         ++i;
         q2.setText(String.valueOf(i));
         
-        addtables(2, "1pc Combo  ", i, 2.59);
+        addtables(2, "1pc Combo  ", i, 2000.0);
         
         cal();
         
@@ -623,86 +623,86 @@ public class mainWindow extends javax.swing.JFrame {
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // btn code
-        int i = Integer.valueOf(q3.getText());
+        int i = Integer.parseInt(q3.getText());
         ++i;
         q3.setText(String.valueOf(i));
         
-        addtables(3, "2pc Combo  ", i, 7.99);
+        addtables(3, "2pc Combo  ", i, 7000.0);
         
         cal();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
         // btn code
-        int i = Integer.valueOf(q4.getText());
+        int i = Integer.parseInt(q4.getText());
         ++i;
         q4.setText(String.valueOf(i));
         
-        addtables(4, "Dinner Plate  ", i, 9.29);
+        addtables(4, "Dinner Plate  ", i, 9000.0);
         
         cal();
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // btn code
-        int i = Integer.valueOf(q5.getText());
+        int i = Integer.parseInt(q5.getText());
         ++i;
         q5.setText(String.valueOf(i));
         
-        addtables(5, "Mini Bucket  ", i, 8.19);
+        addtables(5, "Mini Bucket  ", i, 8000.0);
         
         cal();
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // btn code
-        int i = Integer.valueOf(q6.getText());
+        int i = Integer.parseInt(q6.getText());
         ++i;
         q6.setText(String.valueOf(i));
         
-        addtables(6, "Col Burger", i, 3.99);
+        addtables(6, "Col Burger", i, 10000.0);
         
         cal();
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
         // btn code
-        int i = Integer.valueOf(q7.getText());
+        int i = Integer.parseInt(q7.getText());
         ++i;
         q7.setText(String.valueOf(i));
         
-        addtables(7, "1pc Rice Plate", i, 12.99);
+        addtables(7, "1pc Rice Plate", i, 12000.0);
         
         cal();
     }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
         // btn code
-        int i = Integer.valueOf(q8.getText());
+        int i = Integer.parseInt(q8.getText());
         ++i;
         q8.setText(String.valueOf(i));
         
-        addtables(8, "Lil' Combo  ", i, 13.99);
+        addtables(8, "Lil' Combo  ", i, 13000.0);
         
         cal();
     }//GEN-LAST:event_jButton8ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
        // btn code
-        int i = Integer.valueOf(q9.getText());
+        int i = Integer.parseInt(q9.getText());
         ++i;
         q9.setText(String.valueOf(i));
         
-        addtables(9, "Rice Wrap  ", i, 4.99);
+        addtables(9, "Rice Wrap  ", i, 4000.0);
         
         cal();
     }//GEN-LAST:event_jButton7ActionPerformed
 
-    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+    private void deleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteButtonActionPerformed
         // Delete some item
-    DefaultTableModel dt = (DefaultTableModel) jTable1.getModel();
+    DefaultTableModel dt = (DefaultTableModel) orderTable.getModel();
     
-    int selectedRow = jTable1.getSelectedRow();
+    int selectedRow = orderTable.getSelectedRow();
     
     if (selectedRow == -1) {
         // No row is selected, show message
@@ -752,27 +752,27 @@ public class mainWindow extends javax.swing.JFrame {
         
     }
         
-    }//GEN-LAST:event_jButton13ActionPerformed
+    }//GEN-LAST:event_deleteButtonActionPerformed
 
-    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+    private void orderTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_orderTableMouseClicked
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTable1MouseClicked
+    }//GEN-LAST:event_orderTableMouseClicked
 
-    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+    private void payButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_payButtonActionPerformed
         
         try {
             
              pay();
-             b.print(); //print
+             recieptPanel.print(); //print
             
         } catch (PrinterException e) {
             System.out.println(e);
         }
-    }//GEN-LAST:event_jButton12ActionPerformed
+    }//GEN-LAST:event_payButtonActionPerformed
 
-    private void payKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payKeyReleased
+    private void payFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyReleased
         pay();
-    }//GEN-LAST:event_payKeyReleased
+    }//GEN-LAST:event_payFieldKeyReleased
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
         this.dispose();
@@ -782,15 +782,20 @@ public class mainWindow extends javax.swing.JFrame {
         this.setExtendedState(JFrame.ICONIFIED);
     }//GEN-LAST:event_jButton11ActionPerformed
 
+    private void mouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mouseEntered
+        if (payField.getText().equals("0"))
+            payField.setText("");
+    }//GEN-LAST:event_mouseEntered
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextArea b;
-    private javax.swing.JLabel bal;
+    private javax.swing.JLabel BalanceLabel;
+    private javax.swing.JLabel balanceLabel;
+    private javax.swing.JLabel cashLabel;
+    private javax.swing.JButton deleteButton;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
-    private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -799,16 +804,14 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JButton jButton7;
     private javax.swing.JButton jButton8;
     private javax.swing.JButton jButton9;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField pay;
+    private javax.swing.JPanel orderDetailsPanel;
+    private javax.swing.JTable orderTable;
+    private javax.swing.JButton payButton;
+    private javax.swing.JTextField payField;
     private javax.swing.JLabel q1;
     private javax.swing.JLabel q2;
     private javax.swing.JLabel q3;
@@ -818,6 +821,8 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JLabel q7;
     private javax.swing.JLabel q8;
     private javax.swing.JLabel q9;
-    private javax.swing.JLabel total;
+    private javax.swing.JTextArea recieptPanel;
+    private javax.swing.JLabel totalLabel;
+    private javax.swing.JLabel totalValueLabel;
     // End of variables declaration//GEN-END:variables
 }
