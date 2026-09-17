@@ -15,10 +15,7 @@ public class Simple_POS {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        simple_pos.AppFonts.load();
-        
-        
-         
+        simple_pos.AppFonts.load(); 
          javax.swing.UIManager.put("defaultFont",simple_pos.AppFonts.regular(13f));
        
          java.awt.EventQueue.invokeLater(() -> {
