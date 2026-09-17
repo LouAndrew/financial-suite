@@ -164,22 +164,20 @@ public class mainWindow extends javax.swing.JFrame {
 
     // Check if the total or pay fields are empty or null
     
-    if (payText == null || payText.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Please enter valid values Pay", "Input Error", JOptionPane.ERROR_MESSAGE);
-        return;
-    }
-
     try {
+        if (payField.getText().isEmpty()){
+            payField.setText("0");
+        }
         double tot = Double.parseDouble(totalText);
         double paid = Double.parseDouble(payText);
         double balance = paid - tot;
-
+        System.out.println(balance);
         DecimalFormat df = new DecimalFormat("00.00");
 
         balanceLabel.setText(String.valueOf(df.format(balance)));
 
         Bill(); // Call your Bill method
-        
+
     } catch (NumberFormatException e) {
         // Handle invalid number format
         JOptionPane.showMessageDialog(this, "Please enter valid values Pay", "Input Error", JOptionPane.ERROR_MESSAGE);
@@ -375,6 +373,11 @@ public class mainWindow extends javax.swing.JFrame {
         payField.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 mainWindow.this.mouseEntered(evt);
+            }
+        });
+        payField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                payFieldActionPerformed(evt);
             }
         });
         payField.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -761,9 +764,8 @@ public class mainWindow extends javax.swing.JFrame {
     private void payButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_payButtonActionPerformed
         
         try {
-            
-             pay();
-             recieptPanel.print(); //print
+            pay();
+            recieptPanel.print(); //print
             
         } catch (PrinterException e) {
             System.out.println(e);
@@ -786,6 +788,12 @@ public class mainWindow extends javax.swing.JFrame {
         if (payField.getText().equals("0"))
             payField.setText("");
     }//GEN-LAST:event_mouseEntered
+
+    private void payFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_payFieldActionPerformed
+//        try{
+//            payField.setText(String.valueOf(Integer.parseInt(input)));
+//        }
+    }//GEN-LAST:event_payFieldActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
