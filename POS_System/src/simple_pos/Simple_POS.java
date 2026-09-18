@@ -5,6 +5,7 @@
  */
 package simple_pos;
 
+import views.mainWindow;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import javax.swing.UIManager;

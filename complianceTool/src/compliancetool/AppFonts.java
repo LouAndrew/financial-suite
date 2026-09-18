@@ -10,7 +10,9 @@ package compliancetool;
  */
 // AppFonts.java — put in compliancetool package
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.GraphicsEnvironment;
+import java.io.IOException;
 import java.io.InputStream;
 
 public class AppFonts {
@@ -45,7 +47,7 @@ public class AppFonts {
 
             System.out.println("Fonts loaded successfully");
 
-        } catch (Exception e) {
+        } catch (FontFormatException | IOException e) {
             System.out.println("Font load failed — falling back to system font");
             // Fallback to Ubuntu which is already on Zorin
             REGULAR = new Font("Ubuntu", Font.PLAIN,  13);
