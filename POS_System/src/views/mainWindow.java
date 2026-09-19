@@ -229,7 +229,7 @@ public class mainWindow extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "Iteam", "Qty", "Price"
+                "ID", "Item", "Qty", "Price"
             }
         ));
         orderTable.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -500,29 +500,35 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void generateButtons(){
-        int xPos = 25;
-        int yPos = 20;
+        int xPos = 30;
+        int yPos = 40;
+        int padding = 25;
+        int buttonHieght = 150;
+        int buttonWidth = 150;
         float panelHieght = foodPanel.getHeight();
         float panelWidth = foodPanel.getWidth();
         
-        for (int i = 1;i<=(int)(panelHieght/160);i++){
-            for(int j = 1;j<=(int)(panelWidth/150);j++){
-                final int itemNumber = i;
+        String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
+        int nums = 1;
+        for (int i = 1;i<=(int)(panelHieght/150);i++){
+            for(int j = 0;j<(int)(panelWidth/150);j++){
+                final int itemNumber = nums;
                 JButton button = new JButton();
-                button.setBounds(xPos,yPos,150,150);//x,y,height,width
+                button.setBounds(xPos,yPos,buttonHieght,buttonWidth);//x,y,height,width
                 button.setText("0");
                 button.addActionListener(e -> {
-                    int count = Integer.valueOf(button.getText());
+                    int count = Integer.parseInt(button.getText());
                     ++count;
                     button.setText(String.valueOf(count));
-                    addtables(itemNumber, "ZRW Combo  ", count, 2000.0);
+                    addtables(itemNumber,menuItems[itemNumber], count, 2000.0);
                     cal();
                 });
                 foodPanel.add(button);
-                xPos += 180;
+                nums++;
+                xPos += buttonWidth+padding;
             }
             xPos = 25;
-            yPos += 180;
+            yPos += buttonHieght+padding;
         }
     }
 
