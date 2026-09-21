@@ -20,11 +20,12 @@ public class RoundedPanel extends JPanel {
     private Color backgroundColor;
     private Color borderColor;
     private int   cornerRadius;
-    private int   borderThickness;
+    private final int   borderThickness;
 
     // ── Presets matching your theme ────────────────────
 
-    /** Dark card — for stat cards */
+    /** Dark card — for stat cards
+     * @return  */
     public static RoundedPanel card() {
         return new RoundedPanel(
             new Color(0x1A2420),
@@ -33,7 +34,8 @@ public class RoundedPanel extends JPanel {
         );
     }
 
-    /** Sidebar background */
+    /** Sidebar background
+     * @return  */
     public static RoundedPanel sidebar() {
         return new RoundedPanel(
             new Color(0x0A1410),
@@ -42,7 +44,8 @@ public class RoundedPanel extends JPanel {
         );
     }
 
-    /** Alert — danger (red) */
+    /** Alert — danger (red)
+     * @return  */
     public static RoundedPanel alertDanger() {
         return new RoundedPanel(
             new Color(0x2D1818),
@@ -51,7 +54,8 @@ public class RoundedPanel extends JPanel {
         );
     }
 
-    /** Alert — warning (amber) */
+    /** Alert — warning (amber)
+     * @return  */
     public static RoundedPanel alertWarning() {
         return new RoundedPanel(
             new Color(0x2D2000),
@@ -60,7 +64,8 @@ public class RoundedPanel extends JPanel {
         );
     }
 
-    /** Alert — success (green) */
+    /** Alert — success (green)
+     * @return  */
     public static RoundedPanel alertSuccess() {
         return new RoundedPanel(
             new Color(0x142A1E),
@@ -69,7 +74,8 @@ public class RoundedPanel extends JPanel {
         );
     }
 
-    /** Active nav item highlight */
+    /** Active nav item highlight
+     * @return  */
     public static RoundedPanel navActive() {
         return new RoundedPanel(
             new Color(0x1F3D2A),
