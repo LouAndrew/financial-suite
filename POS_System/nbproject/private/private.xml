@@ -5,8 +5,9 @@
         <group>
             <file>file:/home/louis/Documents/farmsms/POS_System/src/simple_pos/Simple_POS.java</file>
             <file>file:/home/louis/Documents/farmsms/POS_System/src/views/mainWindow.java</file>
-            <file>file:/home/louis/Documents/farmsms/POS_System/src/views/buttonView.java</file>
             <file>file:/home/louis/Documents/farmsms/POS_System/src/simple_pos/RoundedPanel.java</file>
+            <file>file:/home/louis/Documents/farmsms/POS_System/src/views/openRegisterWindow.java</file>
+            <file>file:/home/louis/Documents/farmsms/POS_System/src/views/closeRegisterWindow.java</file>
         </group>
     </open-files>
 </project-private>

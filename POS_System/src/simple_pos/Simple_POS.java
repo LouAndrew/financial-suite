@@ -5,10 +5,10 @@
  */
 package simple_pos;
 
-import views.mainWindow;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import javax.swing.UIManager;
+import views.openRegisterWindow;
 /**
  *
  * @author sasindu
@@ -46,8 +46,8 @@ public class Simple_POS {
            simple_pos.AppFonts.regular(13f));
 
          java.awt.EventQueue.invokeLater(() -> {
-           mainWindow njf = new mainWindow();
-           njf.setVisible(true);
+           openRegisterWindow or = new openRegisterWindow();
+           or.setVisible(true);
         });
     }
     
