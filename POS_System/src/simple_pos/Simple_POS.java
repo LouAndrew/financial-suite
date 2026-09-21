@@ -11,7 +11,7 @@ import javax.swing.UIManager;
 import views.businessRegistrationWindow;
 /**
  *
- * @author sasindu
+ * @author Louis
  */
 public class Simple_POS {
 
@@ -42,8 +42,7 @@ public class Simple_POS {
            UIManager.put("Popup.dropShadowBorder", true);
 
             // Set Space Grotesk as default font for all components
-           javax.swing.UIManager.put("defaultFont",
-           simple_pos.AppFonts.regular(13f));
+           javax.swing.UIManager.put("defaultFont",simple_pos.AppFonts.regular(13f));
 
          java.awt.EventQueue.invokeLater(() -> {
            businessRegistrationWindow or = new businessRegistrationWindow();

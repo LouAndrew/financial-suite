@@ -27,8 +27,6 @@ public class mainWindow extends javax.swing.JFrame {
         generateButtons();
         orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
-        
-              
     }
 
  public void addtable(int id, String name, int qty, double price) {
@@ -45,9 +43,6 @@ public class mainWindow extends javax.swing.JFrame {
         // Add the row to the table model
         dt.addRow(row.toArray());
     }
-  
-    
-    
 
     public void addtables(int id ,String Name,int Qty ,Double Price){
     
@@ -70,9 +65,6 @@ public class mainWindow extends javax.swing.JFrame {
                 
             } 
         }
-        
-      
-
         // Create an ArrayList to store the row data
         List<Object> row = new ArrayList<>();
         row.add(id);
@@ -153,10 +145,6 @@ public class mainWindow extends javax.swing.JFrame {
             
             
         }
-        
-        
-        
-        
     }
    public void pay(){
    // pat btn action
@@ -198,11 +186,7 @@ public class mainWindow extends javax.swing.JFrame {
         orderTable = new javax.swing.JTable();
         jScrollPane2 = new javax.swing.JScrollPane();
         recieptPanel = new javax.swing.JTextArea();
-        jPanel3 = new simple_pos.RoundedPanel(
-            new java.awt.Color(0x1A2420),
-            new java.awt.Color(0x2A3A32),
-            50, 1
-        );
+        payPanel = new javax.swing.JPanel();
         totalLabel = new javax.swing.JLabel();
         cashLabel = new javax.swing.JLabel();
         BalanceLabel = new javax.swing.JLabel();
@@ -213,11 +197,7 @@ public class mainWindow extends javax.swing.JFrame {
         deleteButton = new javax.swing.JButton();
         clearButton = new javax.swing.JButton();
         hideButton = new javax.swing.JButton();
-        foodPanel = new simple_pos.RoundedPanel(
-            new java.awt.Color(0x1A2420),
-            new java.awt.Color(0x2A3A32),
-            50, 1
-        );
+        foodPanel = new javax.swing.JPanel();
         logOutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -276,11 +256,6 @@ public class mainWindow extends javax.swing.JFrame {
                 mainWindow.this.mouseEntered(evt);
             }
         });
-        payField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                payFieldActionPerformed(evt);
-            }
-        });
         payField.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 payFieldKeyReleased(evt);
@@ -295,48 +270,48 @@ public class mainWindow extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
+        javax.swing.GroupLayout payPanelLayout = new javax.swing.GroupLayout(payPanel);
+        payPanel.setLayout(payPanelLayout);
+        payPanelLayout.setHorizontalGroup(
+            payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(payPanelLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(BalanceLabel)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(totalLabel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(cashLabel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGroup(payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(payPanelLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(payField)
                             .addComponent(totalValueLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(18, 18, 18))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addGroup(payPanelLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
                         .addComponent(balanceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(41, 41, 41)))
                 .addComponent(payButton, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(22, 22, 22))
         );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
+        payPanelLayout.setVerticalGroup(
+            payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(payPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(totalLabel)
                     .addComponent(totalValueLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(payField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cashLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(payPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(balanceLabel)
                     .addComponent(BalanceLabel))
                 .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, payPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(payButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
@@ -374,7 +349,7 @@ public class mainWindow extends javax.swing.JFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(28, Short.MAX_VALUE))
             .addGroup(orderDetailsPanelLayout.createSequentialGroup()
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(payPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         orderDetailsPanelLayout.setVerticalGroup(
@@ -388,7 +363,7 @@ public class mainWindow extends javax.swing.JFrame {
                     .addComponent(deleteButton, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
                     .addComponent(clearButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(payPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/hide.png"))); // NOI18N
@@ -515,12 +490,6 @@ public class mainWindow extends javax.swing.JFrame {
         pay();
     }//GEN-LAST:event_payFieldKeyReleased
 
-    private void payFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_payFieldActionPerformed
-        //        try{
-            //            payField.setText(String.valueOf(Integer.parseInt(input)));
-            //        }
-    }//GEN-LAST:event_payFieldActionPerformed
-
     private void mouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mouseEntered
         if (payField.getText().equals("0"))
         payField.setText("");
@@ -600,7 +569,6 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JPanel foodPanel;
     private javax.swing.JButton hideButton;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JButton logOutButton;
@@ -608,6 +576,7 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JTable orderTable;
     private javax.swing.JButton payButton;
     private javax.swing.JTextField payField;
+    private javax.swing.JPanel payPanel;
     private javax.swing.JTextArea recieptPanel;
     private javax.swing.JLabel totalLabel;
     private javax.swing.JLabel totalValueLabel;
