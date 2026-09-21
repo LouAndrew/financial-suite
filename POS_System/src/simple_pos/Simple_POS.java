@@ -8,7 +8,7 @@ package simple_pos;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import javax.swing.UIManager;
-import views.openRegisterWindow;
+import views.businessRegistrationWindow;
 /**
  *
  * @author sasindu
@@ -46,7 +46,7 @@ public class Simple_POS {
            simple_pos.AppFonts.regular(13f));
 
          java.awt.EventQueue.invokeLater(() -> {
-           openRegisterWindow or = new openRegisterWindow();
+           businessRegistrationWindow or = new businessRegistrationWindow();
            or.setVisible(true);
         });
     }

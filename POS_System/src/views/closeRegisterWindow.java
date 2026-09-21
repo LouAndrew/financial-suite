@@ -15,7 +15,6 @@ import javax.swing.JFrame;
  */
 public class closeRegisterWindow extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(closeRegisterWindow.class.getName());
 
     /**
      * Creates new form closeRegisterWindow
@@ -195,7 +194,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(jLabel6))
                 .addGap(18, 18, 18)
-                .addComponent(closeRegisterButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(closeRegisterButton, javax.swing.GroupLayout.DEFAULT_SIZE, 62, Short.MAX_VALUE)
                 .addGap(16, 16, 16))
         );
 
