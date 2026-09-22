@@ -1,14 +1,18 @@
 
 package views;
 
+import simple_pos.RoundedImageIcon;
 import java.awt.Toolkit;
 import java.awt.print.PrinterException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
+import static javax.swing.SwingConstants.TOP;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -161,7 +165,6 @@ public class mainWindow extends javax.swing.JFrame {
         double tot = Double.parseDouble(totalText);
         double paid = Double.parseDouble(payText);
         double balance = paid - tot;
-        System.out.println(balance);
         DecimalFormat df = new DecimalFormat("00");
 
         balanceLabel.setText(String.valueOf(df.format(balance)));
@@ -531,7 +534,7 @@ public class mainWindow extends javax.swing.JFrame {
         int xPos = 30;
         int yPos = 40;
         int padding = 25;
-        int buttonHieght = 150;
+        int buttonHeight = 150;
         int buttonWidth = 150;
         float panelHieght = foodPanel.getHeight();
         float panelWidth = foodPanel.getWidth();
@@ -541,8 +544,14 @@ public class mainWindow extends javax.swing.JFrame {
         for (int i = 1;i<=(int)(panelHieght/150);i++){
             for(int j = 0;j<(int)(panelWidth/150);j++){
                 final int itemNumber = nums;
-                JButton button = new JButton();
-                button.setBounds(xPos,yPos,buttonHieght,buttonWidth);//x,y,height,width
+                ImageIcon rawIcon = new ImageIcon(getClass().getResource("/pic/1.jpg"));
+                RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), buttonWidth-2, buttonHeight-2, 50); // 24 = corner radius, tweak to match your button curve
+    
+                JButton button = new JButton("0", icon);
+                
+                button.setHorizontalTextPosition(SwingConstants.CENTER);
+                button.setVerticalTextPosition(SwingConstants.CENTER);
+                button.setBounds(xPos,yPos,buttonHeight,buttonWidth);//x,y,height,width
                 button.setText("0");
                 button.addActionListener(e -> {
                     int count = Integer.parseInt(button.getText());
@@ -557,7 +566,7 @@ public class mainWindow extends javax.swing.JFrame {
                 xPos += buttonWidth+padding;
             }
             xPos = 25;
-            yPos += buttonHieght+padding;
+            yPos += buttonHeight+padding;
         }
     }
     public void setUserDetails(String cashierName){

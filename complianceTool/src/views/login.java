@@ -10,15 +10,17 @@ import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
+import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 /**
  *
  * @author louis
  */
-public class login extends javax.swing.JFrame {
+public final class login extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(login.class.getName());
 
     /**
      * Creates new form login
@@ -31,7 +33,7 @@ public class login extends javax.swing.JFrame {
     private int    loggedInUserId   = -1;
     private String loggedInFullName = "";
     private String loggedInRole     = "";
-    private RoundedBorder panelBorder = new RoundedBorder(
+    private final RoundedBorder panelBorder = new RoundedBorder(
                 new Color(0x0A140E),   // fill colour
                 new Color(0x2E3A22),   // border colour 
                 12, 1                  // radius, thickness
@@ -347,7 +349,6 @@ public class login extends javax.swing.JFrame {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
             JOptionPane.showMessageDialog(this,
                 "Could not connect to database:\n" + e.getMessage(),
                 "Connection error", JOptionPane.ERROR_MESSAGE);
@@ -387,8 +388,7 @@ public class login extends javax.swing.JFrame {
                 hex.append(String.format("%02x", b));
             }
             return hex.toString();
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (NoSuchAlgorithmException e) {
             return "";
         }
     }
@@ -400,7 +400,6 @@ public class login extends javax.swing.JFrame {
             ps.setInt(1, userId);
             ps.executeUpdate();
         } catch (Exception e) {
-            e.printStackTrace();
         }
     }
 
@@ -420,7 +419,6 @@ public class login extends javax.swing.JFrame {
             ps.setString(3, fullName + " logged in");
             ps.executeUpdate();
         } catch (Exception e) {
-            e.printStackTrace();
         }
     }
     private boolean AreFieldsFull(String arr[]){
@@ -457,7 +455,7 @@ public class login extends javax.swing.JFrame {
                 // Google returns 204 when connected
                 // any response at all means internet is working
                 return responseCode != -1;
-            } catch (Exception e) {
+            } catch (IOException e) {
                 System.out.println("Connection check failed: " + e.getMessage());
                 return false;
             }
@@ -475,7 +473,7 @@ public class login extends javax.swing.JFrame {
                     panelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
                 }
                 netConnectivityPanel.repaint();
-            } catch (Exception e) {
+            } catch (InterruptedException | ExecutionException e) {
                 networkConnectivityLabel.setText("Not connected to Internet");
                 panelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
                 netConnectivityPanel.repaint();

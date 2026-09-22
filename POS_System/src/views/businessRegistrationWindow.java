@@ -39,16 +39,20 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
         panel = new javax.swing.JPanel();
         title = new javax.swing.JLabel();
         registerButton = new javax.swing.JButton();
-        label1 = new javax.swing.JLabel();
-        label2 = new javax.swing.JLabel();
-        label3 = new javax.swing.JLabel();
-        label4 = new javax.swing.JLabel();
-        businessNameField = new javax.swing.JTextField();
-        businessAddressField = new javax.swing.JTextField();
-        businessLocationField = new javax.swing.JTextField();
-        businessNumberField = new javax.swing.JTextField();
         hideButton = new javax.swing.JButton();
         closeButton = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jPanel1 = new javax.swing.JPanel();
+        label1 = new javax.swing.JLabel();
+        businessNameField = new javax.swing.JTextField();
+        label2 = new javax.swing.JLabel();
+        businessAddressField = new javax.swing.JTextField();
+        label3 = new javax.swing.JLabel();
+        businessLocationField = new javax.swing.JTextField();
+        label4 = new javax.swing.JLabel();
+        businessNumberField = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        jTextField2 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -59,66 +63,108 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
         registerButton.setText("Register");
         registerButton.addActionListener(this::registerButtonActionPerformed);
 
-        label1.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
-        label1.setText("Business name");
-
-        label2.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
-        label2.setText("Business address");
-
-        label3.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
-        label3.setText("Business location");
-
-        label4.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
-        label4.setText("Business number");
-
-        businessNameField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        businessNameField.addActionListener(this::businessNameFieldActionPerformed);
-
-        businessAddressField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        businessAddressField.addActionListener(this::businessAddressFieldActionPerformed);
-
-        businessLocationField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        businessLocationField.addActionListener(this::businessLocationFieldActionPerformed);
-
-        businessNumberField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        businessNumberField.addActionListener(this::businessNumberFieldActionPerformed);
-
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/hide.png"))); // NOI18N
         hideButton.addActionListener(this::hideButtonActionPerformed);
 
         closeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/close.png"))); // NOI18N
         closeButton.addActionListener(this::closeButtonActionPerformed);
 
+        label1.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
+        label1.setText("Business name");
+
+        businessNameField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        businessNameField.addActionListener(this::businessNameFieldActionPerformed);
+
+        label2.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
+        label2.setText("Business address");
+
+        businessAddressField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        businessAddressField.addActionListener(this::businessAddressFieldActionPerformed);
+
+        label3.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
+        label3.setText("Business location");
+
+        businessLocationField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        businessLocationField.addActionListener(this::businessLocationFieldActionPerformed);
+
+        label4.setFont(new java.awt.Font("Inter", 1, 13)); // NOI18N
+        label4.setText("Business number");
+
+        businessNumberField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        businessNumberField.addActionListener(this::businessNumberFieldActionPerformed);
+
+        jLabel2.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        jLabel2.setText("Business TIN");
+
+        jTextField2.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel2)
+                    .addComponent(label4)
+                    .addComponent(label3)
+                    .addComponent(label2)
+                    .addComponent(label1)
+                    .addComponent(businessAddressField, javax.swing.GroupLayout.DEFAULT_SIZE, 630, Short.MAX_VALUE)
+                    .addComponent(businessLocationField)
+                    .addComponent(businessNumberField)
+                    .addComponent(jTextField2)
+                    .addComponent(businessNameField))
+                .addGap(0, 37, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(42, 42, 42)
+                .addComponent(label1)
+                .addGap(21, 21, 21)
+                .addComponent(businessNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42)
+                .addComponent(label2)
+                .addGap(21, 21, 21)
+                .addComponent(businessAddressField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42)
+                .addComponent(label3)
+                .addGap(21, 21, 21)
+                .addComponent(businessLocationField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42)
+                .addComponent(label4)
+                .addGap(21, 21, 21)
+                .addComponent(businessNumberField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(42, 42, 42)
+                .addComponent(jLabel2)
+                .addGap(21, 21, 21)
+                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 252, Short.MAX_VALUE))
+        );
+
+        jScrollPane1.setViewportView(jPanel1);
+
         javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
         panel.setLayout(panelLayout);
         panelLayout.setHorizontalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelLayout.createSequentialGroup()
-                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelLayout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(title)
-                        .addGap(122, 122, 122)
-                        .addComponent(hideButton, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(closeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelLayout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(label1)
-                            .addComponent(label4)
-                            .addComponent(label2)
-                            .addComponent(businessNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 690, Short.MAX_VALUE)
-                            .addComponent(label3)
-                            .addComponent(businessAddressField)
-                            .addComponent(businessLocationField)
-                            .addComponent(businessNumberField))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(title)
+                .addGap(122, 122, 122)
+                .addComponent(hideButton, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(closeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLayout.createSequentialGroup()
-                .addGap(0, 134, Short.MAX_VALUE)
+                .addGap(0, 131, Short.MAX_VALUE)
                 .addComponent(registerButton, javax.swing.GroupLayout.PREFERRED_SIZE, 495, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(121, 121, 121))
+            .addGroup(panelLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 691, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         panelLayout.setVerticalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -128,23 +174,9 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
                     .addComponent(hideButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(closeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(title, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addGap(25, 25, 25)
-                .addComponent(label1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(businessNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51)
-                .addComponent(label2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(businessAddressField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51)
-                .addComponent(label3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(businessLocationField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(52, 52, 52)
-                .addComponent(label4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(businessNumberField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 556, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(registerButton, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14))
         );
@@ -222,6 +254,10 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
     private javax.swing.JTextField businessNumberField;
     private javax.swing.JButton closeButton;
     private javax.swing.JButton hideButton;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField jTextField2;
     private javax.swing.JLabel label1;
     private javax.swing.JLabel label2;
     private javax.swing.JLabel label3;
