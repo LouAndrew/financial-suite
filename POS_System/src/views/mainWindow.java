@@ -13,7 +13,7 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  *
- * @author sasindu
+ * @author louis
  */
 public class mainWindow extends javax.swing.JFrame {
 
@@ -197,7 +197,11 @@ public class mainWindow extends javax.swing.JFrame {
         deleteButton = new javax.swing.JButton();
         clearButton = new javax.swing.JButton();
         hideButton = new javax.swing.JButton();
-        foodPanel = new javax.swing.JPanel();
+        foodPanel = new simple_pos.RoundedPanel(
+            new java.awt.Color(0x122018),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
         logOutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);

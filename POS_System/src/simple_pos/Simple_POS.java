@@ -23,7 +23,7 @@ public class Simple_POS {
         javax.swing.UIManager.put("defaultFont",simple_pos.AppFonts.regular(13f));
        
         int borderRadius = 50;
-        FlatLaf.registerCustomDefaultsSource("compliancetool");
+        FlatLaf.registerCustomDefaultsSource("simple_pos");
         
         try {
             FlatDarkLaf.setup();

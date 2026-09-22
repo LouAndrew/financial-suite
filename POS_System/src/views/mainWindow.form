@@ -404,6 +404,9 @@
           </Events>
         </Component>
         <Container class="javax.swing.JPanel" name="foodPanel">
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new simple_pos.RoundedPanel(&#xa;    new java.awt.Color(0x122018),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
+          </AuxValues>
 
           <Layout>
             <DimensionLayout dim="0">
