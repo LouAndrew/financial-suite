@@ -106,7 +106,6 @@ public final class login extends javax.swing.JFrame {
         PasswordFeild.setFont(new java.awt.Font("JetBrains Mono ExtraBold", 0, 13)); // NOI18N
         PasswordFeild.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         PasswordFeild.setBorder(null);
-        PasswordFeild.addActionListener(this::PasswordFeildActionPerformed);
 
         SubmitButton.setFont(SubmitButton.getFont().deriveFont(SubmitButton.getFont().getStyle() | java.awt.Font.BOLD, SubmitButton.getFont().getSize()+7));
         SubmitButton.setText("Sign in");
@@ -275,10 +274,6 @@ public final class login extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void PasswordFeildActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordFeildActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_PasswordFeildActionPerformed
 
     private void SubmitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SubmitButtonActionPerformed
         String fullName = UsernameFeild.getText().trim();  // now full name not username
