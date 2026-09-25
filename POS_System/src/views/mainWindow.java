@@ -1,6 +1,7 @@
 
 package views;
 
+import java.awt.Color;
 import simple_pos.RoundedImageIcon;
 import java.awt.Toolkit;
 import java.awt.print.PrinterException;
@@ -31,6 +32,7 @@ public class mainWindow extends javax.swing.JFrame {
         generateButtons();
         orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
+        payField.setText("0");
     }
 
  public void addtable(int id, String name, int qty, double price) {
@@ -547,6 +549,7 @@ public class mainWindow extends javax.swing.JFrame {
     
                 JButton button = new JButton("0", icon);
                 button.setFont(button.getFont().deriveFont(60f));   
+                button.setForeground(new Color(0x3FDB82));
                 button.setHorizontalTextPosition(SwingConstants.CENTER);
                 button.setVerticalTextPosition(SwingConstants.CENTER);
                 button.setBounds(xPos,yPos,buttonHeight,buttonWidth);//x,y,height,width
