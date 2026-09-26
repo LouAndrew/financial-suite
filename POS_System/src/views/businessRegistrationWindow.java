@@ -208,8 +208,8 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_businessAddressFieldActionPerformed
 
     private void registerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerButtonActionPerformed
-        openRegisterWindow or = new openRegisterWindow();
-        or.setVisible(true);
+        uploadsWindow ow = new uploadsWindow();
+        ow.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_registerButtonActionPerformed
 
