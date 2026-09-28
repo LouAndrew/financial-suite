@@ -510,7 +510,6 @@ public class mainDash extends javax.swing.JFrame {
         hideButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1300, 700));
         setSize(new java.awt.Dimension(1300, 700));
 
         layeredPane.setForeground(new java.awt.Color(0, 0, 0));
