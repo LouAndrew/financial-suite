@@ -4,6 +4,8 @@
  */
 package shop_pos;
 
+import views.mainWindow;
+
 /**
  *
  * @author louis
@@ -14,7 +16,8 @@ public class Shop_POS {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        mainWindow mw = new mainWindow();
+        mw.setVisible(true);
     }
     
 }
