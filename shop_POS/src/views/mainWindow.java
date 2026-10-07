@@ -83,10 +83,7 @@ public class mainWindow extends javax.swing.JFrame {
 
         cartTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
                 "#", "Item", "Qty", "Price", "Total"
@@ -363,13 +360,13 @@ public class mainWindow extends javax.swing.JFrame {
 
         endShiftButton.setText("End shift");
 
-        jButton13.setText("jButton13");
+        jButton13.setText("Change qty");
 
-        jButton14.setText("jButton14");
+        jButton14.setText("Discount");
 
-        jButton15.setText("jButton15");
+        jButton15.setText("Void line");
 
-        jButton16.setText("jButton16");
+        jButton16.setText("Hold sale");
 
         javax.swing.GroupLayout baseLayout = new javax.swing.GroupLayout(base);
         base.setLayout(baseLayout);
