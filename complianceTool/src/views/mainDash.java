@@ -188,10 +188,10 @@ public class mainDash extends javax.swing.JFrame {
             if (rs.next()) {
                 // Update your 4 stat card labels
                 // replace these with your actual label variable names
-                jLabel2.setText(formatUGX(rs.getBigDecimal("output_vat")));
+                outpVatValue.setText(formatUGX(rs.getBigDecimal("output_vat")));
                 jLabel4.setText(formatUGX(rs.getBigDecimal("taxable_sales")));
-                jLabel6.setText(formatUGX(rs.getBigDecimal("zero_rated")));
-                jLabel8.setText(formatUGX(rs.getBigDecimal("exempt")));
+                taxableSalesValue.setText(formatUGX(rs.getBigDecimal("zero_rated")));
+                exemptValue.setText(formatUGX(rs.getBigDecimal("exempt")));
             }
 
         } catch (Exception e) {
@@ -440,14 +440,14 @@ public class mainDash extends javax.swing.JFrame {
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        outpVatLabel = new javax.swing.JLabel();
+        outpVatValue = new javax.swing.JLabel();
         vatPanelCard2 = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        jLabel3 = new javax.swing.JLabel();
+        taxableSalesLabel = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         vatPanelCard3 = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
@@ -455,18 +455,18 @@ public class mainDash extends javax.swing.JFrame {
             50, 1
         );
         jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
+        taxableSalesValue = new javax.swing.JLabel();
         vatPanelCard4 = new compliancetool.RoundedPanel(
             new java.awt.Color(0x1A2420),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        exemptLabel = new javax.swing.JLabel();
+        exemptValue = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jLabel9 = new javax.swing.JLabel();
+        vatReportsTable = new javax.swing.JTable();
+        exportPDFButton = new javax.swing.JButton();
+        vatReturnSummaryheading = new javax.swing.JLabel();
         submitQueuePanel = new javax.swing.JPanel();
         tableTitle3 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
@@ -483,7 +483,7 @@ public class mainDash extends javax.swing.JFrame {
         certificateField = new javax.swing.JTextField();
         invoicePrefixField = new javax.swing.JTextField();
         saveButton = new javax.swing.JButton();
-        jPanel7 = new compliancetool.RoundedPanel(
+        mainButtonPanel = new compliancetool.RoundedPanel(
             new java.awt.Color(0x0A140E),
             new java.awt.Color(0x2A3A32),
             50, 1
@@ -492,7 +492,7 @@ public class mainDash extends javax.swing.JFrame {
         dashBoardButton = new javax.swing.JButton();
         invoiceButton = new javax.swing.JButton();
         newInvoiceButton = new javax.swing.JButton();
-        jPanel8 = new compliancetool.RoundedPanel(
+        dataButtonPanel = new compliancetool.RoundedPanel(
             new java.awt.Color(0x0A140E),
             new java.awt.Color(0x2A3A32),
             50, 1
@@ -500,7 +500,7 @@ public class mainDash extends javax.swing.JFrame {
         customersButton = new javax.swing.JButton();
         productsButton = new javax.swing.JButton();
         dataLabel = new javax.swing.JLabel();
-        jPanel13 = new compliancetool.RoundedPanel(
+        reportsButtonPanel = new compliancetool.RoundedPanel(
             new java.awt.Color(0x0A140E),
             new java.awt.Color(0x2A3A32),
             50, 1
@@ -1368,7 +1368,7 @@ public class mainDash extends javax.swing.JFrame {
         addProductButton3.setText("+ Add Product");
         addProductButton3.addActionListener(this::addProductButton3ActionPerformed);
 
-        productsTable.setFont(new java.awt.Font("Inter", 1, 10)); // NOI18N
+        productsTable.setFont(productsTable.getFont().deriveFont(productsTable.getFont().getStyle() | java.awt.Font.BOLD, productsTable.getFont().getSize()-3));
         productsTable.setForeground(new java.awt.Color(51, 51, 51));
         productsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1417,11 +1417,11 @@ public class mainDash extends javax.swing.JFrame {
                 .addComponent(scrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 539, Short.MAX_VALUE))
         );
 
-        jLabel1.setFont(jLabel1.getFont().deriveFont(jLabel1.getFont().getStyle() | java.awt.Font.BOLD, jLabel1.getFont().getSize()+7));
-        jLabel1.setText("Output VAT");
+        outpVatLabel.setFont(outpVatLabel.getFont().deriveFont(outpVatLabel.getFont().getStyle() | java.awt.Font.BOLD, outpVatLabel.getFont().getSize()+7));
+        outpVatLabel.setText("Output VAT");
 
-        jLabel2.setFont(jLabel2.getFont().deriveFont(jLabel2.getFont().getStyle() | java.awt.Font.BOLD, jLabel2.getFont().getSize()+27));
-        jLabel2.setText("00");
+        outpVatValue.setFont(outpVatValue.getFont().deriveFont(outpVatValue.getFont().getStyle() | java.awt.Font.BOLD, outpVatValue.getFont().getSize()+27));
+        outpVatValue.setText("00");
 
         javax.swing.GroupLayout vatPanelCard1Layout = new javax.swing.GroupLayout(vatPanelCard1);
         vatPanelCard1.setLayout(vatPanelCard1Layout);
@@ -1431,24 +1431,24 @@ public class mainDash extends javax.swing.JFrame {
                 .addContainerGap(29, Short.MAX_VALUE)
                 .addGroup(vatPanelCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, vatPanelCard1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
+                        .addComponent(outpVatLabel)
                         .addGap(27, 27, 27))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, vatPanelCard1Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
+                        .addComponent(outpVatValue)
                         .addGap(59, 59, 59))))
         );
         vatPanelCard1Layout.setVerticalGroup(
             vatPanelCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(vatPanelCard1Layout.createSequentialGroup()
                 .addContainerGap(20, Short.MAX_VALUE)
-                .addComponent(jLabel1)
+                .addComponent(outpVatLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(outpVatValue, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(35, 35, 35))
         );
 
-        jLabel3.setFont(jLabel3.getFont().deriveFont(jLabel3.getFont().getStyle() | java.awt.Font.BOLD, jLabel3.getFont().getSize()+7));
-        jLabel3.setText("Taxable sales");
+        taxableSalesLabel.setFont(taxableSalesLabel.getFont().deriveFont(taxableSalesLabel.getFont().getStyle() | java.awt.Font.BOLD, taxableSalesLabel.getFont().getSize()+7));
+        taxableSalesLabel.setText("Taxable sales");
 
         jLabel4.setFont(jLabel4.getFont().deriveFont(jLabel4.getFont().getStyle() | java.awt.Font.BOLD, jLabel4.getFont().getSize()+27));
         jLabel4.setText("00");
@@ -1464,14 +1464,14 @@ public class mainDash extends javax.swing.JFrame {
                         .addComponent(jLabel4))
                     .addGroup(vatPanelCard2Layout.createSequentialGroup()
                         .addGap(22, 22, 22)
-                        .addComponent(jLabel3)))
+                        .addComponent(taxableSalesLabel)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         vatPanelCard2Layout.setVerticalGroup(
             vatPanelCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(vatPanelCard2Layout.createSequentialGroup()
                 .addContainerGap(17, Short.MAX_VALUE)
-                .addComponent(jLabel3)
+                .addComponent(taxableSalesLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(37, 37, 37))
@@ -1480,8 +1480,8 @@ public class mainDash extends javax.swing.JFrame {
         jLabel5.setFont(jLabel5.getFont().deriveFont(jLabel5.getFont().getStyle() | java.awt.Font.BOLD, jLabel5.getFont().getSize()+7));
         jLabel5.setText("Zero-rated");
 
-        jLabel6.setFont(jLabel6.getFont().deriveFont(jLabel6.getFont().getStyle() | java.awt.Font.BOLD, jLabel6.getFont().getSize()+27));
-        jLabel6.setText("00");
+        taxableSalesValue.setFont(taxableSalesValue.getFont().deriveFont(taxableSalesValue.getFont().getStyle() | java.awt.Font.BOLD, taxableSalesValue.getFont().getSize()+27));
+        taxableSalesValue.setText("00");
 
         javax.swing.GroupLayout vatPanelCard3Layout = new javax.swing.GroupLayout(vatPanelCard3);
         vatPanelCard3.setLayout(vatPanelCard3Layout);
@@ -1494,7 +1494,7 @@ public class mainDash extends javax.swing.JFrame {
                         .addComponent(jLabel5))
                     .addGroup(vatPanelCard3Layout.createSequentialGroup()
                         .addGap(53, 53, 53)
-                        .addComponent(jLabel6)))
+                        .addComponent(taxableSalesValue)))
                 .addContainerGap(36, Short.MAX_VALUE))
         );
         vatPanelCard3Layout.setVerticalGroup(
@@ -1503,15 +1503,15 @@ public class mainDash extends javax.swing.JFrame {
                 .addContainerGap(18, Short.MAX_VALUE)
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(taxableSalesValue, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(36, 36, 36))
         );
 
-        jLabel7.setFont(jLabel7.getFont().deriveFont(jLabel7.getFont().getStyle() | java.awt.Font.BOLD, jLabel7.getFont().getSize()+7));
-        jLabel7.setText("Exempt");
+        exemptLabel.setFont(exemptLabel.getFont().deriveFont(exemptLabel.getFont().getStyle() | java.awt.Font.BOLD, exemptLabel.getFont().getSize()+7));
+        exemptLabel.setText("Exempt");
 
-        jLabel8.setFont(jLabel8.getFont().deriveFont(jLabel8.getFont().getStyle() | java.awt.Font.BOLD, jLabel8.getFont().getSize()+27));
-        jLabel8.setText("00");
+        exemptValue.setFont(exemptValue.getFont().deriveFont(exemptValue.getFont().getStyle() | java.awt.Font.BOLD, exemptValue.getFont().getSize()+27));
+        exemptValue.setText("00");
 
         javax.swing.GroupLayout vatPanelCard4Layout = new javax.swing.GroupLayout(vatPanelCard4);
         vatPanelCard4.setLayout(vatPanelCard4Layout);
@@ -1520,23 +1520,23 @@ public class mainDash extends javax.swing.JFrame {
             .addGroup(vatPanelCard4Layout.createSequentialGroup()
                 .addGap(44, 44, 44)
                 .addGroup(vatPanelCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel8))
+                    .addComponent(exemptLabel)
+                    .addComponent(exemptValue))
                 .addContainerGap(52, Short.MAX_VALUE))
         );
         vatPanelCard4Layout.setVerticalGroup(
             vatPanelCard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(vatPanelCard4Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
-                .addComponent(jLabel7)
+                .addComponent(exemptLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(exemptValue, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(36, Short.MAX_VALUE))
         );
 
-        jTable1.setFont(jTable1.getFont());
-        jTable1.setForeground(new java.awt.Color(51, 51, 51));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        vatReportsTable.setFont(vatReportsTable.getFont());
+        vatReportsTable.setForeground(new java.awt.Color(51, 51, 51));
+        vatReportsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -1552,14 +1552,14 @@ public class mainDash extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        jScrollPane2.setViewportView(jTable1);
+        jScrollPane2.setViewportView(vatReportsTable);
 
-        jButton1.setFont(jButton1.getFont());
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Export as PDF");
+        exportPDFButton.setFont(exportPDFButton.getFont());
+        exportPDFButton.setForeground(new java.awt.Color(255, 255, 255));
+        exportPDFButton.setText("Export as PDF");
 
-        jLabel9.setFont(jLabel9.getFont().deriveFont(jLabel9.getFont().getStyle() | java.awt.Font.BOLD, jLabel9.getFont().getSize()+5));
-        jLabel9.setText("VAT return summary - March 2026");
+        vatReturnSummaryheading.setFont(vatReturnSummaryheading.getFont().deriveFont(vatReturnSummaryheading.getFont().getStyle() | java.awt.Font.BOLD, vatReturnSummaryheading.getFont().getSize()+5));
+        vatReturnSummaryheading.setText("VAT return summary - March 2026");
 
         javax.swing.GroupLayout VATreportsPanelLayout = new javax.swing.GroupLayout(VATreportsPanel);
         VATreportsPanel.setLayout(VATreportsPanelLayout);
@@ -1581,9 +1581,9 @@ public class mainDash extends javax.swing.JFrame {
                 .addContainerGap())
             .addGroup(VATreportsPanelLayout.createSequentialGroup()
                 .addGap(45, 45, 45)
-                .addComponent(jLabel9)
+                .addComponent(vatReturnSummaryheading)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton1)
+                .addComponent(exportPDFButton)
                 .addGap(15, 15, 15))
         );
         VATreportsPanelLayout.setVerticalGroup(
@@ -1597,8 +1597,8 @@ public class mainDash extends javax.swing.JFrame {
                     .addComponent(vatPanelCard2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(VATreportsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
-                    .addComponent(jLabel9))
+                    .addComponent(exportPDFButton, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
+                    .addComponent(vatReturnSummaryheading))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 466, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -1607,6 +1607,7 @@ public class mainDash extends javax.swing.JFrame {
         tableTitle3.setFont(new java.awt.Font("URW Bookman", 1, 25)); // NOI18N
         tableTitle3.setText("URA submission queue");
 
+        queueTable.setFont(queueTable.getFont());
         queueTable.setForeground(new java.awt.Color(51, 51, 51));
         queueTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1873,25 +1874,25 @@ public class mainDash extends javax.swing.JFrame {
         newInvoiceButton.setText("New invoice");
         newInvoiceButton.addActionListener(this::newInvoiceButtonActionPerformed);
 
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
+        javax.swing.GroupLayout mainButtonPanelLayout = new javax.swing.GroupLayout(mainButtonPanel);
+        mainButtonPanel.setLayout(mainButtonPanelLayout);
+        mainButtonPanelLayout.setHorizontalGroup(
+            mainButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainButtonPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(mainButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(newInvoiceButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 182, Short.MAX_VALUE)
                     .addComponent(dashBoardButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(invoiceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
-            .addGroup(jPanel7Layout.createSequentialGroup()
+            .addGroup(mainButtonPanelLayout.createSequentialGroup()
                 .addGap(77, 77, 77)
                 .addComponent(mainLabel)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
+        mainButtonPanelLayout.setVerticalGroup(
+            mainButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainButtonPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(mainLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1916,24 +1917,24 @@ public class mainDash extends javax.swing.JFrame {
         dataLabel.setFont(dataLabel.getFont().deriveFont(dataLabel.getFont().getStyle() | java.awt.Font.BOLD, dataLabel.getFont().getSize()+2));
         dataLabel.setText("Data");
 
-        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
-        jPanel8.setLayout(jPanel8Layout);
-        jPanel8Layout.setHorizontalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
+        javax.swing.GroupLayout dataButtonPanelLayout = new javax.swing.GroupLayout(dataButtonPanel);
+        dataButtonPanel.setLayout(dataButtonPanelLayout);
+        dataButtonPanelLayout.setHorizontalGroup(
+            dataButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dataButtonPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(dataButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(customersButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(productsButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
-            .addGroup(jPanel8Layout.createSequentialGroup()
+            .addGroup(dataButtonPanelLayout.createSequentialGroup()
                 .addGap(76, 76, 76)
                 .addComponent(dataLabel)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel8Layout.setVerticalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
+        dataButtonPanelLayout.setVerticalGroup(
+            dataButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dataButtonPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(dataLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1956,25 +1957,25 @@ public class mainDash extends javax.swing.JFrame {
         reportsLabel.setFont(reportsLabel.getFont().deriveFont(reportsLabel.getFont().getStyle() | java.awt.Font.BOLD, reportsLabel.getFont().getSize()+2));
         reportsLabel.setText("Reports");
 
-        javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
-        jPanel13.setLayout(jPanel13Layout);
-        jPanel13Layout.setHorizontalGroup(
-            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel13Layout.createSequentialGroup()
+        javax.swing.GroupLayout reportsButtonPanelLayout = new javax.swing.GroupLayout(reportsButtonPanel);
+        reportsButtonPanel.setLayout(reportsButtonPanelLayout);
+        reportsButtonPanelLayout.setHorizontalGroup(
+            reportsButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(reportsButtonPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel13Layout.createSequentialGroup()
-                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(reportsButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, reportsButtonPanelLayout.createSequentialGroup()
+                        .addGroup(reportsButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(VATbutton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(submitButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap())
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel13Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, reportsButtonPanelLayout.createSequentialGroup()
                         .addComponent(reportsLabel)
                         .addGap(71, 71, 71))))
         );
-        jPanel13Layout.setVerticalGroup(
-            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel13Layout.createSequentialGroup()
+        reportsButtonPanelLayout.setVerticalGroup(
+            reportsButtonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(reportsButtonPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(reportsLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -2000,9 +2001,9 @@ public class mainDash extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel8, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(reportsButtonPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(dataButtonPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(mainButtonPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(settingsButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(logoutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(1076, Short.MAX_VALUE))
@@ -2016,11 +2017,11 @@ public class mainDash extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addGap(0, 87, Short.MAX_VALUE)
-                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(mainButtonPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(dataButtonPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(reportsButtonPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(settingsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -2488,7 +2489,7 @@ public class mainDash extends javax.swing.JFrame {
  
     /** jTable1 (VAT return summary) columns: Period, Taxable sales, Output VAT, Status */
     private void addVATReportRow(String period, String taxableSales, String outputVAT, String status) {
-       insertRow(jTable1, period, taxableSales, outputVAT, status);
+       insertRow(vatReportsTable, period, taxableSales, outputVAT, status);
     }
  
     /** queueTable (URA submission queue) columns: Invoice#, Customer, Last attempt, Retries, Error, Action */
@@ -2998,11 +2999,15 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JPanel dashBoard;
     private javax.swing.JButton dashBoardButton;
     private javax.swing.JPanel dashboardPanel;
+    private javax.swing.JPanel dataButtonPanel;
     private javax.swing.JLabel dataLabel;
     private javax.swing.JButton draftButton;
     private javax.swing.JComboBox<String> dueDateBox;
     private javax.swing.JLabel dueDateLabel;
+    private javax.swing.JLabel exemptLabel;
+    private javax.swing.JLabel exemptValue;
     private javax.swing.JButton exportButton;
+    private javax.swing.JButton exportPDFButton;
     private javax.swing.JLabel grandTotalLabel;
     private javax.swing.JLabel grandTotalValue;
     private javax.swing.JPanel graphView;
@@ -3015,40 +3020,29 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JLabel invoicePrefixLabel;
     private javax.swing.JTable invoiceTable;
     private javax.swing.JTable invoiceTable2;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
-    private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel16;
     private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JSeparator jSeparator5;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLayeredPane layeredPane;
     private javax.swing.JButton logoutButton;
+    private javax.swing.JPanel mainButtonPanel;
     private javax.swing.JLabel mainLabel;
     private javax.swing.JLabel month1;
     private javax.swing.JLabel month2;
@@ -3060,6 +3054,8 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JButton newInvoice;
     private javax.swing.JButton newInvoiceButton;
     private javax.swing.JPanel newInvoicePanel;
+    private javax.swing.JLabel outpVatLabel;
+    private javax.swing.JLabel outpVatValue;
     private javax.swing.JComboBox<String> paymentTermsBox;
     private javax.swing.JLabel paymentTermsLabel;
     private javax.swing.JLabel pendingLabel;
@@ -3069,6 +3065,7 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JTable queueTable;
     private javax.swing.JLabel rateLabel;
     private javax.swing.JLabel rateLabel2;
+    private javax.swing.JPanel reportsButtonPanel;
     private javax.swing.JLabel reportsLabel;
     private javax.swing.JButton retryButton;
     private javax.swing.JButton saveButton;
@@ -3093,11 +3090,15 @@ public class mainDash extends javax.swing.JFrame {
     private javax.swing.JLabel tableHeadingLabel;
     private javax.swing.JLabel tableTitle;
     private javax.swing.JLabel tableTitle3;
+    private javax.swing.JLabel taxableSalesLabel;
+    private javax.swing.JLabel taxableSalesValue;
     private javax.swing.JLabel timeLabel;
     private javax.swing.JPanel vatPanelCard1;
     private javax.swing.JPanel vatPanelCard2;
     private javax.swing.JPanel vatPanelCard3;
     private javax.swing.JPanel vatPanelCard4;
+    private javax.swing.JTable vatReportsTable;
+    private javax.swing.JLabel vatReturnSummaryheading;
     private javax.swing.JPanel view6;
     private javax.swing.JLabel warningLabel;
     // End of variables declaration//GEN-END:variables
