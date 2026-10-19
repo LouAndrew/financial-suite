@@ -23,6 +23,12 @@ import javax.swing.table.DefaultTableModel;
 public class mainWindow extends javax.swing.JFrame {
 
     String cashierUserName;
+    String establishMentname = "Awesome market";
+    String country = "Uganda";
+    String phoneNumber = "+256 781188934";
+    String road = "Kampala road";
+    String address = "1234";
+    String city = "Kampala";
     public mainWindow() {        
         setUndecorated(true);
         //setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -112,10 +118,10 @@ public class mainWindow extends javax.swing.JFrame {
         
         try {
             
-            recieptPanel.setText("                         Dapp Code FKD \n");
-            recieptPanel.setText(recieptPanel.getText() + "                         589/ King Road, \n");
-            recieptPanel.setText(recieptPanel.getText() + "                         Colombo, Sri lanka, \n");
-            recieptPanel.setText(recieptPanel.getText() + "                         +9411 123456789, \n");
+            recieptPanel.setText("                         "+establishMentname+" \n");
+            recieptPanel.setText(recieptPanel.getText() + "                        "+address+"/ "+road+", \n");
+            recieptPanel.setText(recieptPanel.getText() + "                         "+city+", "+country+", \n");
+            recieptPanel.setText(recieptPanel.getText() + "                         "+phoneNumber+", \n");
             recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------------\n");
             recieptPanel.setText(recieptPanel.getText() + "  Item \t\tQty \tPrice" +"\n");
             recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------------\n");
@@ -151,7 +157,7 @@ public class mainWindow extends javax.swing.JFrame {
             
             
         }
-    }
+    } 
    public void pay(){
    // pat btn action
 
@@ -557,11 +563,12 @@ public class mainWindow extends javax.swing.JFrame {
         float panelWidth = foodPanel.getWidth();
         
         String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
-        int nums = 1;
+        String[] menuImages = {"/pic/i1.jpg","/pic/i2.jpg","/pic/i3.jpg","/pic/i4.jpg","/pic/i5.jpg","/pic/i6.jpg","/pic/i7.jpg","/pic/i8.jpg","/pic/i9.jpg","/pic/i10.jpg","/pic/i11.jpg","/pic/i12.jpg","/pic/i13.jpg"};
+        int nums = 0;
         for (int i = 1;i<=(int)(panelHieght/150);i++){
             for(int j = 0;j<(int)(panelWidth/150);j++){
                 final int itemNumber = nums;
-                ImageIcon rawIcon = new ImageIcon(getClass().getResource("/pic/1.jpg"));
+                ImageIcon rawIcon = new ImageIcon(getClass().getResource(menuImages[nums]));
                 RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), buttonWidth-2, buttonHeight-2, 50); // 24 = corner radius, tweak to match your button curve
     
                 JButton button = new JButton("0", icon);
