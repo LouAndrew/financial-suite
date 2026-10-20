@@ -4,7 +4,9 @@
  */
 package views;
 
+import java.awt.Color;
 import javax.swing.JFrame;
+import shop_pos.RoundedBorder;
 
 /**
  *
@@ -18,6 +20,10 @@ public class mainWindow extends javax.swing.JFrame {
     public mainWindow() {
         setUndecorated(true);
         initComponents();
+        onlineStatusPanel.setBorder(onlinePanelBorder);
+        EfrisStatusPanel.setBorder(EFRISPanelBorder);
+        checkOnline();
+        checkEfrisConnected();
     }
 
     /**
@@ -274,6 +280,7 @@ public class mainWindow extends javax.swing.JFrame {
         tellerNameLabel.setText("Teller:");
 
         EfrisStatusLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        EfrisStatusLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         EfrisStatusLabel.setText("EFRIS synced");
 
         javax.swing.GroupLayout EfrisStatusPanelLayout = new javax.swing.GroupLayout(EfrisStatusPanel);
@@ -281,19 +288,17 @@ public class mainWindow extends javax.swing.JFrame {
         EfrisStatusPanelLayout.setHorizontalGroup(
             EfrisStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(EfrisStatusPanelLayout.createSequentialGroup()
-                .addGap(29, 29, 29)
-                .addComponent(EfrisStatusLabel)
-                .addContainerGap(54, Short.MAX_VALUE))
+                .addContainerGap()
+                .addComponent(EfrisStatusLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
+                .addContainerGap())
         );
         EfrisStatusPanelLayout.setVerticalGroup(
             EfrisStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, EfrisStatusPanelLayout.createSequentialGroup()
-                .addContainerGap(8, Short.MAX_VALUE)
-                .addComponent(EfrisStatusLabel)
-                .addContainerGap())
+            .addComponent(EfrisStatusLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         onlineStatusLabel.setFont(new java.awt.Font("Inter", 0, 14)); // NOI18N
+        onlineStatusLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         onlineStatusLabel.setText("Online");
 
         javax.swing.GroupLayout onlineStatusPanelLayout = new javax.swing.GroupLayout(onlineStatusPanel);
@@ -302,14 +307,12 @@ public class mainWindow extends javax.swing.JFrame {
             onlineStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(onlineStatusPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(onlineStatusLabel)
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addComponent(onlineStatusLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)
+                .addContainerGap())
         );
         onlineStatusPanelLayout.setVerticalGroup(
             onlineStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, onlineStatusPanelLayout.createSequentialGroup()
-                .addGap(0, 7, Short.MAX_VALUE)
-                .addComponent(onlineStatusLabel))
+            .addComponent(onlineStatusLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -336,7 +339,7 @@ public class mainWindow extends javax.swing.JFrame {
                     .addComponent(shopNameLabel)
                     .addComponent(tillNumLabel)
                     .addComponent(tellerNameLabel))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(11, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -473,9 +476,40 @@ public class mainWindow extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cashDrawerButtonActionPerformed
 
+    private final RoundedBorder onlinePanelBorder = new RoundedBorder(
+                new Color(0x0A140E),   // fill colour
+                new Color(0x2E3A22),   // border colour 
+                12, 1                  // radius, thickness
+        );
+    
+    private final RoundedBorder EFRISPanelBorder = new RoundedBorder(
+                new Color(0x0A140E),   // fill colour
+                new Color(0x2E3A22),   // border colour 
+                12, 1                  // radius, thickness
+        );
     /**
      * @param args the command line arguments
      */
+    
+    private void checkOnline(){
+        if (false) {
+            onlineStatusLabel.setText("Online");
+            onlinePanelBorder.setBorderColor(new java.awt.Color(0x4DC98A));
+        } else {
+            onlineStatusLabel.setText("Offline");
+            onlinePanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+        }
+    }
+    
+    private void checkEfrisConnected(){
+        if (true) {
+            EfrisStatusLabel.setText("EFRIS synced");
+            EFRISPanelBorder.setBorderColor(new java.awt.Color(0x4DC98A));
+        } else {
+            EfrisStatusLabel.setText("EFRIS pending");
+            EFRISPanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel EfrisStatusLabel;
