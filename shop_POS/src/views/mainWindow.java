@@ -5,6 +5,8 @@
 package views;
 
 import java.awt.Color;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
 import shop_pos.RoundedBorder;
 
@@ -20,6 +22,8 @@ public class mainWindow extends javax.swing.JFrame {
     public mainWindow() {
         setUndecorated(true);
         initComponents();
+        onlineStatusPanel.setOpaque(false);
+        EfrisStatusPanel.setOpaque(false);
         onlineStatusPanel.setBorder(onlinePanelBorder);
         EfrisStatusPanel.setBorder(EFRISPanelBorder);
         isOnInternet();
@@ -217,13 +221,13 @@ public class mainWindow extends javax.swing.JFrame {
         subtotalLabel.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         subtotalLabel.setText("0");
 
-        vatTitle.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        vatTitle.setFont(new java.awt.Font("Inter", 1, 15)); // NOI18N
         vatTitle.setText("VAT(18%)");
 
-        discountTitle.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        discountTitle.setFont(new java.awt.Font("Inter", 1, 15)); // NOI18N
         discountTitle.setText("Discount");
 
-        subTotalTitle.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        subTotalTitle.setFont(new java.awt.Font("Inter", 1, 15)); // NOI18N
         subTotalTitle.setText("Sub total");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -271,17 +275,16 @@ public class mainWindow extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(chargeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(cashPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(cardPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(splitPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(mobileMoneyPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(chargeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cashPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cardPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(splitPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mobileMoneyPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(16, 16, 16))
         );
@@ -321,13 +324,13 @@ public class mainWindow extends javax.swing.JFrame {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(24, 24, 24)
                 .addComponent(shopNameLabel)
-                .addGap(92, 92, 92)
+                .addGap(148, 148, 148)
                 .addComponent(tillNumLabel)
-                .addGap(112, 112, 112)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 199, Short.MAX_VALUE)
                 .addComponent(tellerNameLabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(140, 140, 140))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -341,25 +344,34 @@ public class mainWindow extends javax.swing.JFrame {
         );
 
         helpButton.setText("Help");
+        helpButton.addActionListener(this::helpButtonActionPerformed);
 
         priceCheckButton.setText("Price check");
+        priceCheckButton.addActionListener(this::priceCheckButtonActionPerformed);
 
         recallSaleButton.setText("Recall sale");
+        recallSaleButton.addActionListener(this::recallSaleButtonActionPerformed);
 
         returnsButton.setText("Returns");
+        returnsButton.addActionListener(this::returnsButtonActionPerformed);
 
         cashDrawerButton.setText("Cash drawer");
         cashDrawerButton.addActionListener(this::cashDrawerButtonActionPerformed);
 
         endShiftButton.setText("End shift");
+        endShiftButton.addActionListener(this::endShiftButtonActionPerformed);
 
         changeQtyButton.setText("Change qty");
+        changeQtyButton.addActionListener(this::changeQtyButtonActionPerformed);
 
         discountButton.setText("Discount");
+        discountButton.addActionListener(this::discountButtonActionPerformed);
 
         voidLineButton.setText("Void line");
+        voidLineButton.addActionListener(this::voidLineButtonActionPerformed);
 
         holdSaleButton.setText("Hold sale");
+        holdSaleButton.addActionListener(this::holdSaleButtonActionPerformed);
 
         EfrisStatusLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
         EfrisStatusLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -381,7 +393,7 @@ public class mainWindow extends javax.swing.JFrame {
 
         onlineStatusLabel.setFont(new java.awt.Font("Inter", 0, 14)); // NOI18N
         onlineStatusLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        onlineStatusLabel.setText("Online");
+        onlineStatusLabel.setText("...");
 
         javax.swing.GroupLayout onlineStatusPanelLayout = new javax.swing.GroupLayout(onlineStatusPanel);
         onlineStatusPanel.setLayout(onlineStatusPanelLayout);
@@ -402,30 +414,34 @@ public class mainWindow extends javax.swing.JFrame {
         baseLayout.setHorizontalGroup(
             baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(baseLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 910, Short.MAX_VALUE)
+                .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(baseLayout.createSequentialGroup()
-                        .addComponent(helpButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(priceCheckButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(recallSaleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(returnsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(cashDrawerButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(endShiftButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap()
+                        .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 910, Short.MAX_VALUE)
+                            .addGroup(baseLayout.createSequentialGroup()
+                                .addComponent(helpButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(priceCheckButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(recallSaleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(returnsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cashDrawerButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(endShiftButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(baseLayout.createSequentialGroup()
+                                .addComponent(changeQtyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(discountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(voidLineButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(holdSaleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(baseLayout.createSequentialGroup()
-                        .addComponent(changeQtyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(discountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(voidLineButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(holdSaleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(102, 102, 102)
+                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -445,13 +461,13 @@ public class mainWindow extends javax.swing.JFrame {
             .addGroup(baseLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addComponent(onlineStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(closeButton, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)
                             .addComponent(hideButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(baseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(baseLayout.createSequentialGroup()
@@ -508,6 +524,68 @@ public class mainWindow extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cashDrawerButtonActionPerformed
 
+    private void endShiftButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_endShiftButtonActionPerformed
+        closeRegisterWindow cw =  new closeRegisterWindow();
+        cw.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_endShiftButtonActionPerformed
+
+    private void returnsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_returnsButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_returnsButtonActionPerformed
+
+    private void voidLineButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voidLineButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_voidLineButtonActionPerformed
+
+    private void holdSaleButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_holdSaleButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_holdSaleButtonActionPerformed
+
+    private void recallSaleButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_recallSaleButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_recallSaleButtonActionPerformed
+
+    private void priceCheckButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_priceCheckButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_priceCheckButtonActionPerformed
+
+    private void helpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_helpButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_helpButtonActionPerformed
+
+    private void changeQtyButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_changeQtyButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_changeQtyButtonActionPerformed
+
+    private void discountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_discountButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_discountButtonActionPerformed
+
+    public void setTillNo(String tillNo){
+        tillNumLabel.setText("Till: "+tillNo);
+    }
+    public void setSuperMarketName(String superMarketName){
+        shopNameLabel.setText(superMarketName);
+    }
+    public void setTellerNameLabel(String tellerName){
+        tellerNameLabel.setText("Teller: "+tellerName);
+    }
+    public void setTotal(String total){
+        priceLabel.setText(total);
+    }
+    public void setItemNumTotal(String itemNum){
+        itemNumLabel.setText(itemNum+" items");
+    }
+    public void setVATRate(String vatRate){
+        vatLabel.setText(vatRate);
+    }
+    public void setDiscount(String discount){
+        discountLabel.setText(discount);
+    }
+    public void setSubTotal(String subtotal){
+        subtotalLabel.setText(subtotal);
+    }
     private final RoundedBorder onlinePanelBorder = new RoundedBorder(
                 new Color(0x0A140E),   // fill colour
                 new Color(0x2E3A22),   // border colour 
@@ -524,13 +602,47 @@ public class mainWindow extends javax.swing.JFrame {
      */
     
     private void isOnInternet(){
-        if (false) {
-            onlineStatusLabel.setText("Online");
-            onlinePanelBorder.setBorderColor(new java.awt.Color(0x4DC98A));
-        } else {
-            onlineStatusLabel.setText("Offline");
-            onlinePanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
-        }
+        new javax.swing.SwingWorker<Boolean, Void>() {
+
+            @Override
+            protected Boolean doInBackground() {
+                try {
+                    java.net.URL url = new java.net.URL("http://clients3.google.com/generate_204");
+                    java.net.HttpURLConnection conn =
+                        (java.net.HttpURLConnection) url.openConnection();
+                    conn.setConnectTimeout(3000);
+                    conn.setReadTimeout(3000);
+                    conn.setRequestMethod("GET");
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0");
+                    int responseCode = conn.getResponseCode();
+                    conn.disconnect();
+                    // Google returns 204 when connected
+                    // any response at all means internet is working
+                    return responseCode != -1;
+                } catch (IOException e) {
+                    System.out.println("Connection check failed: " + e.getMessage());
+                    return false;
+                }
+            }
+            @Override
+            protected void done() {
+                try {
+                    boolean connected = get();
+                    if (connected) {
+                        onlineStatusLabel.setText("Online");
+                        onlinePanelBorder.setBorderColor(new java.awt.Color(0x4DC98A));
+                    } else {
+                        onlineStatusLabel.setText("Offline");
+                        onlinePanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+                    }
+                    onlineStatusPanel.repaint();
+                } catch (InterruptedException | ExecutionException e) {
+                    onlineStatusLabel.setText("Offline");
+                    onlinePanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+                    onlineStatusPanel.repaint();
+                }
+            }
+        }.execute();
     }
     
     private void checkEfrisConnected(){

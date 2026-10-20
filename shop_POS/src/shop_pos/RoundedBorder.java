@@ -1,5 +1,5 @@
 // RoundedBorder.java
-package compliancetool;
+package shop_pos;
 
 import javax.swing.border.AbstractBorder;
 import java.awt.*;

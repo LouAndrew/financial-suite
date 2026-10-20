@@ -9,6 +9,9 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 /**
  *
  * @author louis
@@ -24,6 +27,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
         setLocation(400,50);
         initComponents();
         moveWindow(this);
+        setCurrentDateTime();
         
     }
 
@@ -202,6 +206,13 @@ public class openRegisterWindow extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
+    
+    private void setCurrentDateTime(){
+        LocalDateTime dateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String str = dateTime.format(formatter);
+        dateField.setText(str);
+    }
 
     private int x = 0;
     private int y = 0;

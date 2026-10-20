@@ -7,7 +7,7 @@ package shop_pos;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import javax.swing.UIManager;
-import views.mainWindow;
+import views.openRegisterWindow;
 
 /**
  *
@@ -45,7 +45,7 @@ public class Shop_POS {
            javax.swing.UIManager.put("defaultFont",shop_pos.AppFonts.regular(13f));
 
          java.awt.EventQueue.invokeLater(() -> {
-           mainWindow mw = new mainWindow();
+           openRegisterWindow mw = new openRegisterWindow();
            mw.setVisible(true);
         });
     }
