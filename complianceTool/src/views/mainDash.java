@@ -32,11 +32,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.DefaultCellEditor;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 //import org.jfree.chart.ChartFactory;
@@ -99,17 +101,28 @@ public class mainDash extends javax.swing.JFrame {
         // Tell Java this combobox holds CustomerItem objects not Strings
         customerIds  = new java.util.ArrayList<>();
         customerTINs = new java.util.ArrayList<>();
+        
         DefaultTableModel tb = (DefaultTableModel) customerTable.getModel();
+        customerTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
+        loadTableData("customer",tb);
+        customerTable.setDefaultEditor(Object.class, null);
         loadTableData("customer",tb);
         
         DefaultTableModel tr = (DefaultTableModel) productsTable.getModel();
+        productsTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
         loadTableData("product",tr);
+        productsTable.setDefaultEditor(Object.class, null);
         
         DefaultTableModel tp = (DefaultTableModel) invoiceTable.getModel();
+        invoiceTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
         loadTableData("invoice",tp);
+        invoiceTable.setDefaultEditor(Object.class, null);
         
         DefaultTableModel tl = (DefaultTableModel) queueTable.getModel();
+        queueTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
         loadTableData("submission_queue",tl);
+        queueTable.setDefaultEditor(Object.class, null);
+        
         
         loadVATStatCards(1,2026);
         loadCustomers();
@@ -1368,7 +1381,7 @@ public class mainDash extends javax.swing.JFrame {
         addProductButton3.setText("+ Add Product");
         addProductButton3.addActionListener(this::addProductButton3ActionPerformed);
 
-        productsTable.setFont(productsTable.getFont().deriveFont(productsTable.getFont().getStyle() | java.awt.Font.BOLD, productsTable.getFont().getSize()-3));
+        productsTable.setFont(productsTable.getFont().deriveFont(productsTable.getFont().getStyle() & ~java.awt.Font.BOLD, productsTable.getFont().getSize()-3));
         productsTable.setForeground(new java.awt.Color(51, 51, 51));
         productsTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {

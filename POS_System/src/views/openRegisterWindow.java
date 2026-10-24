@@ -212,6 +212,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         String str = dateTime.format(formatter);
         dateField.setText(str);
+        dateField.setEditable(false);
     }
 
     private int x = 0;
