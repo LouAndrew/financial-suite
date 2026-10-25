@@ -36,6 +36,8 @@ public class mainWindow extends javax.swing.JFrame {
         isOnInternet();
         checkEfrisConnected();
         addFakeData();
+        
+        getTotalCost();
     }
 
     /**
@@ -623,7 +625,8 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_changeQtyButtonActionPerformed
 
     private void discountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_discountButtonActionPerformed
-        // TODO add your handling code here:
+        managerApproval ma = new managerApproval();
+        ma.setVisible(true);
     }//GEN-LAST:event_discountButtonActionPerformed
 
     private void chargeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chargeButtonActionPerformed
@@ -669,10 +672,38 @@ public class mainWindow extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
+    private String addComma(String value){
+        StringBuilder sb = new StringBuilder();
+        int intCounts = 0;
+        sb.append(value);
+        for(int st = value.length();st > 0;st--){
+            if(value.charAt(st-1) >= '0' && value.charAt(st-1) <= '9'){
+                intCounts++;
+            }
+            if(st%3==0){
+                sb.insert(st-1,",");
+                intCounts = 0;
+            }
+        }
+        return String.valueOf(sb);
+    }
+    private int removeComma(String value){
+        value = value.replace(",", "");
+        return Integer.parseInt(value);
+    }
+    private void getTotalCost(){
+        DefaultTableModel model = (DefaultTableModel) cartTable.getModel();
+        int total = 0;
+        for (int rws = 0;rws<model.getRowCount();rws++){
+            int num = removeComma(String.valueOf(model.getValueAt(rws, 4)));
+            total += num;
+        }
+        priceLabel.setText(addComma(String.valueOf(total)));
+    }
     private void addFakeData(){
         DefaultTableModel model = (DefaultTableModel) cartTable.getModel();
         for (int i = 0;i<=5;i++){
-            Object[] row = {"312","dsva","232","sdvs","5000"};
+            Object[] row = {"312","dsva","232","sdvs",addComma("5000")};
             model.addRow(row);
         }
     }
