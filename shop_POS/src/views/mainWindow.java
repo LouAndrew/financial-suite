@@ -24,9 +24,11 @@ public class mainWindow extends javax.swing.JFrame {
     /**
      * Creates new form mainWindow
      */
-    public mainWindow() {
+    public mainWindow(String tellerName,String TillNo) {
         setUndecorated(true);
         initComponents();
+        this.setTellerNameLabel(tellerName);
+        this.setTillNo(TillNo);
         onlineStatusPanel.setOpaque(false);
         EfrisStatusPanel.setOpaque(false);
         onlineStatusPanel.setBorder(onlinePanelBorder);
@@ -462,8 +464,9 @@ public class mainWindow extends javax.swing.JFrame {
                         .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(hideButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(closeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(closeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(14, 14, 14)))
                 .addContainerGap())
         );
         baseLayout.setVerticalGroup(
@@ -598,7 +601,8 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_recallSaleButtonActionPerformed
 
     private void priceCheckButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_priceCheckButtonActionPerformed
-        // TODO add your handling code here:
+        priceCheckDialog pd = new priceCheckDialog();
+        pd.setVisible(true);
     }//GEN-LAST:event_priceCheckButtonActionPerformed
 
     private void helpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_helpButtonActionPerformed
@@ -668,7 +672,7 @@ public class mainWindow extends javax.swing.JFrame {
     private void addFakeData(){
         DefaultTableModel model = (DefaultTableModel) cartTable.getModel();
         for (int i = 0;i<=5;i++){
-            Object[] row = {"312","dsva","232","sdvs","sdf"};
+            Object[] row = {"312","dsva","232","sdvs","5000"};
             model.addRow(row);
         }
     }

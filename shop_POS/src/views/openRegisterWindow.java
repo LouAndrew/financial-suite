@@ -73,9 +73,9 @@ public class openRegisterWindow extends javax.swing.JFrame {
 
         dateField.addActionListener(this::dateFieldActionPerformed);
 
-        terminalComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        terminalComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4" }));
 
-        cashierComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cashierComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Bob", "Carly", "Elijah", "Philip", " " }));
         cashierComboBox.addActionListener(this::cashierComboBoxActionPerformed);
 
         label1.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
@@ -190,7 +190,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void openRegisterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_openRegisterButtonActionPerformed
-        mainWindow mw = new mainWindow();
+        mainWindow mw = new mainWindow(String.valueOf(cashierComboBox.getSelectedItem()),String.valueOf(terminalComboBox.getSelectedItem()));
         mw.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_openRegisterButtonActionPerformed
