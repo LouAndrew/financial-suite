@@ -6,9 +6,12 @@ package views;
 
 import java.awt.Color;
 import java.io.IOException;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
@@ -197,6 +200,7 @@ public class mainWindow extends javax.swing.JFrame {
         walkInLabel.setText("Walk-in");
 
         addLoyaltyButton.setText("Add loyalty");
+        addLoyaltyButton.addActionListener(this::addLoyaltyButtonActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -634,6 +638,11 @@ public class mainWindow extends javax.swing.JFrame {
         model.setRowCount(0);
     }//GEN-LAST:event_chargeButtonActionPerformed
 
+    private void addLoyaltyButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addLoyaltyButtonActionPerformed
+        addLoyaltyWindow al = new addLoyaltyWindow();
+        al.setVisible(true);
+    }//GEN-LAST:event_addLoyaltyButtonActionPerformed
+
     public void setTillNo(String tillNo){
         tillNumLabel.setText("Till: "+tillNo);
     }
@@ -673,19 +682,9 @@ public class mainWindow extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     private String addComma(String value){
-        StringBuilder sb = new StringBuilder();
-        int intCounts = 0;
-        sb.append(value);
-        for(int st = value.length();st > 0;st--){
-            if(value.charAt(st-1) >= '0' && value.charAt(st-1) <= '9'){
-                intCounts++;
-            }
-            if(st%3==0){
-                sb.insert(st-1,",");
-                intCounts = 0;
-            }
-        }
-        return String.valueOf(sb);
+        DecimalFormat df = new DecimalFormat("#,##0");
+        int n = Integer.parseInt(value);
+        return df.format(n);
     }
     private int removeComma(String value){
         value = value.replace(",", "");
@@ -702,8 +701,9 @@ public class mainWindow extends javax.swing.JFrame {
     }
     private void addFakeData(){
         DefaultTableModel model = (DefaultTableModel) cartTable.getModel();
+        DecimalFormat df = new DecimalFormat("#,##0");
         for (int i = 0;i<=5;i++){
-            Object[] row = {"312","dsva","232","sdvs",addComma("5000")};
+            Object[] row = {"312","dsva","232","sdvs",df.format(5000)};
             model.addRow(row);
         }
     }
