@@ -226,7 +226,7 @@ public class addLoyaltyWindow extends javax.swing.JFrame {
      * @param args the command line arguments
      */
 
-        private int x = 0;
+    private int x = 0;
     private int y = 0;
     private void moveWindow(JFrame fram){
 
