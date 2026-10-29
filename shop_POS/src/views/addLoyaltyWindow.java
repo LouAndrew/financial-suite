@@ -4,6 +4,9 @@
  */
 package views;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
 
 /**
@@ -19,8 +22,9 @@ public class addLoyaltyWindow extends javax.swing.JFrame {
      */
     public addLoyaltyWindow() {
         this.setUndecorated(true);
-        this.setLocation(400, 300);
+        this.setLocation(400, 200);
         initComponents();
+        moveWindow(this);
     }
 
     /**
@@ -66,11 +70,10 @@ public class addLoyaltyWindow extends javax.swing.JFrame {
 
         jButton1.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         jButton1.setText("Cancel");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         jButton2.setText("Attach to sale");
-
-        jTextField1.setText("jTextField1");
 
         jLabel2.setText("Scan the loyalty card or type the phone number, then press enter");
 
@@ -214,10 +217,33 @@ public class addLoyaltyWindow extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        this.setVisible(false);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
 
+        private int x = 0;
+    private int y = 0;
+    private void moveWindow(JFrame fram){
+
+        addMouseListener(new MouseAdapter(){
+            @Override
+            public void mousePressed(MouseEvent me){
+                x = me.getX();
+                y = me.getY();
+            }
+        });
+        addMouseMotionListener(new MouseMotionAdapter (){
+            @Override
+            public void mouseDragged(MouseEvent me){
+                fram.setLocation(me.getXOnScreen()-x,me.getYOnScreen()-y);
+            }
+        });
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton closeButton;
     private javax.swing.JButton hideButton;
