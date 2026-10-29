@@ -157,7 +157,7 @@ public class cashPaymentWindow extends javax.swing.JFrame {
                 .addGap(18, 18, 18))
         );
 
-        jLabel4.setFont(new java.awt.Font("Inter", 0, 26)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Inter", 1, 26)); // NOI18N
         jLabel4.setText("Cash payment");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

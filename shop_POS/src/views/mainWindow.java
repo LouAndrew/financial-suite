@@ -156,6 +156,7 @@ public class mainWindow extends javax.swing.JFrame {
 
         mobileMoneyPaymentButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         mobileMoneyPaymentButton.setText("Mobile money");
+        mobileMoneyPaymentButton.addActionListener(this::mobileMoneyPaymentButtonActionPerformed);
 
         cardPaymentButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         cardPaymentButton.setText("Card");
@@ -468,11 +469,11 @@ public class mainWindow extends javax.swing.JFrame {
                         .addComponent(onlineStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(hideButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(18, 18, 18)
                         .addComponent(closeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(14, 14, 14)))
+                        .addGap(8, 8, 8)))
                 .addContainerGap())
         );
         baseLayout.setVerticalGroup(
@@ -643,6 +644,11 @@ public class mainWindow extends javax.swing.JFrame {
         addLoyaltyWindow al = new addLoyaltyWindow();
         al.setVisible(true);
     }//GEN-LAST:event_addLoyaltyButtonActionPerformed
+
+    private void mobileMoneyPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mobileMoneyPaymentButtonActionPerformed
+        mobileMoneyPaymentWindow mmp = new mobileMoneyPaymentWindow();
+        mmp.setVisible(true);
+    }//GEN-LAST:event_mobileMoneyPaymentButtonActionPerformed
 
     public void setTillNo(String tillNo){
         tillNumLabel.setText("Till: "+tillNo);
