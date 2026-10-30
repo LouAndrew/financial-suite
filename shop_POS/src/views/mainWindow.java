@@ -160,6 +160,7 @@ public class mainWindow extends javax.swing.JFrame {
 
         cardPaymentButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         cardPaymentButton.setText("Card");
+        cardPaymentButton.addActionListener(this::cardPaymentButtonActionPerformed);
 
         currencyLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         currencyLabel.setText("Total due(UGX)");
@@ -649,6 +650,11 @@ public class mainWindow extends javax.swing.JFrame {
         mobileMoneyPaymentWindow mmp = new mobileMoneyPaymentWindow();
         mmp.setVisible(true);
     }//GEN-LAST:event_mobileMoneyPaymentButtonActionPerformed
+
+    private void cardPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardPaymentButtonActionPerformed
+       cardPaymentWindow cpw = new cardPaymentWindow();
+       cpw.setVisible(true);
+    }//GEN-LAST:event_cardPaymentButtonActionPerformed
 
     public void setTillNo(String tillNo){
         tillNumLabel.setText("Till: "+tillNo);
