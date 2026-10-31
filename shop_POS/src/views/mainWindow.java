@@ -534,7 +534,8 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_hideButtonActionPerformed
 
     private void splitPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_splitPaymentButtonActionPerformed
-        // TODO add your handling code here:
+        splitPaymentWindow spw = new splitPaymentWindow();
+        spw.setVisible(true);
     }//GEN-LAST:event_splitPaymentButtonActionPerformed
 
     private void cashPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashPaymentButtonActionPerformed
