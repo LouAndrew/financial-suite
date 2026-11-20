@@ -62,37 +62,37 @@ public class dashBoard extends javax.swing.JFrame {
         jButton9 = new javax.swing.JButton();
         layeredPanel = new javax.swing.JLayeredPane();
         storePanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        storePanelHeading = new javax.swing.JLabel();
+        storePanelDescription = new javax.swing.JLabel();
+        shopnameLabel = new javax.swing.JLabel();
+        shopNameField = new javax.swing.JTextField();
+        addressLabel = new javax.swing.JLabel();
+        addressNameField = new javax.swing.JTextField();
+        phoneNumberLabel = new javax.swing.JLabel();
+        phoneNumberField = new javax.swing.JTextField();
+        tillNumberLabel = new javax.swing.JLabel();
+        tillNumberField = new javax.swing.JTextField();
+        tinNumberLabel = new javax.swing.JLabel();
+        tinNumberField = new javax.swing.JTextField();
         taxnefrisPanel = new javax.swing.JPanel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jTextField6 = new javax.swing.JTextField();
-        jPanel1 = new shop_pos.RoundedPanel(
+        taxnEfrisPanelTitle = new javax.swing.JLabel();
+        taxnefrisDescription = new javax.swing.JLabel();
+        VATRateLabel = new javax.swing.JLabel();
+        VATRateField = new javax.swing.JTextField();
+        VATnEFRISConfigPanel = new shop_pos.RoundedPanel(
             new java.awt.Color(0x122018),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jButton10 = new javax.swing.JButton();
-        jButton11 = new javax.swing.JButton();
-        jButton12 = new javax.swing.JButton();
+        sendInvoicesToURARadioButton = new javax.swing.JRadioButton();
+        VATnEFRISsubPanelH1 = new javax.swing.JLabel();
+        VATnEFRISsubPanelH4 = new javax.swing.JLabel();
+        VATnEFRISsubPanelH2 = new javax.swing.JLabel();
+        VATnEFRISsubPanelH3 = new javax.swing.JLabel();
+        includeVATRadioButton = new javax.swing.JRadioButton();
+        testEnvironmentButton = new javax.swing.JButton();
+        liveEnvironmentButton = new javax.swing.JButton();
+        testEFRISConnectionButton = new javax.swing.JButton();
         paymentsPanel = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
@@ -272,41 +272,41 @@ public class dashBoard extends javax.swing.JFrame {
         jButton9.setFont(new java.awt.Font("Inter", 1, 15)); // NOI18N
         jButton9.setText("Cancel");
 
-        jLabel1.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
-        jLabel1.setText("Store details");
+        storePanelHeading.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
+        storePanelHeading.setText("Store details");
 
-        jLabel2.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        jLabel2.setText("Shown in the teller screen header and on every receipt.");
+        storePanelDescription.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        storePanelDescription.setText("Shown in the teller screen header and on every receipt.");
 
-        jLabel3.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
-        jLabel3.setText("Shop name");
+        shopnameLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        shopnameLabel.setText("Shop name");
 
-        jTextField1.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jTextField1.setText("Only supermarket");
+        shopNameField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        shopNameField.setText("Only supermarket");
 
-        jLabel4.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
-        jLabel4.setText("Address");
+        addressLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        addressLabel.setText("Address");
 
-        jTextField2.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jTextField2.setText("plot 12, Kampala");
+        addressNameField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        addressNameField.setText("plot 12, Kampala");
 
-        jLabel5.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
-        jLabel5.setText("Phone");
+        phoneNumberLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        phoneNumberLabel.setText("Phone");
 
-        jTextField3.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jTextField3.setText("0781189834");
+        phoneNumberField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        phoneNumberField.setText("0781189834");
 
-        jLabel6.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
-        jLabel6.setText("Till number");
+        tillNumberLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        tillNumberLabel.setText("Till number");
 
-        jTextField4.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jTextField4.setText("2");
+        tillNumberField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        tillNumberField.setText("2");
 
-        jLabel7.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
-        jLabel7.setText("TIN");
+        tinNumberLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        tinNumberLabel.setText("TIN");
 
-        jTextField5.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jTextField5.setText("10000000");
+        tinNumberField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        tinNumberField.setText("10000000");
 
         javax.swing.GroupLayout storePanelLayout = new javax.swing.GroupLayout(storePanel);
         storePanel.setLayout(storePanelLayout);
@@ -317,135 +317,135 @@ public class dashBoard extends javax.swing.JFrame {
                 .addGroup(storePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(storePanelLayout.createSequentialGroup()
                         .addGroup(storePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jTextField1)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 419, Short.MAX_VALUE)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.LEADING))
+                            .addComponent(shopNameField)
+                            .addComponent(phoneNumberLabel, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(shopnameLabel, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(addressLabel, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tillNumberLabel, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tillNumberField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 419, Short.MAX_VALUE)
+                            .addComponent(phoneNumberField, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(addressNameField, javax.swing.GroupLayout.Alignment.LEADING))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
                         .addGroup(storePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel7)
-                            .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(tinNumberLabel)
+                            .addComponent(tinNumberField, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(24, 24, 24))
                     .addGroup(storePanelLayout.createSequentialGroup()
                         .addGroup(storePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel1))
+                            .addComponent(storePanelDescription)
+                            .addComponent(storePanelHeading))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
         storePanelLayout.setVerticalGroup(
             storePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(storePanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(storePanelHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
+                .addComponent(storePanelDescription)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel3)
+                .addComponent(shopnameLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(shopNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(24, 24, 24)
-                .addComponent(jLabel4)
+                .addComponent(addressLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(addressNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
                 .addGroup(storePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel7))
+                    .addComponent(phoneNumberLabel)
+                    .addComponent(tinNumberLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(storePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(phoneNumberField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tinNumberField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
-                .addComponent(jLabel6)
+                .addComponent(tillNumberLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tillNumberField, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26))
         );
 
-        jLabel8.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
-        jLabel8.setText("Tax and EFRIS");
+        taxnEfrisPanelTitle.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
+        taxnEfrisPanelTitle.setText("Tax and EFRIS");
 
-        jLabel9.setText("VAT rules and the connection to URA");
+        taxnefrisDescription.setText("VAT rules and the connection to URA");
 
-        jLabel10.setText("VAT rate (%)");
+        VATRateLabel.setText("VAT rate (%)");
 
-        jTextField6.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jTextField6.setText("18");
+        VATRateField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        VATRateField.setText("18");
 
-        jRadioButton1.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
+        sendInvoicesToURARadioButton.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
 
-        jLabel11.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
-        jLabel11.setText("Shelf prices include VAT");
+        VATnEFRISsubPanelH1.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
+        VATnEFRISsubPanelH1.setText("Shelf prices include VAT");
 
-        jLabel12.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
-        jLabel12.setText("EFRIS connection");
+        VATnEFRISsubPanelH4.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
+        VATnEFRISsubPanelH4.setText("EFRIS connection");
 
-        jLabel13.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
-        jLabel13.setText("Send invoices to URA EFRIS");
+        VATnEFRISsubPanelH2.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
+        VATnEFRISsubPanelH2.setText("Send invoices to URA EFRIS");
 
-        jLabel14.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
-        jLabel14.setText("Environment");
+        VATnEFRISsubPanelH3.setFont(new java.awt.Font("Inter", 0, 17)); // NOI18N
+        VATnEFRISsubPanelH3.setText("Environment");
 
-        jRadioButton2.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
+        includeVATRadioButton.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
 
-        jButton10.setText("Test");
+        testEnvironmentButton.setText("Test");
 
-        jButton11.setText("Live");
+        liveEnvironmentButton.setText("Live");
 
-        jButton12.setText("Test");
+        testEFRISConnectionButton.setText("Test");
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout VATnEFRISConfigPanelLayout = new javax.swing.GroupLayout(VATnEFRISConfigPanel);
+        VATnEFRISConfigPanel.setLayout(VATnEFRISConfigPanelLayout);
+        VATnEFRISConfigPanelLayout.setHorizontalGroup(
+            VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VATnEFRISConfigPanelLayout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel12)
+                .addGroup(VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(VATnEFRISConfigPanelLayout.createSequentialGroup()
+                        .addComponent(VATnEFRISsubPanelH4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton12))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel14)
+                        .addComponent(testEFRISConnectionButton))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, VATnEFRISConfigPanelLayout.createSequentialGroup()
+                        .addComponent(VATnEFRISsubPanelH3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 547, Short.MAX_VALUE)
-                        .addComponent(jButton10)
+                        .addComponent(testEnvironmentButton)
                         .addGap(32, 32, 32)
-                        .addComponent(jButton11))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(liveEnvironmentButton))
+                    .addGroup(VATnEFRISConfigPanelLayout.createSequentialGroup()
+                        .addComponent(VATnEFRISsubPanelH2, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jRadioButton1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel11)
+                        .addComponent(sendInvoicesToURARadioButton))
+                    .addGroup(VATnEFRISConfigPanelLayout.createSequentialGroup()
+                        .addComponent(VATnEFRISsubPanelH1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jRadioButton2)))
+                        .addComponent(includeVATRadioButton)))
                 .addGap(14, 14, 14))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        VATnEFRISConfigPanelLayout.setVerticalGroup(
+            VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VATnEFRISConfigPanelLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel11)
-                    .addComponent(jRadioButton2))
+                .addGroup(VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(VATnEFRISsubPanelH1)
+                    .addComponent(includeVATRadioButton))
                 .addGap(41, 41, 41)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel13)
-                    .addComponent(jRadioButton1))
+                .addGroup(VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(VATnEFRISsubPanelH2)
+                    .addComponent(sendInvoicesToURARadioButton))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel14)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jButton10)
-                        .addComponent(jButton11)))
+                .addGroup(VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(VATnEFRISsubPanelH3)
+                    .addGroup(VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(testEnvironmentButton)
+                        .addComponent(liveEnvironmentButton)))
                 .addGap(50, 50, 50)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel12)
-                    .addComponent(jButton12))
+                .addGroup(VATnEFRISConfigPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(VATnEFRISsubPanelH4)
+                    .addComponent(testEFRISConnectionButton))
                 .addGap(21, 21, 21))
         );
 
@@ -456,29 +456,29 @@ public class dashBoard extends javax.swing.JFrame {
             .addGroup(taxnefrisPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(taxnefrisPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel10)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel8))
+                    .addComponent(VATRateField, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(VATRateLabel)
+                    .addComponent(taxnefrisDescription, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(taxnEfrisPanelTitle))
                 .addContainerGap(638, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, taxnefrisPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(VATnEFRISConfigPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14))
         );
         taxnefrisPanelLayout.setVerticalGroup(
             taxnefrisPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(taxnefrisPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(taxnEfrisPanelTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel9)
+                .addComponent(taxnefrisDescription)
                 .addGap(24, 24, 24)
-                .addComponent(jLabel10)
+                .addComponent(VATRateLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(VATRateField, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(VATnEFRISConfigPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(65, Short.MAX_VALUE))
         );
 
@@ -947,9 +947,9 @@ public class dashBoard extends javax.swing.JFrame {
                     .addComponent(jLabel44)
                     .addComponent(jRadioButton15))
                 .addGap(38, 38, 38)
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel45)
-                    .addComponent(jRadioButton16))
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jRadioButton16)
+                    .addComponent(jLabel45))
                 .addGap(37, 37, 37)
                 .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel46)
@@ -1239,30 +1239,30 @@ public class dashBoard extends javax.swing.JFrame {
         }
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField VATRateField;
+    private javax.swing.JLabel VATRateLabel;
+    private javax.swing.JPanel VATnEFRISConfigPanel;
+    private javax.swing.JLabel VATnEFRISsubPanelH1;
+    private javax.swing.JLabel VATnEFRISsubPanelH2;
+    private javax.swing.JLabel VATnEFRISsubPanelH3;
+    private javax.swing.JLabel VATnEFRISsubPanelH4;
+    private javax.swing.JLabel addressLabel;
+    private javax.swing.JTextField addressNameField;
     private javax.swing.JPanel basePanel;
     private javax.swing.JButton closeButton;
     private javax.swing.JPanel dashPanel;
     private javax.swing.JButton hardwareButton;
     private javax.swing.JPanel hardwarePanel;
+    private javax.swing.JRadioButton includeVATRadioButton;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton10;
-    private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton8;
     private javax.swing.JButton jButton9;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
@@ -1273,7 +1273,6 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel32;
@@ -1284,7 +1283,6 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel37;
     private javax.swing.JLabel jLabel38;
     private javax.swing.JLabel jLabel39;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel40;
     private javax.swing.JLabel jLabel41;
     private javax.swing.JLabel jLabel42;
@@ -1294,19 +1292,12 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel46;
     private javax.swing.JLabel jLabel47;
     private javax.swing.JLabel jLabel48;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
-    private javax.swing.JRadioButton jRadioButton1;
     private javax.swing.JRadioButton jRadioButton10;
     private javax.swing.JRadioButton jRadioButton11;
     private javax.swing.JRadioButton jRadioButton12;
@@ -1317,7 +1308,6 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JRadioButton jRadioButton17;
     private javax.swing.JRadioButton jRadioButton18;
     private javax.swing.JRadioButton jRadioButton19;
-    private javax.swing.JRadioButton jRadioButton2;
     private javax.swing.JRadioButton jRadioButton20;
     private javax.swing.JRadioButton jRadioButton3;
     private javax.swing.JRadioButton jRadioButton4;
@@ -1339,28 +1329,38 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator8;
     private javax.swing.JSeparator jSeparator9;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField10;
     private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
     private javax.swing.JTextField jTextField7;
     private javax.swing.JTextField jTextField8;
     private javax.swing.JTextField jTextField9;
     private javax.swing.JLayeredPane layeredPanel;
+    private javax.swing.JButton liveEnvironmentButton;
     private javax.swing.JButton paymentsButton;
     private javax.swing.JPanel paymentsPanel;
+    private javax.swing.JTextField phoneNumberField;
+    private javax.swing.JLabel phoneNumberLabel;
     private javax.swing.JButton receiptsButton;
     private javax.swing.JPanel receiptsPanel;
     private javax.swing.JButton securityButton;
     private javax.swing.JPanel securityPanel;
+    private javax.swing.JRadioButton sendInvoicesToURARadioButton;
+    private javax.swing.JTextField shopNameField;
+    private javax.swing.JLabel shopnameLabel;
     private javax.swing.JButton storeButton;
     private javax.swing.JPanel storePanel;
+    private javax.swing.JLabel storePanelDescription;
+    private javax.swing.JLabel storePanelHeading;
     private javax.swing.JButton taxnEfrisButton;
+    private javax.swing.JLabel taxnEfrisPanelTitle;
+    private javax.swing.JLabel taxnefrisDescription;
     private javax.swing.JPanel taxnefrisPanel;
+    private javax.swing.JButton testEFRISConnectionButton;
+    private javax.swing.JButton testEnvironmentButton;
+    private javax.swing.JTextField tillNumberField;
+    private javax.swing.JLabel tillNumberLabel;
+    private javax.swing.JTextField tinNumberField;
+    private javax.swing.JLabel tinNumberLabel;
     private javax.swing.JButton usersButton;
     private javax.swing.JPanel usersPanel;
     // End of variables declaration//GEN-END:variables
