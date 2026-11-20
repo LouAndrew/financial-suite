@@ -926,7 +926,7 @@
                                                   <Group type="102" alignment="0" attributes="0">
                                                       <Component id="permAttribute8" min="-2" max="-2" attributes="0"/>
                                                       <EmptySpace max="32767" attributes="0"/>
-                                                      <Component id="discountRbutton7" min="-2" max="-2" attributes="0"/>
+                                                      <Component id="jRadioButton13" min="-2" max="-2" attributes="0"/>
                                                   </Group>
                                                   <Group type="102" attributes="0">
                                                       <Component id="permAttribute7" min="-2" max="-2" attributes="0"/>
@@ -1038,7 +1038,7 @@
                               <EmptySpace min="-2" pref="7" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="permAttribute8" min="-2" max="-2" attributes="0"/>
-                                  <Component id="discountRbutton7" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jRadioButton13" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="18" max="32767" attributes="0"/>
                           </Group>
@@ -1103,7 +1103,7 @@
                     </Component>
                     <Component class="javax.swing.JRadioButton" name="discountRbutton6">
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="discountRbutton7">
+                    <Component class="javax.swing.JRadioButton" name="jRadioButton13">
                     </Component>
                     <Component class="javax.swing.JSeparator" name="separator1">
                     </Component>
@@ -1159,8 +1159,8 @@
                       <Group type="102" alignment="1" attributes="0">
                           <EmptySpace pref="36" max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="jPanel5" max="32767" attributes="0"/>
-                              <Component id="jPanel2" max="32767" attributes="0"/>
+                              <Component id="receiptConfigPanel" max="32767" attributes="0"/>
+                              <Component id="autoPrintingPanel" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="22" pref="22" max="-2" attributes="0"/>
                       </Group>
@@ -1170,16 +1170,16 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                          <Component id="jPanel5" min="-2" max="-2" attributes="0"/>
+                          <Component id="receiptConfigPanel" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
-                          <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
+                          <Component id="autoPrintingPanel" min="-2" max="-2" attributes="0"/>
                           <EmptySpace pref="117" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Container class="javax.swing.JPanel" name="jPanel2">
+                <Container class="javax.swing.JPanel" name="autoPrintingPanel">
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new shop_pos.RoundedPanel(&#xa;    new java.awt.Color(0x122018),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
                   </AuxValues>
@@ -1189,9 +1189,9 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
-                              <Component id="jLabel38" min="-2" pref="316" max="-2" attributes="0"/>
+                              <Component id="printAutoLabel" min="-2" pref="316" max="-2" attributes="0"/>
                               <EmptySpace pref="459" max="32767" attributes="0"/>
-                              <Component id="jRadioButton14" min="-2" max="-2" attributes="0"/>
+                              <Component id="printAutomaticRbutton" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -1201,8 +1201,8 @@
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace pref="24" max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="jLabel38" min="-2" pref="28" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton14" min="-2" max="-2" attributes="0"/>
+                                  <Component id="printAutoLabel" min="-2" pref="28" max="-2" attributes="0"/>
+                                  <Component id="printAutomaticRbutton" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                           </Group>
@@ -1210,7 +1210,7 @@
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="jLabel38">
+                    <Component class="javax.swing.JLabel" name="printAutoLabel">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="18" style="1"/>
@@ -1218,11 +1218,11 @@
                         <Property name="text" type="java.lang.String" value="Print automatically after each sale"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="jRadioButton14">
+                    <Component class="javax.swing.JRadioButton" name="printAutomaticRbutton">
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="javax.swing.JPanel" name="jPanel5">
+                <Container class="javax.swing.JPanel" name="receiptConfigPanel">
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new shop_pos.RoundedPanel(&#xa;    new java.awt.Color(0x122018),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
                   </AuxValues>
@@ -1234,16 +1234,16 @@
                               <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
-                                      <Component id="jTextField11" min="-2" pref="270" max="-2" attributes="0"/>
+                                      <Component id="paperWidthField" min="-2" pref="270" max="-2" attributes="0"/>
                                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="jLabel36" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jLabel37" alignment="0" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jLabel34" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jLabel35" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jTextField10" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          <Component id="footermsgLabel" min="-2" max="-2" attributes="0"/>
+                                          <Component id="paperWidthLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          <Component id="receiptsPanelH" min="-2" max="-2" attributes="0"/>
+                                          <Component id="receiptsPanelDescription" min="-2" max="-2" attributes="0"/>
+                                          <Component id="footermsgField" alignment="0" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="32767" attributes="0"/>
                                   </Group>
@@ -1255,37 +1255,37 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace pref="10" max="32767" attributes="0"/>
-                              <Component id="jLabel34" min="-2" max="-2" attributes="0"/>
+                              <Component id="receiptsPanelH" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jLabel35" min="-2" max="-2" attributes="0"/>
+                              <Component id="receiptsPanelDescription" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
-                              <Component id="jLabel36" min="-2" max="-2" attributes="0"/>
+                              <Component id="footermsgLabel" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                              <Component id="jTextField10" min="-2" pref="45" max="-2" attributes="0"/>
+                              <Component id="footermsgField" min="-2" pref="45" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
-                              <Component id="jLabel37" min="-2" max="-2" attributes="0"/>
+                              <Component id="paperWidthLabel" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jTextField11" min="-2" pref="36" max="-2" attributes="0"/>
+                              <Component id="paperWidthField" min="-2" pref="36" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JTextField" name="jTextField11">
+                    <Component class="javax.swing.JTextField" name="paperWidthField">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="58mm"/>
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jTextField11ActionPerformed"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="paperWidthFieldActionPerformed"/>
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel37">
+                    <Component class="javax.swing.JLabel" name="paperWidthLabel">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Paper width"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="jTextField10">
+                    <Component class="javax.swing.JTextField" name="footermsgField">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="15" style="1"/>
@@ -1293,12 +1293,12 @@
                         <Property name="text" type="java.lang.String" value="Thank you for shopping with us"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel36">
+                    <Component class="javax.swing.JLabel" name="footermsgLabel">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Footer message"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel35">
+                    <Component class="javax.swing.JLabel" name="receiptsPanelDescription">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="14" style="0"/>
@@ -1306,7 +1306,7 @@
                         <Property name="text" type="java.lang.String" value="What prints after each sale"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel34">
+                    <Component class="javax.swing.JLabel" name="receiptsPanelH">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="24" style="1"/>
@@ -1328,15 +1328,15 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jPanel7" max="32767" attributes="0"/>
-                                      <Component id="jPanel6" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="testDevicesSubPanel" max="32767" attributes="0"/>
+                                      <Component id="devicesSubPanel" alignment="0" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jLabel40" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jLabel39" min="-2" max="-2" attributes="0"/>
+                                      <Component id="hardwareDescription" min="-2" max="-2" attributes="0"/>
+                                      <Component id="hardwarePanelH" min="-2" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -1348,20 +1348,20 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                          <Component id="jLabel39" min="-2" pref="30" max="-2" attributes="0"/>
+                          <Component id="hardwarePanelH" min="-2" pref="30" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jLabel40" min="-2" pref="18" max="-2" attributes="0"/>
+                          <Component id="hardwareDescription" min="-2" pref="18" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="jPanel6" min="-2" max="-2" attributes="0"/>
+                          <Component id="devicesSubPanel" min="-2" max="-2" attributes="0"/>
                           <EmptySpace pref="44" max="32767" attributes="0"/>
-                          <Component id="jPanel7" min="-2" max="-2" attributes="0"/>
+                          <Component id="testDevicesSubPanel" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Component class="javax.swing.JLabel" name="jLabel39">
+                <Component class="javax.swing.JLabel" name="hardwarePanelH">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Inter" size="24" style="1"/>
@@ -1369,12 +1369,12 @@
                     <Property name="text" type="java.lang.String" value="Hardware"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel40">
+                <Component class="javax.swing.JLabel" name="hardwareDescription">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Switch this device off if this till doesnt have it"/>
                   </Properties>
                 </Component>
-                <Container class="javax.swing.JPanel" name="jPanel6">
+                <Container class="javax.swing.JPanel" name="devicesSubPanel">
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new shop_pos.RoundedPanel(&#xa;    new java.awt.Color(0x122018),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
                   </AuxValues>
@@ -1385,17 +1385,17 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="jLabel43" alignment="1" min="-2" pref="109" max="-2" attributes="0"/>
+                                  <Component id="deviceLabel3" alignment="1" min="-2" pref="109" max="-2" attributes="0"/>
                                   <Group type="103" alignment="1" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabel41" max="32767" attributes="0"/>
-                                      <Component id="jLabel42" min="-2" pref="109" max="-2" attributes="0"/>
+                                      <Component id="deviceLabel1" max="32767" attributes="0"/>
+                                      <Component id="deviceLabel2" min="-2" pref="109" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jRadioButton18" alignment="1" min="-2" pref="18" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton19" alignment="1" min="-2" pref="18" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton20" alignment="1" min="-2" pref="18" max="-2" attributes="0"/>
+                                  <Component id="deviceRadioButton1" alignment="1" min="-2" pref="18" max="-2" attributes="0"/>
+                                  <Component id="deviceRadioButton2" alignment="1" min="-2" pref="18" max="-2" attributes="0"/>
+                                  <Component id="deviceRadioButton3" alignment="1" min="-2" pref="18" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
                           </Group>
@@ -1408,18 +1408,18 @@
                               <Group type="103" groupAlignment="1" attributes="0">
                                   <Group type="102" attributes="0">
                                       <Group type="103" groupAlignment="1" attributes="0">
-                                          <Component id="jLabel41" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jRadioButton18" min="-2" max="-2" attributes="0"/>
+                                          <Component id="deviceLabel1" min="-2" max="-2" attributes="0"/>
+                                          <Component id="deviceRadioButton1" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace min="-2" pref="44" max="-2" attributes="0"/>
-                                      <Component id="jLabel42" min="-2" max="-2" attributes="0"/>
+                                      <Component id="deviceLabel2" min="-2" max="-2" attributes="0"/>
                                   </Group>
-                                  <Component id="jRadioButton19" min="-2" max="-2" attributes="0"/>
+                                  <Component id="deviceRadioButton2" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="41" max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jLabel43" alignment="1" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton20" alignment="1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="deviceLabel3" alignment="1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="deviceRadioButton3" alignment="1" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
                           </Group>
@@ -1427,7 +1427,7 @@
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="jLabel41">
+                    <Component class="javax.swing.JLabel" name="deviceLabel1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="13" style="1"/>
@@ -1435,7 +1435,7 @@
                         <Property name="text" type="java.lang.String" value="Barcode scanner"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel42">
+                    <Component class="javax.swing.JLabel" name="deviceLabel2">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="13" style="1"/>
@@ -1443,7 +1443,7 @@
                         <Property name="text" type="java.lang.String" value="Receipt printer"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel43">
+                    <Component class="javax.swing.JLabel" name="deviceLabel3">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="13" style="1"/>
@@ -1451,15 +1451,15 @@
                         <Property name="text" type="java.lang.String" value="Cash drawer"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="jRadioButton18">
+                    <Component class="javax.swing.JRadioButton" name="deviceRadioButton1">
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="jRadioButton19">
+                    <Component class="javax.swing.JRadioButton" name="deviceRadioButton2">
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="jRadioButton20">
+                    <Component class="javax.swing.JRadioButton" name="deviceRadioButton3">
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="javax.swing.JPanel" name="jPanel7">
+                <Container class="javax.swing.JPanel" name="testDevicesSubPanel">
                   <AuxValues>
                     <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new shop_pos.RoundedPanel(&#xa;    new java.awt.Color(0x122018),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
                   </AuxValues>
@@ -1471,21 +1471,21 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
-                                      <Component id="jLabel46" min="-2" max="-2" attributes="0"/>
+                                      <Component id="testDeviceLabel3" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
                                       <EmptySpace pref="32" max="32767" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="jLabel44" alignment="0" min="-2" pref="164" max="-2" attributes="0"/>
-                                          <Component id="jLabel45" alignment="0" min="-2" pref="132" max="-2" attributes="0"/>
+                                          <Component id="testDeviceLabel1" alignment="0" min="-2" pref="164" max="-2" attributes="0"/>
+                                          <Component id="testDeviceLabel2" alignment="0" min="-2" pref="132" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
                               <EmptySpace pref="617" max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jRadioButton16" min="-2" pref="18" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton17" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton15" min="-2" pref="18" max="-2" attributes="0"/>
+                                  <Component id="testDeviceRadioButton2" min="-2" pref="18" max="-2" attributes="0"/>
+                                  <Component id="testDeviceRadioButton3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="testDeviceRadioButton1" min="-2" pref="18" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
                           </Group>
@@ -1496,18 +1496,18 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="1" attributes="0">
-                                  <Component id="jLabel44" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton15" min="-2" max="-2" attributes="0"/>
+                                  <Component id="testDeviceLabel1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="testDeviceRadioButton1" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jRadioButton16" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jLabel45" min="-2" max="-2" attributes="0"/>
+                                  <Component id="testDeviceRadioButton2" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="testDeviceLabel2" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jLabel46" min="-2" max="-2" attributes="0"/>
-                                  <Component id="jRadioButton17" min="-2" max="-2" attributes="0"/>
+                                  <Component id="testDeviceLabel3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="testDeviceRadioButton3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="29" max="32767" attributes="0"/>
                           </Group>
@@ -1515,7 +1515,7 @@
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="jLabel44">
+                    <Component class="javax.swing.JLabel" name="testDeviceLabel1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="13" style="1"/>
@@ -1523,7 +1523,7 @@
                         <Property name="text" type="java.lang.String" value="Test scanner"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel45">
+                    <Component class="javax.swing.JLabel" name="testDeviceLabel2">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="13" style="1"/>
@@ -1531,7 +1531,7 @@
                         <Property name="text" type="java.lang.String" value="Test printer"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="jLabel46">
+                    <Component class="javax.swing.JLabel" name="testDeviceLabel3">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Inter" size="13" style="1"/>
@@ -1539,11 +1539,11 @@
                         <Property name="text" type="java.lang.String" value="Test cash drawer"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="jRadioButton15">
+                    <Component class="javax.swing.JRadioButton" name="testDeviceRadioButton1">
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="jRadioButton16">
+                    <Component class="javax.swing.JRadioButton" name="testDeviceRadioButton2">
                     </Component>
-                    <Component class="javax.swing.JRadioButton" name="jRadioButton17">
+                    <Component class="javax.swing.JRadioButton" name="testDeviceRadioButton3">
                     </Component>
                   </SubComponents>
                 </Container>
@@ -1557,15 +1557,15 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="jLabel47" min="-2" pref="86" max="-2" attributes="0"/>
+                              <Component id="usersPanelH" min="-2" pref="86" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="jButton1" min="-2" pref="431" max="-2" attributes="0"/>
+                                      <Component id="addUserButton" min="-2" pref="431" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="jButton2" max="32767" attributes="0"/>
+                                      <Component id="removeUserButton" max="32767" attributes="0"/>
                                   </Group>
-                                  <Component id="jScrollPane1" alignment="0" min="-2" pref="845" max="-2" attributes="0"/>
-                                  <Component id="jLabel48" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="scrollPanel" alignment="0" min="-2" pref="845" max="-2" attributes="0"/>
+                                  <Component id="usersPanelDescription" alignment="0" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <EmptySpace pref="20" max="32767" attributes="0"/>
@@ -1576,15 +1576,15 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="1" attributes="0">
                           <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
-                          <Component id="jLabel47" min="-2" pref="37" max="-2" attributes="0"/>
+                          <Component id="usersPanelH" min="-2" pref="37" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jLabel48" min="-2" max="-2" attributes="0"/>
+                          <Component id="usersPanelDescription" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="jScrollPane1" pref="343" max="32767" attributes="0"/>
+                          <Component id="scrollPanel" pref="343" max="32767" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="jButton2" max="32767" attributes="0"/>
-                              <Component id="jButton1" pref="60" max="32767" attributes="0"/>
+                              <Component id="removeUserButton" max="32767" attributes="0"/>
+                              <Component id="addUserButton" pref="60" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                       </Group>
@@ -1592,7 +1592,7 @@
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Component class="javax.swing.JLabel" name="jLabel47">
+                <Component class="javax.swing.JLabel" name="usersPanelH">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Inter" size="30" style="1"/>
@@ -1600,19 +1600,19 @@
                     <Property name="text" type="java.lang.String" value="Users"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel48">
+                <Component class="javax.swing.JLabel" name="usersPanelDescription">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Each manager gets their own pin so approvals trace back to each person."/>
                   </Properties>
                 </Component>
-                <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+                <Container class="javax.swing.JScrollPane" name="scrollPanel">
                   <AuxValues>
                     <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
                   </AuxValues>
 
                   <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                   <SubComponents>
-                    <Component class="javax.swing.JTable" name="jTable1">
+                    <Component class="javax.swing.JTable" name="usersTable">
                       <Properties>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                           <Table columnCount="3" rowCount="4">
@@ -1647,7 +1647,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Component class="javax.swing.JButton" name="jButton1">
+                <Component class="javax.swing.JButton" name="addUserButton">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Inter" size="24" style="1"/>
@@ -1655,7 +1655,7 @@
                     <Property name="text" type="java.lang.String" value="Add user"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JButton" name="jButton2">
+                <Component class="javax.swing.JButton" name="removeUserButton">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Inter" size="24" style="1"/>
