@@ -94,57 +94,57 @@ public class dashBoard extends javax.swing.JFrame {
         liveEnvironmentButton = new javax.swing.JButton();
         testEFRISConnectionButton = new javax.swing.JButton();
         paymentsPanel = new javax.swing.JPanel();
-        jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
-        jPanel3 = new shop_pos.RoundedPanel(
+        paymentMethodPanelH = new javax.swing.JLabel();
+        paymentMethodDescription = new javax.swing.JLabel();
+        paymentOptionsPanel = new shop_pos.RoundedPanel(
             new java.awt.Color(0x122018),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        jLabel17 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        jLabel19 = new javax.swing.JLabel();
-        jRadioButton3 = new javax.swing.JRadioButton();
-        jRadioButton4 = new javax.swing.JRadioButton();
-        jRadioButton5 = new javax.swing.JRadioButton();
-        jLabel20 = new javax.swing.JLabel();
-        jTextField7 = new javax.swing.JTextField();
+        cashLabel = new javax.swing.JLabel();
+        mobileMoneyLabel = new javax.swing.JLabel();
+        cardLabel = new javax.swing.JLabel();
+        cashRadioButton = new javax.swing.JRadioButton();
+        mobileMoneyRadioButton = new javax.swing.JRadioButton();
+        cardRadioButton = new javax.swing.JRadioButton();
+        mmmCode = new javax.swing.JLabel();
+        mmmField = new javax.swing.JTextField();
         securityPanel = new javax.swing.JPanel();
-        jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
-        jPanel4 = new shop_pos.RoundedPanel(
+        securityPanelH = new javax.swing.JLabel();
+        securityPanelDescription = new javax.swing.JLabel();
+        permissionsPanel = new shop_pos.RoundedPanel(
             new java.awt.Color(0x122018),
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        jLabel23 = new javax.swing.JLabel();
-        jLabel24 = new javax.swing.JLabel();
-        jLabel25 = new javax.swing.JLabel();
-        jLabel26 = new javax.swing.JLabel();
-        jLabel27 = new javax.swing.JLabel();
-        jLabel28 = new javax.swing.JLabel();
-        jLabel29 = new javax.swing.JLabel();
-        jLabel30 = new javax.swing.JLabel();
+        permAttribute1 = new javax.swing.JLabel();
+        permAttribute2 = new javax.swing.JLabel();
+        permAttribute3 = new javax.swing.JLabel();
+        permAttribute4 = new javax.swing.JLabel();
+        permAttribute5 = new javax.swing.JLabel();
+        permAttribute6 = new javax.swing.JLabel();
+        permAttribute7 = new javax.swing.JLabel();
+        permAttribute8 = new javax.swing.JLabel();
         jRadioButton6 = new javax.swing.JRadioButton();
-        jRadioButton7 = new javax.swing.JRadioButton();
-        jRadioButton8 = new javax.swing.JRadioButton();
-        jRadioButton9 = new javax.swing.JRadioButton();
-        jRadioButton10 = new javax.swing.JRadioButton();
-        jRadioButton11 = new javax.swing.JRadioButton();
-        jRadioButton12 = new javax.swing.JRadioButton();
-        jRadioButton13 = new javax.swing.JRadioButton();
-        jSeparator1 = new javax.swing.JSeparator();
-        jSeparator4 = new javax.swing.JSeparator();
-        jSeparator5 = new javax.swing.JSeparator();
-        jSeparator6 = new javax.swing.JSeparator();
-        jSeparator7 = new javax.swing.JSeparator();
-        jSeparator8 = new javax.swing.JSeparator();
-        jSeparator11 = new javax.swing.JSeparator();
-        jLabel31 = new javax.swing.JLabel();
-        jLabel32 = new javax.swing.JLabel();
-        jTextField8 = new javax.swing.JTextField();
-        jLabel33 = new javax.swing.JLabel();
-        jTextField9 = new javax.swing.JTextField();
+        discountRbutton1 = new javax.swing.JRadioButton();
+        discountRbutton2 = new javax.swing.JRadioButton();
+        discountRbutton3 = new javax.swing.JRadioButton();
+        discountRbutton4 = new javax.swing.JRadioButton();
+        discountRbutton5 = new javax.swing.JRadioButton();
+        discountRbutton6 = new javax.swing.JRadioButton();
+        discountRbutton7 = new javax.swing.JRadioButton();
+        separator1 = new javax.swing.JSeparator();
+        separator2 = new javax.swing.JSeparator();
+        separator3 = new javax.swing.JSeparator();
+        separator4 = new javax.swing.JSeparator();
+        separator5 = new javax.swing.JSeparator();
+        separator6 = new javax.swing.JSeparator();
+        separator7 = new javax.swing.JSeparator();
+        pinRulesLabel = new javax.swing.JLabel();
+        pinLengthLabel = new javax.swing.JLabel();
+        pinField = new javax.swing.JTextField();
+        failedAttemptsLabel = new javax.swing.JLabel();
+        attemptsField = new javax.swing.JTextField();
         receiptsPanel = new javax.swing.JPanel();
         jPanel2 = new shop_pos.RoundedPanel(
             new java.awt.Color(0x122018),
@@ -482,66 +482,66 @@ public class dashBoard extends javax.swing.JFrame {
                 .addContainerGap(65, Short.MAX_VALUE))
         );
 
-        jLabel15.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
-        jLabel15.setText("Payment methods");
+        paymentMethodPanelH.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
+        paymentMethodPanelH.setText("Payment methods");
 
-        jLabel16.setText("Turn off a method this shop does not accept. Its button is hidden on the teller screen.");
+        paymentMethodDescription.setText("Turn off a method this shop does not accept. Its button is hidden on the teller screen.");
 
-        jLabel17.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        jLabel17.setText("Cash");
+        cashLabel.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        cashLabel.setText("Cash");
 
-        jLabel18.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        jLabel18.setText("Mobile money");
+        mobileMoneyLabel.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        mobileMoneyLabel.setText("Mobile money");
 
-        jLabel19.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        jLabel19.setText("Card");
+        cardLabel.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        cardLabel.setText("Card");
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
+        javax.swing.GroupLayout paymentOptionsPanelLayout = new javax.swing.GroupLayout(paymentOptionsPanel);
+        paymentOptionsPanel.setLayout(paymentOptionsPanelLayout);
+        paymentOptionsPanelLayout.setHorizontalGroup(
+            paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(paymentOptionsPanelLayout.createSequentialGroup()
+                .addGroup(paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(paymentOptionsPanelLayout.createSequentialGroup()
                         .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel19)
-                            .addComponent(jLabel17)))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cardLabel)
+                            .addComponent(cashLabel)))
+                    .addGroup(paymentOptionsPanelLayout.createSequentialGroup()
                         .addGap(17, 17, 17)
-                        .addComponent(jLabel18)))
+                        .addComponent(mobileMoneyLabel)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 687, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jRadioButton3)
-                    .addComponent(jRadioButton4)
-                    .addComponent(jRadioButton5))
+                .addGroup(paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cashRadioButton)
+                    .addComponent(mobileMoneyRadioButton)
+                    .addComponent(cardRadioButton))
                 .addGap(20, 20, 20))
         );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
+        paymentOptionsPanelLayout.setVerticalGroup(
+            paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(paymentOptionsPanelLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel17)
-                            .addComponent(jRadioButton3))
+                .addGroup(paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(paymentOptionsPanelLayout.createSequentialGroup()
+                        .addGroup(paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(cashLabel)
+                            .addComponent(cashRadioButton))
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel18))
-                    .addComponent(jRadioButton4))
+                        .addComponent(mobileMoneyLabel))
+                    .addComponent(mobileMoneyRadioButton))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel19)
-                    .addComponent(jRadioButton5))
+                .addGroup(paymentOptionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(cardLabel)
+                    .addComponent(cardRadioButton))
                 .addContainerGap(7, Short.MAX_VALUE))
         );
 
-        jLabel20.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
-        jLabel20.setText("Mobile money merchant code");
+        mmmCode.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        mmmCode.setText("Mobile money merchant code");
 
-        jTextField7.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jTextField7.setText("12345678");
-        jTextField7.addActionListener(this::jTextField7ActionPerformed);
+        mmmField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        mmmField.setText("12345678");
+        mmmField.addActionListener(this::mmmFieldActionPerformed);
 
         javax.swing.GroupLayout paymentsPanelLayout = new javax.swing.GroupLayout(paymentsPanel);
         paymentsPanel.setLayout(paymentsPanelLayout);
@@ -550,174 +550,174 @@ public class dashBoard extends javax.swing.JFrame {
             .addGroup(paymentsPanelLayout.createSequentialGroup()
                 .addGap(27, 27, 27)
                 .addGroup(paymentsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 582, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel16)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel20)
-                    .addComponent(jLabel15))
+                    .addComponent(mmmField, javax.swing.GroupLayout.PREFERRED_SIZE, 582, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(paymentMethodDescription)
+                    .addComponent(paymentOptionsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(mmmCode)
+                    .addComponent(paymentMethodPanelH))
                 .addContainerGap(21, Short.MAX_VALUE))
         );
         paymentsPanelLayout.setVerticalGroup(
             paymentsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(paymentsPanelLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(paymentMethodPanelH, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel16)
+                .addComponent(paymentMethodDescription)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(paymentOptionsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(47, 47, 47)
-                .addComponent(jLabel20)
+                .addComponent(mmmCode)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(mmmField, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(202, Short.MAX_VALUE))
         );
 
-        jLabel21.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
-        jLabel21.setText("Manager PIN required for");
+        securityPanelH.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
+        securityPanelH.setText("Manager PIN required for");
 
-        jLabel22.setText("Turn off only the actions your shop trusts the tellers to do alone");
+        securityPanelDescription.setText("Turn off only the actions your shop trusts the tellers to do alone");
 
-        jLabel23.setText("Discount");
+        permAttribute1.setText("Discount");
 
-        jLabel24.setText("Void line");
+        permAttribute2.setText("Void line");
 
-        jLabel25.setText("Returns");
+        permAttribute3.setText("Returns");
 
-        jLabel26.setText("Cash drawer (no sale)");
+        permAttribute4.setText("Cash drawer (no sale)");
 
-        jLabel27.setText("Cancel whole sale");
+        permAttribute5.setText("Cancel whole sale");
 
-        jLabel28.setText("Reduce quantity");
+        permAttribute6.setText("Reduce quantity");
 
-        jLabel29.setText("Recall a sale made by another teller");
+        permAttribute7.setText("Recall a sale made by another teller");
 
-        jLabel30.setText("End shift");
+        permAttribute8.setText("End shift");
 
-        jRadioButton8.addActionListener(this::jRadioButton8ActionPerformed);
+        discountRbutton2.addActionListener(this::discountRbutton2ActionPerformed);
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
+        javax.swing.GroupLayout permissionsPanelLayout = new javax.swing.GroupLayout(permissionsPanel);
+        permissionsPanel.setLayout(permissionsPanelLayout);
+        permissionsPanelLayout.setHorizontalGroup(
+            permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(permissionsPanelLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jSeparator11, javax.swing.GroupLayout.PREFERRED_SIZE, 808, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(permissionsPanelLayout.createSequentialGroup()
+                        .addComponent(separator7, javax.swing.GroupLayout.PREFERRED_SIZE, 808, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap(25, Short.MAX_VALUE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jSeparator8)
-                            .addComponent(jSeparator6)
-                            .addComponent(jSeparator5)
-                            .addComponent(jSeparator4)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel4Layout.createSequentialGroup()
+                    .addGroup(permissionsPanelLayout.createSequentialGroup()
+                        .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(separator6)
+                            .addComponent(separator4)
+                            .addComponent(separator3)
+                            .addComponent(separator2)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, permissionsPanelLayout.createSequentialGroup()
                                 .addGap(1, 1, 1)
-                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel4Layout.createSequentialGroup()
-                                        .addComponent(jLabel30)
+                                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(permissionsPanelLayout.createSequentialGroup()
+                                        .addComponent(permAttribute8)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jRadioButton13))
-                                    .addGroup(jPanel4Layout.createSequentialGroup()
-                                        .addComponent(jLabel29)
+                                        .addComponent(discountRbutton7))
+                                    .addGroup(permissionsPanelLayout.createSequentialGroup()
+                                        .addComponent(permAttribute7)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jRadioButton12))
-                                    .addComponent(jSeparator7)))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel4Layout.createSequentialGroup()
-                                .addComponent(jLabel27, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(discountRbutton6))
+                                    .addComponent(separator5)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, permissionsPanelLayout.createSequentialGroup()
+                                .addComponent(permAttribute5, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addComponent(jLabel26)
+                            .addGroup(permissionsPanelLayout.createSequentialGroup()
+                                .addComponent(permAttribute4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jRadioButton9))
-                            .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel24)
-                                    .addComponent(jLabel23)
-                                    .addComponent(jLabel25, javax.swing.GroupLayout.Alignment.LEADING))
+                                .addComponent(discountRbutton3))
+                            .addGroup(permissionsPanelLayout.createSequentialGroup()
+                                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(permAttribute2)
+                                    .addComponent(permAttribute1)
+                                    .addComponent(permAttribute3, javax.swing.GroupLayout.Alignment.LEADING))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jRadioButton6)
-                                    .addComponent(jRadioButton7, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jRadioButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(discountRbutton1, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(discountRbutton2, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(permissionsPanelLayout.createSequentialGroup()
+                                .addComponent(permAttribute6, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jRadioButton11))
-                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addComponent(discountRbutton5))
+                            .addGroup(permissionsPanelLayout.createSequentialGroup()
                                 .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(jRadioButton10))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel4Layout.createSequentialGroup()
-                                .addComponent(jSeparator1)
+                                .addComponent(discountRbutton4))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, permissionsPanelLayout.createSequentialGroup()
+                                .addComponent(separator1)
                                 .addGap(2, 2, 2)))
                         .addGap(14, 14, 14))))
         );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
+        permissionsPanelLayout.setVerticalGroup(
+            permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(permissionsPanelLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel23)
-                    .addComponent(jRadioButton7))
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(permAttribute1)
+                    .addComponent(discountRbutton1))
                 .addGap(7, 7, 7)
-                .addComponent(jSeparator11, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(separator7, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel24)
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(permAttribute2)
                     .addComponent(jRadioButton6))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 7, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(separator1, javax.swing.GroupLayout.PREFERRED_SIZE, 7, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jRadioButton8)
-                    .addComponent(jLabel25))
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(discountRbutton2)
+                    .addComponent(permAttribute3))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator4, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(separator2, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jRadioButton9)
-                    .addComponent(jLabel26))
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(discountRbutton3)
+                    .addComponent(permAttribute4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator5, javax.swing.GroupLayout.PREFERRED_SIZE, 9, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(separator3, javax.swing.GroupLayout.PREFERRED_SIZE, 9, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jRadioButton10)
-                    .addComponent(jLabel27))
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(discountRbutton4)
+                    .addComponent(permAttribute5))
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(permissionsPanelLayout.createSequentialGroup()
                         .addGap(22, 22, 22)
-                        .addComponent(jRadioButton11))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(discountRbutton5))
+                    .addGroup(permissionsPanelLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jSeparator6, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(separator4, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(2, 2, 2)
-                        .addComponent(jLabel28)))
+                        .addComponent(permAttribute6)))
                 .addGap(1, 1, 1)
-                .addComponent(jSeparator8, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(separator6, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jRadioButton12)
-                    .addComponent(jLabel29))
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(discountRbutton6)
+                    .addComponent(permAttribute7))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator7, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(separator5, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(7, 7, 7)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel30)
-                    .addComponent(jRadioButton13))
+                .addGroup(permissionsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(permAttribute8)
+                    .addComponent(discountRbutton7))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
-        jLabel31.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jLabel31.setText("PIN rules");
+        pinRulesLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        pinRulesLabel.setText("PIN rules");
 
-        jLabel32.setText("Pin length");
+        pinLengthLabel.setText("Pin length");
 
-        jTextField8.setText("4 digits");
+        pinField.setText("4 digits");
 
-        jLabel33.setText("Lock after failed attempts ");
+        failedAttemptsLabel.setText("Lock after failed attempts ");
 
-        jTextField9.setText("3 attempts");
+        attemptsField.setText("3 attempts");
 
         javax.swing.GroupLayout securityPanelLayout = new javax.swing.GroupLayout(securityPanel);
         securityPanel.setLayout(securityPanelLayout);
@@ -727,36 +727,36 @@ public class dashBoard extends javax.swing.JFrame {
                 .addGap(19, 19, 19)
                 .addGroup(securityPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(securityPanelLayout.createSequentialGroup()
-                        .addComponent(jLabel32)
+                        .addComponent(pinLengthLabel)
                         .addGap(18, 18, 18)
-                        .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pinField, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel33)
+                        .addComponent(failedAttemptsLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel22)
-                    .addComponent(jLabel21)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel31))
+                        .addComponent(attemptsField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(securityPanelDescription)
+                    .addComponent(securityPanelH)
+                    .addComponent(permissionsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pinRulesLabel))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
         securityPanelLayout.setVerticalGroup(
             securityPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(securityPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(securityPanelH, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel22)
+                .addComponent(securityPanelDescription)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(permissionsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pinRulesLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(securityPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel32)
-                    .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel33)
-                    .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pinLengthLabel)
+                    .addComponent(pinField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(failedAttemptsLabel)
+                    .addComponent(attemptsField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(20, Short.MAX_VALUE))
         );
 
@@ -1186,13 +1186,13 @@ public class dashBoard extends javax.swing.JFrame {
         togglePanel("users");
     }//GEN-LAST:event_usersButtonActionPerformed
 
-    private void jTextField7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField7ActionPerformed
+    private void mmmFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mmmFieldActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField7ActionPerformed
+    }//GEN-LAST:event_mmmFieldActionPerformed
 
-    private void jRadioButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton8ActionPerformed
+    private void discountRbutton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_discountRbutton2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton8ActionPerformed
+    }//GEN-LAST:event_discountRbutton2ActionPerformed
 
     private void jTextField11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField11ActionPerformed
         // TODO add your handling code here:
@@ -1248,9 +1248,22 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JLabel VATnEFRISsubPanelH4;
     private javax.swing.JLabel addressLabel;
     private javax.swing.JTextField addressNameField;
+    private javax.swing.JTextField attemptsField;
     private javax.swing.JPanel basePanel;
+    private javax.swing.JLabel cardLabel;
+    private javax.swing.JRadioButton cardRadioButton;
+    private javax.swing.JLabel cashLabel;
+    private javax.swing.JRadioButton cashRadioButton;
     private javax.swing.JButton closeButton;
     private javax.swing.JPanel dashPanel;
+    private javax.swing.JRadioButton discountRbutton1;
+    private javax.swing.JRadioButton discountRbutton2;
+    private javax.swing.JRadioButton discountRbutton3;
+    private javax.swing.JRadioButton discountRbutton4;
+    private javax.swing.JRadioButton discountRbutton5;
+    private javax.swing.JRadioButton discountRbutton6;
+    private javax.swing.JRadioButton discountRbutton7;
+    private javax.swing.JLabel failedAttemptsLabel;
     private javax.swing.JButton hardwareButton;
     private javax.swing.JPanel hardwarePanel;
     private javax.swing.JRadioButton includeVATRadioButton;
@@ -1258,25 +1271,6 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton8;
     private javax.swing.JButton jButton9;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
-    private javax.swing.JLabel jLabel25;
-    private javax.swing.JLabel jLabel26;
-    private javax.swing.JLabel jLabel27;
-    private javax.swing.JLabel jLabel28;
-    private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel30;
-    private javax.swing.JLabel jLabel31;
-    private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel34;
     private javax.swing.JLabel jLabel35;
     private javax.swing.JLabel jLabel36;
@@ -1293,15 +1287,9 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel47;
     private javax.swing.JLabel jLabel48;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
-    private javax.swing.JRadioButton jRadioButton10;
-    private javax.swing.JRadioButton jRadioButton11;
-    private javax.swing.JRadioButton jRadioButton12;
-    private javax.swing.JRadioButton jRadioButton13;
     private javax.swing.JRadioButton jRadioButton14;
     private javax.swing.JRadioButton jRadioButton15;
     private javax.swing.JRadioButton jRadioButton16;
@@ -1309,42 +1297,54 @@ public class dashBoard extends javax.swing.JFrame {
     private javax.swing.JRadioButton jRadioButton18;
     private javax.swing.JRadioButton jRadioButton19;
     private javax.swing.JRadioButton jRadioButton20;
-    private javax.swing.JRadioButton jRadioButton3;
-    private javax.swing.JRadioButton jRadioButton4;
-    private javax.swing.JRadioButton jRadioButton5;
     private javax.swing.JRadioButton jRadioButton6;
-    private javax.swing.JRadioButton jRadioButton7;
-    private javax.swing.JRadioButton jRadioButton8;
-    private javax.swing.JRadioButton jRadioButton9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator10;
-    private javax.swing.JSeparator jSeparator11;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
-    private javax.swing.JSeparator jSeparator4;
-    private javax.swing.JSeparator jSeparator5;
-    private javax.swing.JSeparator jSeparator6;
-    private javax.swing.JSeparator jSeparator7;
-    private javax.swing.JSeparator jSeparator8;
     private javax.swing.JSeparator jSeparator9;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField10;
     private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField7;
-    private javax.swing.JTextField jTextField8;
-    private javax.swing.JTextField jTextField9;
     private javax.swing.JLayeredPane layeredPanel;
     private javax.swing.JButton liveEnvironmentButton;
+    private javax.swing.JLabel mmmCode;
+    private javax.swing.JTextField mmmField;
+    private javax.swing.JLabel mobileMoneyLabel;
+    private javax.swing.JRadioButton mobileMoneyRadioButton;
+    private javax.swing.JLabel paymentMethodDescription;
+    private javax.swing.JLabel paymentMethodPanelH;
+    private javax.swing.JPanel paymentOptionsPanel;
     private javax.swing.JButton paymentsButton;
     private javax.swing.JPanel paymentsPanel;
+    private javax.swing.JLabel permAttribute1;
+    private javax.swing.JLabel permAttribute2;
+    private javax.swing.JLabel permAttribute3;
+    private javax.swing.JLabel permAttribute4;
+    private javax.swing.JLabel permAttribute5;
+    private javax.swing.JLabel permAttribute6;
+    private javax.swing.JLabel permAttribute7;
+    private javax.swing.JLabel permAttribute8;
+    private javax.swing.JPanel permissionsPanel;
     private javax.swing.JTextField phoneNumberField;
     private javax.swing.JLabel phoneNumberLabel;
+    private javax.swing.JTextField pinField;
+    private javax.swing.JLabel pinLengthLabel;
+    private javax.swing.JLabel pinRulesLabel;
     private javax.swing.JButton receiptsButton;
     private javax.swing.JPanel receiptsPanel;
     private javax.swing.JButton securityButton;
     private javax.swing.JPanel securityPanel;
+    private javax.swing.JLabel securityPanelDescription;
+    private javax.swing.JLabel securityPanelH;
     private javax.swing.JRadioButton sendInvoicesToURARadioButton;
+    private javax.swing.JSeparator separator1;
+    private javax.swing.JSeparator separator2;
+    private javax.swing.JSeparator separator3;
+    private javax.swing.JSeparator separator4;
+    private javax.swing.JSeparator separator5;
+    private javax.swing.JSeparator separator6;
+    private javax.swing.JSeparator separator7;
     private javax.swing.JTextField shopNameField;
     private javax.swing.JLabel shopnameLabel;
     private javax.swing.JButton storeButton;
