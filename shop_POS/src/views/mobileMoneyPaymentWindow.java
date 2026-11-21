@@ -43,18 +43,18 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
             new java.awt.Color(0x2A3A32),
             50, 1
         );
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        amountLabel = new javax.swing.JLabel();
+        amountValue = new javax.swing.JLabel();
+        networkLabel = new javax.swing.JLabel();
+        momoButton = new javax.swing.JButton();
+        airtelMoneyButton = new javax.swing.JButton();
+        phoneNumberLabel = new javax.swing.JLabel();
+        phoneNumberField = new javax.swing.JTextField();
+        transactionIDLabel = new javax.swing.JLabel();
+        transactionIDField = new javax.swing.JTextField();
+        paymentGuide = new javax.swing.JLabel();
+        cancelButton = new javax.swing.JButton();
+        confirmPaymentButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -64,10 +64,10 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
         closeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/close.png"))); // NOI18N
         closeButton.addActionListener(this::closeButtonActionPerformed);
 
-        jLabel5.setText("Amount to recieve");
+        amountLabel.setText("Amount to recieve");
 
-        jLabel6.setFont(new java.awt.Font("Inter", 1, 36)); // NOI18N
-        jLabel6.setText("00000000");
+        amountValue.setFont(new java.awt.Font("Inter", 1, 36)); // NOI18N
+        amountValue.setText("00000000");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -76,41 +76,41 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel6))
+                    .addComponent(amountLabel)
+                    .addComponent(amountValue))
                 .addContainerGap(424, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(12, 12, 12)
-                .addComponent(jLabel5)
+                .addComponent(amountLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 41, Short.MAX_VALUE)
+                .addComponent(amountValue, javax.swing.GroupLayout.PREFERRED_SIZE, 41, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        jLabel1.setText("Network");
+        networkLabel.setText("Network");
 
-        jButton1.setText("MTN MoMo");
+        momoButton.setText("MTN MoMo");
 
-        jButton2.setText("Airtel Money");
+        airtelMoneyButton.setText("Airtel Money");
 
-        jLabel2.setText("Customer phone number");
+        phoneNumberLabel.setText("Customer phone number");
 
-        jTextField1.setText("00000000");
+        phoneNumberField.setText("00000000");
 
-        jLabel3.setText("Transaction ID from the confirmation SMS");
+        transactionIDLabel.setText("Transaction ID from the confirmation SMS");
 
-        jLabel4.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
-        jLabel4.setText("Ask customer to pay to the shop's merchant code then check SMS shows UGX 30,000 before confirming\n");
+        paymentGuide.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        paymentGuide.setText("Ask customer to pay to the shop's merchant code then check SMS shows UGX 30,000 before confirming\n");
 
-        jButton3.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton3.setText("Cancel");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        cancelButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        cancelButton.setText("Cancel");
+        cancelButton.addActionListener(this::cancelButtonActionPerformed);
 
-        jButton4.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton4.setText("Confirm payment");
+        confirmPaymentButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        confirmPaymentButton.setText("Confirm payment");
 
         javax.swing.GroupLayout basePanelLayout = new javax.swing.GroupLayout(basePanel);
         basePanel.setLayout(basePanelLayout);
@@ -120,12 +120,12 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
                 .addContainerGap(34, Short.MAX_VALUE)
                 .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jLabel2)
-                        .addComponent(jLabel1)
+                        .addComponent(phoneNumberLabel)
+                        .addComponent(networkLabel)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, basePanelLayout.createSequentialGroup()
                             .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addGroup(javax.swing.GroupLayout.Alignment.LEADING, basePanelLayout.createSequentialGroup()
-                                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(momoButton, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGap(0, 0, Short.MAX_VALUE))
                                 .addGroup(basePanelLayout.createSequentialGroup()
                                     .addComponent(hideButton, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -134,24 +134,24 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
                             .addGap(16, 16, 16))
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, basePanelLayout.createSequentialGroup()
                             .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(airtelMoneyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addGap(31, 31, 31))
                         .addGroup(basePanelLayout.createSequentialGroup()
-                            .addComponent(jTextField1)
+                            .addComponent(phoneNumberField)
                             .addGap(31, 31, 31)))
                     .addGroup(basePanelLayout.createSequentialGroup()
                         .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3)
+                            .addComponent(transactionIDLabel)
                             .addGroup(basePanelLayout.createSequentialGroup()
                                 .addGap(19, 19, 19)
-                                .addComponent(jLabel4))
+                                .addComponent(paymentGuide))
                             .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addGroup(javax.swing.GroupLayout.Alignment.LEADING, basePanelLayout.createSequentialGroup()
-                                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cancelButton, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 635, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(confirmPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(transactionIDField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 635, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addContainerGap())))
         );
         basePanelLayout.setVerticalGroup(
@@ -164,25 +164,25 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(42, 42, 42)
-                .addComponent(jLabel1)
+                .addComponent(networkLabel)
                 .addGap(18, 18, 18)
                 .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(momoButton, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(airtelMoneyButton, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel2)
+                .addComponent(phoneNumberLabel)
                 .addGap(18, 18, 18)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(phoneNumberField, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel3)
+                .addComponent(transactionIDLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(transactionIDField, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel4)
+                .addComponent(paymentGuide)
                 .addGap(18, 18, 18)
                 .addGroup(basePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, 80, Short.MAX_VALUE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(confirmPaymentButton, javax.swing.GroupLayout.DEFAULT_SIZE, 80, Short.MAX_VALUE)
+                    .addComponent(cancelButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(15, 15, 15))
         );
 
@@ -208,10 +208,10 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
         this.setVisible(false);
         this.dispose();
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_cancelButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -236,21 +236,21 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton airtelMoneyButton;
+    private javax.swing.JLabel amountLabel;
+    private javax.swing.JLabel amountValue;
     private javax.swing.JPanel basePanel;
+    private javax.swing.JButton cancelButton;
     private javax.swing.JButton closeButton;
+    private javax.swing.JButton confirmPaymentButton;
     private javax.swing.JButton hideButton;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JButton momoButton;
+    private javax.swing.JLabel networkLabel;
+    private javax.swing.JLabel paymentGuide;
+    private javax.swing.JTextField phoneNumberField;
+    private javax.swing.JLabel phoneNumberLabel;
+    private javax.swing.JTextField transactionIDField;
+    private javax.swing.JLabel transactionIDLabel;
     // End of variables declaration//GEN-END:variables
 }
