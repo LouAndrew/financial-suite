@@ -56,6 +56,7 @@ public class managerApproval extends javax.swing.JFrame {
 
         jButton1.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
         jButton1.setText("Cancel");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
         jButton2.setText("Approve");
@@ -158,6 +159,11 @@ public class managerApproval extends javax.swing.JFrame {
         this.setVisible(false);
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        this.setVisible(false);
+        this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments

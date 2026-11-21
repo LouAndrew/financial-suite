@@ -77,6 +77,7 @@ public class cashPaymentWindow extends javax.swing.JFrame {
 
         jButton2.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jButton2.setText("Cancel");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jButton3.setText("Complete sale");
@@ -280,6 +281,11 @@ public class cashPaymentWindow extends javax.swing.JFrame {
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        this.setVisible(false);
+        this.dispose();
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments

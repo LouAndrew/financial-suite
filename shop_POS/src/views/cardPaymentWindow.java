@@ -70,6 +70,7 @@ public class cardPaymentWindow extends javax.swing.JFrame {
 
         jButton2.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jButton2.setText("Cancel");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jTextField1.setFont(new java.awt.Font("Inter", 0, 18)); // NOI18N
         jTextField1.setText("0000");
@@ -215,6 +216,11 @@ public class cardPaymentWindow extends javax.swing.JFrame {
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        this.setVisible(false);
+        this.dispose();
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments

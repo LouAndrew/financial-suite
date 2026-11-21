@@ -107,6 +107,7 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
 
         jButton3.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jButton3.setText("Cancel");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jButton4.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jButton4.setText("Confirm payment");
@@ -206,6 +207,11 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        this.setVisible(false);
+        this.dispose();
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
