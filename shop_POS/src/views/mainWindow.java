@@ -548,6 +548,8 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_splitPaymentButtonActionPerformed
 
     private void cashPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashPaymentButtonActionPerformed
+        opaqueBG ob = new opaqueBG();
+        ob.setVisible(true);
         cashPaymentWindow cp = new cashPaymentWindow();
         cp.setVisible(true);
     }//GEN-LAST:event_cashPaymentButtonActionPerformed

@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Implementation-Title: org.apache.xmlgraphics:batik-util
+Automatic-Module-Name: org.apache.xmlgraphics.batik.util
+Implementation-Version: 1.20
+Built-By: simon
+Implementation-Vendor-Id: org.apache.xmlgraphics
+Created-By: Apache Maven 3.6.3
+Build-Jdk: 1.8.0_201
+Implementation-URL: http://xmlgraphics.apache.org/batik/batik-util/
+Implementation-Vendor: Apache Software Foundation
+

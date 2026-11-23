@@ -25,7 +25,7 @@ public class cashPaymentWindow extends javax.swing.JFrame {
     public cashPaymentWindow() {
         setUndecorated(true);
         setLocation(200,100);
-        
+
         initComponents();
         moveWindow(this);
         changeDuePanel.setOpaque(false);
