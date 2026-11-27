@@ -51,6 +51,8 @@ public class mainWindow extends javax.swing.JFrame {
     List<List<Object[]>> heldSales = new ArrayList<>();
     private int ROWS = 0;
     private int COLUMNS = 0;
+    private boolean paymentWindowOpen[] = {false,false,false,false};
+    private boolean paymentWindowClosed[] = {true,true,true,true};
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -548,10 +550,18 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_splitPaymentButtonActionPerformed
 
     private void cashPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashPaymentButtonActionPerformed
-        opaqueBG ob = new opaqueBG();
-        ob.setVisible(true);
+        //opaqueBG ob = new opaqueBG();
+        //ob.setVisible(true);
         cashPaymentWindow cp = new cashPaymentWindow();
-        cp.setVisible(true);
+        if(!paymentWindowOpen[0]){
+            cp.setVisible(true);
+            paymentWindowOpen[0] = true;
+        }
+        
+        if(!cp.isWindowClosed()){
+            //cp.i
+        }
+        
     }//GEN-LAST:event_cashPaymentButtonActionPerformed
 
     private void cashDrawerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashDrawerButtonActionPerformed
