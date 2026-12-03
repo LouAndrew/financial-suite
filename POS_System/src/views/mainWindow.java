@@ -36,14 +36,14 @@ public class mainWindow extends javax.swing.JFrame {
         initComponents();
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         generateButtons();
-        orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
-        orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
+        //orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
+        //orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
         payField.setText("0");
     }
 
  public void addtable(int id, String name, int qty, double price) {
        
-     DefaultTableModel dt = (DefaultTableModel) orderTable.getModel();
+     /*DefaultTableModel dt = (DefaultTableModel) orderTable.getModel();
 
         // Create an ArrayList to store the row data
         List<Object> row = new ArrayList<>();
@@ -53,10 +53,10 @@ public class mainWindow extends javax.swing.JFrame {
         row.add(price);
 
         // Add the row to the table model
-        dt.addRow(row.toArray());
+        dt.addRow(row.toArray());*/
     }
 
-    public void addtables(int id ,String Name,int Qty ,Double Price){
+    /*public void addtables(int id ,String Name,int Qty ,Double Price){
     
         DefaultTableModel dt = (DefaultTableModel) orderTable.getModel();
         
@@ -90,12 +90,12 @@ public class mainWindow extends javax.swing.JFrame {
        
         
     
-    }
+    }*/
     
    public void cal(){
     //cal total table values
    
-   int numOfRow = orderTable.getRowCount() ;
+   /*int numOfRow = orderTable.getRowCount() ;
    double tot = 0.0 ;
    
        for (int i = 0; i < numOfRow; i++) {
@@ -111,9 +111,9 @@ public class mainWindow extends javax.swing.JFrame {
     
        pay();
    
-   } 
+   } */
     
-   public void Bill() {
+  /* public void Bill() {
         // bill print
         
         /*try {
@@ -158,7 +158,7 @@ public class mainWindow extends javax.swing.JFrame {
             
         }*/
     } 
-   public void pay(){
+   /*public void pay(){
    // pat btn action
 
     String totalText = totalValueLabel.getText();
@@ -183,7 +183,7 @@ public class mainWindow extends javax.swing.JFrame {
         // Handle invalid number format
         JOptionPane.showMessageDialog(this, "Please enter valid values Pay", "Input Error", JOptionPane.ERROR_MESSAGE);
     }
-   }
+   }*/
     
     
     @SuppressWarnings("unchecked")
@@ -194,8 +194,6 @@ public class mainWindow extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         closeButton = new javax.swing.JButton();
         orderDetailsPanel = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        orderTable = new javax.swing.JTable();
         jPanel2 = new simple_pos.RoundedPanel(
             new java.awt.Color(0x122018),
             new java.awt.Color(0x2A3A32),
@@ -245,22 +243,6 @@ public class mainWindow extends javax.swing.JFrame {
                 closeButtonActionPerformed(evt);
             }
         });
-
-        orderTable.setFont(orderTable.getFont().deriveFont(orderTable.getFont().getSize()+1f));
-        orderTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "ID", "Item", "Qty", "Price"
-            }
-        ));
-        orderTable.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                orderTableMouseClicked(evt);
-            }
-        });
-        jScrollPane1.setViewportView(orderTable);
 
         payButton.setFont(payButton.getFont().deriveFont(payButton.getFont().getStyle() | java.awt.Font.BOLD, 30));
         payButton.setText("Pay & Print");
@@ -453,21 +435,14 @@ public class mainWindow extends javax.swing.JFrame {
             orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(orderDetailsPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 356, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 6, Short.MAX_VALUE))
         );
         orderDetailsPanelLayout.setVerticalGroup(
             orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(orderDetailsPanelLayout.createSequentialGroup()
-                .addGroup(orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(orderDetailsPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 655, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(orderDetailsPanelLayout.createSequentialGroup()
-                        .addGap(92, 92, 92)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 655, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(58, Short.MAX_VALUE))
         );
 
@@ -482,7 +457,7 @@ public class mainWindow extends javax.swing.JFrame {
         foodPanel.setLayout(foodPanelLayout);
         foodPanelLayout.setHorizontalGroup(
             foodPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 560, Short.MAX_VALUE)
+            .addGap(0, 920, Short.MAX_VALUE)
         );
         foodPanelLayout.setVerticalGroup(
             foodPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -549,11 +524,9 @@ public class mainWindow extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(foodPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
+                        .addGap(22, 22, 22)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jTextField1)
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -565,10 +538,14 @@ public class mainWindow extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton15, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addComponent(jButton15, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(381, 381, 381))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(foodPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(472, 472, 472)
+                        .addGap(112, 112, 112)
                         .addComponent(adminButton, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(30, 30, 30)
                         .addComponent(logOutButton)
@@ -640,17 +617,13 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_payButtonActionPerformed
 
     private void payFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyReleased
-        pay();
+        //pay();
     }//GEN-LAST:event_payFieldKeyReleased
 
     private void mouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mouseEntered
         if (payField.getText().equals("0"))
         payField.setText("");
     }//GEN-LAST:event_mouseEntered
-
-    private void orderTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_orderTableMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_orderTableMouseClicked
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
         this.dispose();
@@ -663,8 +636,8 @@ public class mainWindow extends javax.swing.JFrame {
         totalValueLabel.setText("00");
         payField.setText("0");
         balanceLabel.setText("00");
-        DefaultTableModel model = (DefaultTableModel) orderTable.getModel();
-        model.setRowCount(0);
+        //DefaultTableModel model = (DefaultTableModel) orderTable.getModel();
+        //model.setRowCount(0);
         //recieptPanel.setText("");
     }//GEN-LAST:event_clearButtonActionPerformed
 
@@ -742,7 +715,7 @@ public class mainWindow extends javax.swing.JFrame {
                     int count = Integer.parseInt(button.getText());
                     ++count;
                     button.setText(String.valueOf(count));
-                    addtables(itemNumber,menuItems[itemNumber], count, 2000.0);
+                    //addtables(itemNumber,menuItems[itemNumber], count, 2000.0);
                     cal();
                 });
                 orderButtons.add(button);
@@ -784,12 +757,10 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JButton logOutButton;
     private javax.swing.JPanel orderDetailsPanel;
-    private javax.swing.JTable orderTable;
     private javax.swing.JButton payButton;
     private javax.swing.JTextField payField;
     private javax.swing.JLabel totalValueLabel;
