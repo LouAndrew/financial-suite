@@ -5,9 +5,11 @@ import java.awt.Color;
 import simple_pos.RoundedImageIcon;
 import java.awt.Toolkit;
 import java.awt.print.PrinterException;
+import java.io.IOException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -15,6 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import static javax.swing.SwingConstants.TOP;
 import javax.swing.table.DefaultTableModel;
+import simple_pos.RoundedBorder;
 
 /**
  *
@@ -35,11 +38,28 @@ public class mainWindow extends javax.swing.JFrame {
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         initComponents();
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        onlineStatusPanel.setOpaque(false);
+        EfrisStatusPanel.setOpaque(false);
+        onlineStatusPanel.setBorder(onlinePanelBorder);
+        EfrisStatusPanel.setBorder(EFRISPanelBorder);
+        isOnInternet();
+        checkEfrisConnected();
         //generateButtons();
         //orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         //orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
         payField.setText("0");
     }
+    private final RoundedBorder onlinePanelBorder = new RoundedBorder(
+                new Color(0x0A140E),   // fill colour
+                new Color(0x2E3A22),   // border colour 
+                12, 1                  // radius, thickness
+        );
+    
+    private final RoundedBorder EFRISPanelBorder = new RoundedBorder(
+                new Color(0x0A140E),   // fill colour
+                new Color(0x2E3A22),   // border colour 
+                12, 1                  // radius, thickness
+        );
 
     public void addtable(int id, String name, int qty, double price) {
         
@@ -167,6 +187,11 @@ public class mainWindow extends javax.swing.JFrame {
         jButton15 = new javax.swing.JButton();
         jButton16 = new javax.swing.JButton();
         jTextField1 = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        onlineStatusPanel = new javax.swing.JPanel();
+        onlineStatusLabel = new javax.swing.JLabel();
+        EfrisStatusPanel = new javax.swing.JPanel();
+        EfrisStatusLabel = new javax.swing.JLabel();
 
         jButton9.setText("jButton9");
 
@@ -418,6 +443,11 @@ public class mainWindow extends javax.swing.JFrame {
 
         jButton12.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jButton12.setText("All");
+        jButton12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton12ActionPerformed(evt);
+            }
+        });
 
         jButton13.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         jButton13.setText("Breakfast");
@@ -455,29 +485,80 @@ public class mainWindow extends javax.swing.JFrame {
         jTextField1.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
         jTextField1.setText("Search items");
 
+        jLabel3.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        jLabel3.setText("Louis Andrew * Register open since 08:49");
+
+        onlineStatusLabel.setFont(new java.awt.Font("Inter", 0, 14)); // NOI18N
+        onlineStatusLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        onlineStatusLabel.setText("...");
+
+        javax.swing.GroupLayout onlineStatusPanelLayout = new javax.swing.GroupLayout(onlineStatusPanel);
+        onlineStatusPanel.setLayout(onlineStatusPanelLayout);
+        onlineStatusPanelLayout.setHorizontalGroup(
+            onlineStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(onlineStatusPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(onlineStatusLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        onlineStatusPanelLayout.setVerticalGroup(
+            onlineStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(onlineStatusLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE)
+        );
+
+        EfrisStatusLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
+        EfrisStatusLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        EfrisStatusLabel.setText("EFRIS synced");
+
+        javax.swing.GroupLayout EfrisStatusPanelLayout = new javax.swing.GroupLayout(EfrisStatusPanel);
+        EfrisStatusPanel.setLayout(EfrisStatusPanelLayout);
+        EfrisStatusPanelLayout.setHorizontalGroup(
+            EfrisStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(EfrisStatusPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(EfrisStatusLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        EfrisStatusPanelLayout.setVerticalGroup(
+            EfrisStatusPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(EfrisStatusPanelLayout.createSequentialGroup()
+                .addComponent(EfrisStatusLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(foodPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(foodPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton13)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton14, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton15, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(381, 381, 381))))
-                    .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.LEADING))
+                                .addGap(46, 46, 46)
+                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(195, 195, 195)
+                                .addComponent(onlineStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jTextField1)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(35, 35, 35)
+                                        .addComponent(jButton14, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(44, 44, 44)
+                                        .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(39, 39, 39)
+                                        .addComponent(jButton15, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addGap(15, 15, 15)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(112, 112, 112)
@@ -499,7 +580,13 @@ public class mainWindow extends javax.swing.JFrame {
                     .addComponent(closeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(hideButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(logOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(adminButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(adminButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel3)
+                        .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(onlineStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -610,6 +697,10 @@ public class mainWindow extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton16ActionPerformed
 
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton12ActionPerformed
+
     ArrayList<JButton> orderButtons = new ArrayList<>();
     
     private void generateButtons(){
@@ -656,7 +747,63 @@ public class mainWindow extends javax.swing.JFrame {
     public void setUserDetails(String cashierName){
         //this.cashierUserName = cashierName;
     }
+    private void isOnInternet(){
+        new javax.swing.SwingWorker<Boolean, Void>() {
+
+            @Override
+            protected Boolean doInBackground() {
+                try {
+                    java.net.URL url = new java.net.URL("http://clients3.google.com/generate_204");
+                    java.net.HttpURLConnection conn =
+                        (java.net.HttpURLConnection) url.openConnection();
+                    conn.setConnectTimeout(3000);
+                    conn.setReadTimeout(3000);
+                    conn.setRequestMethod("GET");
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0");
+                    int responseCode = conn.getResponseCode();
+                    conn.disconnect();
+                    // Google returns 204 when connected
+                    // any response at all means internet is working
+                    return responseCode != -1;
+                } catch (IOException e) {
+                    System.out.println("Connection check failed: " + e.getMessage());
+                    return false;
+                }
+            }
+            @Override
+            protected void done() {
+                try {
+                    boolean connected = get();
+                    if (connected) {
+                        onlineStatusLabel.setText("Online");
+                        onlinePanelBorder.setBorderColor(new java.awt.Color(0x4DC98A));
+                    } else {
+                        onlineStatusLabel.setText("Offline");
+                        onlinePanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+                    }
+                    onlineStatusPanel.repaint();
+                } catch (InterruptedException | ExecutionException e) {
+                    onlineStatusLabel.setText("Offline");
+                    onlinePanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+                    onlineStatusPanel.repaint();
+                }
+            }
+        }.execute();
+    }
+    
+    private void checkEfrisConnected(){
+        if (true) {
+            EfrisStatusLabel.setText("EFRIS synced");
+            EFRISPanelBorder.setBorderColor(new java.awt.Color(0x4DC98A));
+        } else {
+            EfrisStatusLabel.setText("EFRIS pending");
+            EFRISPanelBorder.setBorderColor(new java.awt.Color(0xE05C5C));
+        }
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel EfrisStatusLabel;
+    private javax.swing.JPanel EfrisStatusPanel;
     private javax.swing.JButton adminButton;
     private javax.swing.JLabel balanceLabel;
     private javax.swing.JButton clearButton;
@@ -681,11 +828,14 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JButton logOutButton;
+    private javax.swing.JLabel onlineStatusLabel;
+    private javax.swing.JPanel onlineStatusPanel;
     private javax.swing.JPanel orderDetailsPanel;
     private javax.swing.JButton payButton;
     private javax.swing.JTextField payField;
