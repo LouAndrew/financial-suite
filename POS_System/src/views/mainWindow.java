@@ -44,7 +44,7 @@ public class mainWindow extends javax.swing.JFrame {
         EfrisStatusPanel.setBorder(EFRISPanelBorder);
         isOnInternet();
         checkEfrisConnected();
-        //generateButtons();
+        generateButtons();
         //orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         //orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
         payField.setText("0");
@@ -394,17 +394,16 @@ public class mainWindow extends javax.swing.JFrame {
         orderDetailsPanel.setLayout(orderDetailsPanelLayout);
         orderDetailsPanelLayout.setHorizontalGroup(
             orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, orderDetailsPanelLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(orderDetailsPanelLayout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(0, 12, Short.MAX_VALUE))
         );
         orderDetailsPanelLayout.setVerticalGroup(
             orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, orderDetailsPanelLayout.createSequentialGroup()
-                .addContainerGap(36, Short.MAX_VALUE)
+                .addContainerGap(40, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 655, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28))
+                .addGap(24, 24, 24))
         );
 
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/hide.png"))); // NOI18N
@@ -580,10 +579,10 @@ public class mainWindow extends javax.swing.JFrame {
                     .addComponent(closeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(hideButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(logOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(adminButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel3)
-                        .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jLabel3))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(onlineStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
@@ -712,16 +711,19 @@ public class mainWindow extends javax.swing.JFrame {
         float panelHieght = foodPanel.getHeight();
         float panelWidth = foodPanel.getWidth();
         
-        String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
-        String[] menuImages = {"/pic/i1.jpg","/pic/i2.jpg","/pic/i3.jpg","/pic/i4.jpg","/pic/i5.jpg","/pic/i6.jpg","/pic/i7.jpg","/pic/i8.jpg","/pic/i9.jpg","/pic/i10.jpg","/pic/i11.jpg","/pic/i12.jpg","/pic/i13.jpg"};
+        //String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
+        //String[] menuImages = {"/pic/i1.jpg","/pic/i2.jpg","/pic/i3.jpg","/pic/i4.jpg","/pic/i5.jpg","/pic/i6.jpg","/pic/i7.jpg","/pic/i8.jpg","/pic/i9.jpg","/pic/i10.jpg","/pic/i11.jpg","/pic/i12.jpg","/pic/i13.jpg"};
         int nums = 0;
         for (int i = 1;i<=(int)(panelHieght/150);i++){
             for(int j = 0;j<(int)(panelWidth/150);j++){
                 final int itemNumber = nums;
-                ImageIcon rawIcon = new ImageIcon(getClass().getResource(menuImages[nums]));
-                RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), buttonWidth-2, buttonHeight-2, 50); // 24 = corner radius, tweak to match your button curve
+                //ImageIcon rawIcon = new ImageIcon(getClass().getResource(menuImages[nums]));
+                //RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), buttonWidth-2, buttonHeight-2, 50); // 24 = corner radius, tweak to match your button curve
     
-                JButton button = new JButton("0", icon);
+                foodCard fc = new foodCard();
+                fc.setVisible(true);
+                fc.setLocation(xPos, yPos);
+                /*JButton button = new JButton("0", icon);
                 button.setFont(button.getFont().deriveFont(60f));   
                 button.setForeground(new Color(0x3FDB82));
                 button.setHorizontalTextPosition(SwingConstants.CENTER);
@@ -734,9 +736,10 @@ public class mainWindow extends javax.swing.JFrame {
                     button.setText(String.valueOf(count));
                     //addtables(itemNumber,menuItems[itemNumber], count, 2000.0);
                     //cal();
-                });
-                orderButtons.add(button);
-                foodPanel.add(button);
+                });*/
+                //orderButtons.add(button);
+                //foodPanel.add(button);
+                foodPanel.add(fc);
                 nums++;
                 xPos += buttonWidth+padding;
             }
