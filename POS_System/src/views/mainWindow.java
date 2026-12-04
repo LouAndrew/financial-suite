@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -705,17 +706,17 @@ public class mainWindow extends javax.swing.JFrame {
     private void generateButtons(){
         int xPos = 30;
         int yPos = 10;
-        int padding = 25;
-        int buttonHeight = 150;
-        int buttonWidth = 150;
+        int padding = 20;
+        int buttonHeight = 180;
+        int buttonWidth = 274;
         float panelHieght = foodPanel.getHeight();
         float panelWidth = foodPanel.getWidth();
         
         //String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
         //String[] menuImages = {"/pic/i1.jpg","/pic/i2.jpg","/pic/i3.jpg","/pic/i4.jpg","/pic/i5.jpg","/pic/i6.jpg","/pic/i7.jpg","/pic/i8.jpg","/pic/i9.jpg","/pic/i10.jpg","/pic/i11.jpg","/pic/i12.jpg","/pic/i13.jpg"};
         int nums = 0;
-        for (int i = 1;i<=(int)(panelHieght/150);i++){
-            for(int j = 0;j<(int)(panelWidth/150);j++){
+        for (int i = 1;i<=(int)(panelHieght/180);i++){
+            for(int j = 0;j<(int)(panelWidth/274);j++){
                 final int itemNumber = nums;
                 //ImageIcon rawIcon = new ImageIcon(getClass().getResource(menuImages[nums]));
                 //RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), buttonWidth-2, buttonHeight-2, 50); // 24 = corner radius, tweak to match your button curve
@@ -723,12 +724,13 @@ public class mainWindow extends javax.swing.JFrame {
                 foodCard fc = new foodCard();
                 fc.setVisible(true);
                 fc.setLocation(xPos, yPos);
+                fc.setBounds(xPos, yPos, buttonWidth, buttonHeight);
+
                 /*JButton button = new JButton("0", icon);
                 button.setFont(button.getFont().deriveFont(60f));   
                 button.setForeground(new Color(0x3FDB82));
                 button.setHorizontalTextPosition(SwingConstants.CENTER);
                 button.setVerticalTextPosition(SwingConstants.CENTER);
-                button.setBounds(xPos,yPos,buttonHeight,buttonWidth);//x,y,height,width
                 button.setText("0");
                 button.addActionListener(e -> {
                     int count = Integer.parseInt(button.getText());
