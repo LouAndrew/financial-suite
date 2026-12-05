@@ -10,17 +10,19 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
 import simple_pos.RoundedImageIcon;
+import simple_pos.RoundedPanel;
 
 /**
  *
  * @author louis
  */
-public class foodCard extends javax.swing.JPanel {
+public class foodCard extends RoundedPanel {
 
     /**
      * Creates new form foodCard
      */
     public foodCard() {
+        super(new Color(0x1A2420), new Color(0x2A3A32), 50, 1); // must be first line
         initComponents();
     }
     JButton button;
