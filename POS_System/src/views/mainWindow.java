@@ -167,9 +167,9 @@ public class mainWindow extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
-        jButton8 = new javax.swing.JButton();
+        mobileMoneyPaymentButton = new javax.swing.JButton();
+        cashPaymentButton = new javax.swing.JButton();
+        cardPaymentButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jButton10 = new javax.swing.JButton();
         jButton11 = new javax.swing.JButton();
@@ -227,8 +227,8 @@ public class mainWindow extends javax.swing.JFrame {
         payField.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         payField.setText("Cash recieved");
         payField.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                mainWindow.this.mouseEntered(evt);
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                payFieldMouseClicked(evt);
             }
         });
         payField.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -255,6 +255,11 @@ public class mainWindow extends javax.swing.JFrame {
 
         jButton2.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         jButton2.setText("10,000");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jButton3.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         jButton3.setText("Exact");
@@ -275,14 +280,29 @@ public class mainWindow extends javax.swing.JFrame {
             }
         });
 
-        jButton6.setFont(new java.awt.Font("Inter", 1, 17)); // NOI18N
-        jButton6.setText("Mobile Money");
+        mobileMoneyPaymentButton.setFont(new java.awt.Font("Inter", 1, 17)); // NOI18N
+        mobileMoneyPaymentButton.setText("Mobile Money");
+        mobileMoneyPaymentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mobileMoneyPaymentButtonActionPerformed(evt);
+            }
+        });
 
-        jButton7.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton7.setText("Cash");
+        cashPaymentButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        cashPaymentButton.setText("Cash");
+        cashPaymentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cashPaymentButtonActionPerformed(evt);
+            }
+        });
 
-        jButton8.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton8.setText("Cash");
+        cardPaymentButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        cardPaymentButton.setText("Card");
+        cardPaymentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cardPaymentButtonActionPerformed(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         jLabel1.setText("VAT(18%, included): 0");
@@ -327,11 +347,11 @@ public class mainWindow extends javax.swing.JFrame {
                                 .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(totalValueLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGroup(jPanel2Layout.createSequentialGroup()
-                                    .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cardPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(mobileMoneyPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(cashPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addComponent(payField)
                                 .addGroup(jPanel2Layout.createSequentialGroup()
                                     .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -371,9 +391,9 @@ public class mainWindow extends javax.swing.JFrame {
                 .addComponent(totalValueLabel)
                 .addGap(25, 25, 25)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cardPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(mobileMoneyPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cashPaymentButton, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(payField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -634,11 +654,6 @@ public class mainWindow extends javax.swing.JFrame {
         //pay();
     }//GEN-LAST:event_payFieldKeyReleased
 
-    private void mouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mouseEntered
-        if (payField.getText().equals("0"))
-        payField.setText("");
-    }//GEN-LAST:event_mouseEntered
-
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
@@ -647,9 +662,9 @@ public class mainWindow extends javax.swing.JFrame {
         for(foodCard panel: orderPanels){
             panel.resetCount();
         }
-        totalValueLabel.setText("00");
-        payField.setText("0");
-        balanceLabel.setText("00");
+        totalValueLabel.setText("Total: 0");
+        payField.setText("Cash received");
+        balanceLabel.setText("Change due: 0");
         //DefaultTableModel model = (DefaultTableModel) orderTable.getModel();
         //model.setRowCount(0);
         //recieptPanel.setText("");
@@ -667,7 +682,7 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_adminButtonActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        payField.setText("5,000");
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
@@ -675,11 +690,11 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton11ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
+        payField.setText("50,000");
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
+        payField.setText("20,000");
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
@@ -701,6 +716,29 @@ public class mainWindow extends javax.swing.JFrame {
     private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void payFieldMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_payFieldMouseClicked
+        payField.setText("");
+    }//GEN-LAST:event_payFieldMouseClicked
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        payField.setText("10,000");
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void cashPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashPaymentButtonActionPerformed
+        cashPaymentWindow cp = new cashPaymentWindow();
+        cp.setVisible(true);
+    }//GEN-LAST:event_cashPaymentButtonActionPerformed
+
+    private void mobileMoneyPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mobileMoneyPaymentButtonActionPerformed
+        mobileMoneyPaymentWindow mmp = new mobileMoneyPaymentWindow();
+        mmp.setVisible(true);
+    }//GEN-LAST:event_mobileMoneyPaymentButtonActionPerformed
+
+    private void cardPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardPaymentButtonActionPerformed
+        cardPaymentWindow cpw = new cardPaymentWindow();
+        cpw.setVisible(true);
+    }//GEN-LAST:event_cardPaymentButtonActionPerformed
 
     ArrayList<foodCard> orderPanels = new ArrayList<>();
     
@@ -799,6 +837,8 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JPanel EfrisStatusPanel;
     private javax.swing.JButton adminButton;
     private javax.swing.JLabel balanceLabel;
+    private javax.swing.JButton cardPaymentButton;
+    private javax.swing.JButton cashPaymentButton;
     private javax.swing.JButton clearButton;
     private javax.swing.JButton closeButton;
     private javax.swing.JPanel foodPanel;
@@ -815,9 +855,6 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
     private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -827,6 +864,7 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JButton logOutButton;
+    private javax.swing.JButton mobileMoneyPaymentButton;
     private javax.swing.JLabel onlineStatusLabel;
     private javax.swing.JPanel onlineStatusPanel;
     private javax.swing.JPanel orderDetailsPanel;

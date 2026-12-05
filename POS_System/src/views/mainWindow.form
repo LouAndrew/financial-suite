@@ -210,11 +210,11 @@
                                           <Component id="jLabel1" max="32767" attributes="0"/>
                                           <Component id="totalValueLabel" max="32767" attributes="0"/>
                                           <Group type="102" attributes="0">
-                                              <Component id="jButton8" min="-2" pref="84" max="-2" attributes="0"/>
+                                              <Component id="cardPaymentButton" min="-2" pref="84" max="-2" attributes="0"/>
                                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                              <Component id="jButton6" min="-2" pref="153" max="-2" attributes="0"/>
+                                              <Component id="mobileMoneyPaymentButton" min="-2" pref="153" max="-2" attributes="0"/>
                                               <EmptySpace max="32767" attributes="0"/>
-                                              <Component id="jButton7" min="-2" pref="94" max="-2" attributes="0"/>
+                                              <Component id="cashPaymentButton" min="-2" pref="94" max="-2" attributes="0"/>
                                           </Group>
                                           <Component id="payField" max="32767" attributes="0"/>
                                           <Group type="102" attributes="0">
@@ -266,9 +266,9 @@
                           <Component id="totalValueLabel" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jButton8" alignment="3" min="-2" pref="55" max="-2" attributes="0"/>
-                              <Component id="jButton6" alignment="3" min="-2" pref="55" max="-2" attributes="0"/>
-                              <Component id="jButton7" alignment="3" min="-2" pref="55" max="-2" attributes="0"/>
+                              <Component id="cardPaymentButton" alignment="3" min="-2" pref="55" max="-2" attributes="0"/>
+                              <Component id="mobileMoneyPaymentButton" alignment="3" min="-2" pref="55" max="-2" attributes="0"/>
+                              <Component id="cashPaymentButton" alignment="3" min="-2" pref="55" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="payField" min="-2" max="-2" attributes="0"/>
@@ -330,7 +330,7 @@
                     <Property name="text" type="java.lang.String" value="Cash recieved"/>
                   </Properties>
                   <Events>
-                    <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="mouseEntered"/>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="payFieldMouseClicked"/>
                     <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="payFieldKeyReleased"/>
                   </Events>
                 </Component>
@@ -374,6 +374,9 @@
                     </Property>
                     <Property name="text" type="java.lang.String" value="10,000"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton2ActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="jButton3">
                   <Properties>
@@ -405,29 +408,38 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton5ActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="jButton6">
+                <Component class="javax.swing.JButton" name="mobileMoneyPaymentButton">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Inter" size="17" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Mobile Money"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mobileMoneyPaymentButtonActionPerformed"/>
+                  </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="jButton7">
+                <Component class="javax.swing.JButton" name="cashPaymentButton">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Inter" size="18" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Cash"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cashPaymentButtonActionPerformed"/>
+                  </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="jButton8">
+                <Component class="javax.swing.JButton" name="cardPaymentButton">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Inter" size="18" style="1"/>
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Cash"/>
+                    <Property name="text" type="java.lang.String" value="Card"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cardPaymentButtonActionPerformed"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabel1">
                   <Properties>
