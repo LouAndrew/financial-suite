@@ -47,6 +47,8 @@ public class mainWindow extends javax.swing.JFrame {
         isOnInternet();
         checkEfrisConnected();
         generateButtons();
+        calculateTotal();
+
         //orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         //orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
         payField.setText("0");
@@ -142,8 +144,25 @@ public class mainWindow extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Please enter valid values Pay", "Input Error", JOptionPane.ERROR_MESSAGE);
     }
    }*/
-    
-    
+    private int total = 0;
+    private void calculateTotal(){
+        for(foodCard fc : orderPanels){
+            fc.button.addActionListener(e ->{
+                total += fc.getFoodPrice();
+                payField.setText("UGX "+addComma(total));
+            });
+        }
+        int total = 0;
+        totalValueLabel.setText("Total: "+total);
+    }
+    private void calculateChange(){
+        int balance = 0;
+        balanceLabel.setText("Change due: "+balance);
+    }
+    private String addComma(int value){
+        DecimalFormat df = new DecimalFormat("#,##0");
+        return df.format(value);
+    }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -662,12 +681,10 @@ public class mainWindow extends javax.swing.JFrame {
         for(foodCard panel: orderPanels){
             panel.resetCount();
         }
+        total = 0;
         totalValueLabel.setText("Total: 0");
         payField.setText("Cash received");
         balanceLabel.setText("Change due: 0");
-        //DefaultTableModel model = (DefaultTableModel) orderTable.getModel();
-        //model.setRowCount(0);
-        //recieptPanel.setText("");
     }//GEN-LAST:event_clearButtonActionPerformed
 
     private void logOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutButtonActionPerformed
@@ -763,7 +780,7 @@ public class mainWindow extends javax.swing.JFrame {
                 fc.setLocation(xPos, yPos);
                 fc.setBounds(xPos, yPos, buttonWidth, buttonHeight);
                 fc.setFoodName(menuItems[nums]);
-                fc.setFoodPrice("30,000");
+                fc.setFoodPrice(30000);
                 fc.setButtonImage(menuImages[itemNumber]);
 
                 orderPanels.add(fc);

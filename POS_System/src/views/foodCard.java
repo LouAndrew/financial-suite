@@ -26,16 +26,20 @@ public class foodCard extends RoundedPanel {
         initComponents();
     }
     JButton button;
-    ArrayList<JButton> foodButton = new ArrayList<>();
+    private int price;
 
 
     public void setFoodName(String name){
         this.foodLabel.setText(name);
-        //System.out.println(jButton2.getBounds());
     }
     
-    public void setFoodPrice(String price){
+    public void setFoodPrice(int price){
+        this.price = price;
         this.foodPrice.setText("UGX "+price);
+    }
+    
+    public int getFoodPrice(){
+        return price;
     }
     
     public void resetCount(){
@@ -55,12 +59,11 @@ public class foodCard extends RoundedPanel {
         button.setText("0");
         button.addActionListener(e -> {
                     int count = Integer.parseInt(button.getText());
-                    ++count;
+                    count++;
                     button.setText(String.valueOf(count));
                 });
 
         this.add(button);
-        foodButton.add(button);
     }
     
     /**
