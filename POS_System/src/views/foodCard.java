@@ -5,6 +5,7 @@
 package views;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
@@ -22,6 +23,9 @@ public class foodCard extends javax.swing.JPanel {
     public foodCard() {
         initComponents();
     }
+    JButton button;
+    ArrayList<JButton> foodButton = new ArrayList<>();
+
 
     public void setFoodName(String name){
         this.foodLabel.setText(name);
@@ -29,21 +33,32 @@ public class foodCard extends javax.swing.JPanel {
     }
     
     public void setFoodPrice(String price){
-        
+        this.foodPrice.setText("UGX "+price);
+    }
+    
+    public void resetCount(){
+        button.setText("0");
     }
     
     public void setButtonImage(String imagePath){
         ImageIcon rawIcon = new ImageIcon(getClass().getResource(imagePath));
         RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), 250-2, 120-2, 50); // 24 = corner radius, tweak to match your button curve
         
-        JButton button = new JButton("0", icon);
+        button = new JButton("0", icon);
         button.setBounds(15, 7, 250, 120);
         button.setFont(button.getFont().deriveFont(60f));   
         button.setForeground(new Color(0x3FDB82));
         button.setHorizontalTextPosition(SwingConstants.CENTER);
         button.setVerticalTextPosition(SwingConstants.CENTER);
         button.setText("0");
+        button.addActionListener(e -> {
+                    int count = Integer.parseInt(button.getText());
+                    ++count;
+                    button.setText(String.valueOf(count));
+                });
+
         this.add(button);
+        foodButton.add(button);
     }
     
     /**

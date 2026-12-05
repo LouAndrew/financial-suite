@@ -15,6 +15,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import static javax.swing.SwingConstants.TOP;
 import javax.swing.table.DefaultTableModel;
@@ -643,8 +644,8 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void clearButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButtonActionPerformed
-        for(JButton button: orderButtons){
-            button.setText("0");
+        for(foodCard panel: orderPanels){
+            panel.resetCount();
         }
         totalValueLabel.setText("00");
         payField.setText("0");
@@ -701,7 +702,7 @@ public class mainWindow extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton12ActionPerformed
 
-    ArrayList<JButton> orderButtons = new ArrayList<>();
+    ArrayList<foodCard> orderPanels = new ArrayList<>();
     
     private void generateButtons(){
         int xPos = 30;
@@ -724,23 +725,10 @@ public class mainWindow extends javax.swing.JFrame {
                 fc.setLocation(xPos, yPos);
                 fc.setBounds(xPos, yPos, buttonWidth, buttonHeight);
                 fc.setFoodName(menuItems[nums]);
+                fc.setFoodPrice("30,000");
                 fc.setButtonImage(menuImages[itemNumber]);
 
-                /*JButton button = new JButton("0", icon);
-                button.setFont(button.getFont().deriveFont(60f));   
-                button.setForeground(new Color(0x3FDB82));
-                button.setHorizontalTextPosition(SwingConstants.CENTER);
-                button.setVerticalTextPosition(SwingConstants.CENTER);
-                button.setText("0");
-                button.addActionListener(e -> {
-                    int count = Integer.parseInt(button.getText());
-                    ++count;
-                    button.setText(String.valueOf(count));
-                    //addtables(itemNumber,menuItems[itemNumber], count, 2000.0);
-                    //cal();
-                });*/
-                //orderButtons.add(button);
-                //foodPanel.add(button);
+                orderPanels.add(fc);
                 foodPanel.add(fc);
                 nums++;
                 xPos += buttonWidth+padding;
