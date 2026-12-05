@@ -4,6 +4,12 @@
  */
 package views;
 
+import java.awt.Color;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.SwingConstants;
+import simple_pos.RoundedImageIcon;
+
 /**
  *
  * @author louis
@@ -15,9 +21,31 @@ public class foodCard extends javax.swing.JPanel {
      */
     public foodCard() {
         initComponents();
-        System.out.println("frdtutyf");
     }
 
+    public void setFoodName(String name){
+        this.foodLabel.setText(name);
+        //System.out.println(jButton2.getBounds());
+    }
+    
+    public void setFoodPrice(String price){
+        
+    }
+    
+    public void setButtonImage(String imagePath){
+        ImageIcon rawIcon = new ImageIcon(getClass().getResource(imagePath));
+        RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), 250-2, 120-2, 50); // 24 = corner radius, tweak to match your button curve
+        
+        JButton button = new JButton("0", icon);
+        button.setBounds(15, 7, 250, 120);
+        button.setFont(button.getFont().deriveFont(60f));   
+        button.setForeground(new Color(0x3FDB82));
+        button.setHorizontalTextPosition(SwingConstants.CENTER);
+        button.setVerticalTextPosition(SwingConstants.CENTER);
+        button.setText("0");
+        this.add(button);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,55 +56,43 @@ public class foodCard extends javax.swing.JPanel {
     private void initComponents() {
 
         jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        foodLabel = new javax.swing.JLabel();
+        foodPrice = new javax.swing.JLabel();
 
         jButton1.setText("jButton1");
 
-        jButton2.setText("Food");
+        foodLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        foodLabel.setText("BREAKFAST");
 
-        jLabel1.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jLabel1.setText("BREAKFAST");
-
-        jLabel2.setFont(new java.awt.Font("Inter", 0, 16)); // NOI18N
-        jLabel2.setText("30,000");
+        foodPrice.setFont(new java.awt.Font("Inter", 0, 16)); // NOI18N
+        foodPrice.setText("30,000");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(37, 37, 37)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(jLabel2))
-                            .addComponent(jLabel1))))
-                .addContainerGap(14, Short.MAX_VALUE))
+                    .addComponent(foodLabel)
+                    .addComponent(foodPrice))
+                .addContainerGap(128, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(10, 10, 10)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel1)
+                .addGap(125, 125, 125)
+                .addComponent(foodLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
+                .addComponent(foodPrice)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel foodLabel;
+    private javax.swing.JLabel foodPrice;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }

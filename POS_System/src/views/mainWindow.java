@@ -712,19 +712,19 @@ public class mainWindow extends javax.swing.JFrame {
         float panelHieght = foodPanel.getHeight();
         float panelWidth = foodPanel.getWidth();
         
-        //String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
-        //String[] menuImages = {"/pic/i1.jpg","/pic/i2.jpg","/pic/i3.jpg","/pic/i4.jpg","/pic/i5.jpg","/pic/i6.jpg","/pic/i7.jpg","/pic/i8.jpg","/pic/i9.jpg","/pic/i10.jpg","/pic/i11.jpg","/pic/i12.jpg","/pic/i13.jpg"};
+        String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
+        String[] menuImages = {"/pic/i1.jpg","/pic/i2.jpg","/pic/i3.jpg","/pic/i4.jpg","/pic/i5.jpg","/pic/i6.jpg","/pic/i7.jpg","/pic/i8.jpg","/pic/i9.jpg","/pic/i10.jpg","/pic/i11.jpg","/pic/i12.jpg","/pic/i13.jpg"};
         int nums = 0;
         for (int i = 1;i<=(int)(panelHieght/180);i++){
             for(int j = 0;j<(int)(panelWidth/274);j++){
                 final int itemNumber = nums;
-                //ImageIcon rawIcon = new ImageIcon(getClass().getResource(menuImages[nums]));
-                //RoundedImageIcon icon = new RoundedImageIcon(rawIcon.getImage(), buttonWidth-2, buttonHeight-2, 50); // 24 = corner radius, tweak to match your button curve
     
                 foodCard fc = new foodCard();
                 fc.setVisible(true);
                 fc.setLocation(xPos, yPos);
                 fc.setBounds(xPos, yPos, buttonWidth, buttonHeight);
+                fc.setFoodName(menuItems[nums]);
+                fc.setButtonImage(menuImages[itemNumber]);
 
                 /*JButton button = new JButton("0", icon);
                 button.setFont(button.getFont().deriveFont(60f));   
