@@ -179,7 +179,7 @@ public class adminWindow extends javax.swing.JFrame {
         businessLogoLabel = new javax.swing.JLabel();
         openFIleSystemButton = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/hide.png"))); // NOI18N
         hideButton.addActionListener(this::hideButtonActionPerformed);

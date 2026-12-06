@@ -48,7 +48,7 @@ public class uploadsWindow extends javax.swing.JFrame {
         title = new javax.swing.JLabel();
         statusLabel = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         uploadButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         uploadButton.setText("Upload");

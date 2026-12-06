@@ -57,7 +57,7 @@ public class cardPaymentWindow extends javax.swing.JFrame {
         feeDescription = new javax.swing.JLabel();
         feeAmount = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/hide.png"))); // NOI18N
         hideButton.addActionListener(this::hideButtonActionPerformed);

@@ -838,7 +838,7 @@ public class mainWindow extends javax.swing.JFrame {
 
     private void payFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyTyped
 
-        if (Character.isDigit(evt.getKeyChar())) {
+        if ( (Character.isDigit(evt.getKeyChar()) || (evt.getKeyChar() == KeyEvent.VK_BACK_SPACE))) {
            cashReceived = Integer.parseInt(payField.getText() + evt.getKeyChar());
            calculateChange(); 
         } else {
