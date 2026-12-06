@@ -4,6 +4,7 @@ package views;
 import java.awt.Color;
 import simple_pos.RoundedImageIcon;
 import java.awt.Toolkit;
+import java.awt.event.KeyEvent;
 import java.awt.print.PrinterException;
 import java.io.IOException;
 import java.text.DecimalFormat;
@@ -266,11 +267,11 @@ public class mainWindow extends javax.swing.JFrame {
             }
         });
         payField.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                payFieldKeyPressed(evt);
-            }
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 payFieldKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                payFieldKeyTyped(evt);
             }
         });
 
@@ -465,9 +466,8 @@ public class mainWindow extends javax.swing.JFrame {
         orderDetailsPanelLayout.setVerticalGroup(
             orderDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, orderDetailsPanelLayout.createSequentialGroup()
-                .addContainerGap(40, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 655, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24))
+                .addGap(0, 31, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 655, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         hideButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/hide.png"))); // NOI18N
@@ -644,11 +644,11 @@ public class mainWindow extends javax.swing.JFrame {
                     .addComponent(hideButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(logOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(EfrisStatusPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(adminButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel3))
+                    .addComponent(adminButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(onlineStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(onlineStatusPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -825,6 +825,8 @@ public class mainWindow extends javax.swing.JFrame {
         payField.setFocusable(true);
         payField.setEnabled(true);
         payField.setText("");
+        cashReceived = 0;
+        balanceLabel.setText("Change due: 0");
         payField.requestFocusInWindow();
     }//GEN-LAST:event_exactAmountButtonActionPerformed
 
@@ -834,10 +836,15 @@ public class mainWindow extends javax.swing.JFrame {
         //payField.setEnabled(false);
     }//GEN-LAST:event_payFieldFocusLost
 
-    private void payFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyPressed
-        calculateChange();
-        System.out.println("fdsdfghfd");
-    }//GEN-LAST:event_payFieldKeyPressed
+    private void payFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyTyped
+
+        if (Character.isDigit(evt.getKeyChar())) {
+           cashReceived = Integer.parseInt(payField.getText() + evt.getKeyChar());
+           calculateChange(); 
+        } else {
+           evt.consume(); // block non-digits
+        }
+    }//GEN-LAST:event_payFieldKeyTyped
 
     ArrayList<foodCard> orderPanels = new ArrayList<>();
     
