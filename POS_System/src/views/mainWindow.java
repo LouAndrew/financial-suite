@@ -190,11 +190,11 @@ public class mainWindow extends javax.swing.JFrame {
         payField = new javax.swing.JTextField();
         totalValueLabel = new javax.swing.JLabel();
         balanceLabel = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        cashButton1 = new javax.swing.JButton();
+        cashButton2 = new javax.swing.JButton();
         exactAmountButton = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        cashButton4 = new javax.swing.JButton();
+        cashButton3 = new javax.swing.JButton();
         mobileMoneyPaymentButton = new javax.swing.JButton();
         cashPaymentButton = new javax.swing.JButton();
         cardPaymentButton = new javax.swing.JButton();
@@ -282,19 +282,19 @@ public class mainWindow extends javax.swing.JFrame {
         balanceLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         balanceLabel.setText("Change due: 0");
 
-        jButton1.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
-        jButton1.setText("5,000");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        cashButton1.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        cashButton1.setText("5,000");
+        cashButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                cashButton1ActionPerformed(evt);
             }
         });
 
-        jButton2.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
-        jButton2.setText("10,000");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        cashButton2.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        cashButton2.setText("10,000");
+        cashButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                cashButton2ActionPerformed(evt);
             }
         });
 
@@ -306,19 +306,19 @@ public class mainWindow extends javax.swing.JFrame {
             }
         });
 
-        jButton4.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
-        jButton4.setText("50,000");
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
+        cashButton4.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        cashButton4.setText("50,000");
+        cashButton4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
+                cashButton4ActionPerformed(evt);
             }
         });
 
-        jButton5.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
-        jButton5.setText("20,000");
-        jButton5.addActionListener(new java.awt.event.ActionListener() {
+        cashButton3.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        cashButton3.setText("20,000");
+        cashButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton5ActionPerformed(evt);
+                cashButton3ActionPerformed(evt);
             }
         });
 
@@ -373,9 +373,9 @@ public class mainWindow extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addContainerGap(16, Short.MAX_VALUE)
-                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cashButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cashButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(137, 137, 137))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -398,9 +398,9 @@ public class mainWindow extends javax.swing.JFrame {
                                 .addGroup(jPanel2Layout.createSequentialGroup()
                                     .addComponent(exactAmountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(cashButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(cashButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -441,12 +441,12 @@ public class mainWindow extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(exactAmountButton, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cashButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cashButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cashButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cashButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(balanceLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -716,38 +716,44 @@ public class mainWindow extends javax.swing.JFrame {
         dispose();
     }//GEN-LAST:event_logOutButtonActionPerformed
 
+    private adminWindow adminwindow;
     private void adminButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_adminButtonActionPerformed
-        adminWindow aw = new adminWindow();
-        aw.setVisible(true);
+        if (adminwindow == null || !adminwindow.isDisplayable()) {
+           adminwindow = new adminWindow();
+           adminwindow.setVisible(true);
+        } else {
+           adminwindow.toFront();
+           adminwindow.requestFocus();
+        }
     }//GEN-LAST:event_adminButtonActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void cashButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton1ActionPerformed
         cashReceived = 5000;
         payField.setEditable(true);
         payField.setText("5,000");
         calculateChange();
         payField.setEditable(false);
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_cashButton1ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton11ActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void cashButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton4ActionPerformed
         cashReceived = 50000;
         payField.setEditable(true);
         payField.setText("50,000");
         calculateChange();
         payField.setEditable(false);
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_cashButton4ActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+    private void cashButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton3ActionPerformed
         cashReceived = 20000;
         payField.setEditable(true);
         payField.setText("20,000");
         calculateChange();
         payField.setEditable(false);
-    }//GEN-LAST:event_jButton5ActionPerformed
+    }//GEN-LAST:event_cashButton3ActionPerformed
 
     private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
         // TODO add your handling code here:
@@ -773,27 +779,45 @@ public class mainWindow extends javax.swing.JFrame {
         payField.setText("");
     }//GEN-LAST:event_payFieldMouseClicked
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void cashButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton2ActionPerformed
         cashReceived = 10000;
         payField.setEditable(true);
         payField.setText("10,000");
         calculateChange();
         payField.setEditable(false);
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_cashButton2ActionPerformed
 
+    private cashPaymentWindow cashWindow;
     private void cashPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashPaymentButtonActionPerformed
-        cashPaymentWindow cp = new cashPaymentWindow();
-        cp.setVisible(true);
+        if (cashWindow == null || !cashWindow.isDisplayable()) {
+           cashWindow = new cashPaymentWindow();
+           cashWindow.setVisible(true);
+        } else {
+           cashWindow.toFront();
+           cashWindow.requestFocus();
+        }
     }//GEN-LAST:event_cashPaymentButtonActionPerformed
 
+    private mobileMoneyPaymentWindow mobileMoneyWindow;
     private void mobileMoneyPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mobileMoneyPaymentButtonActionPerformed
-        mobileMoneyPaymentWindow mmp = new mobileMoneyPaymentWindow();
-        mmp.setVisible(true);
+        if (mobileMoneyWindow == null || !mobileMoneyWindow.isDisplayable()) {
+           mobileMoneyWindow = new mobileMoneyPaymentWindow();
+           mobileMoneyWindow.setVisible(true);
+        } else {
+           mobileMoneyWindow.toFront();
+           mobileMoneyWindow.requestFocus();
+        }
     }//GEN-LAST:event_mobileMoneyPaymentButtonActionPerformed
 
+    private cardPaymentWindow cardWindow;
     private void cardPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardPaymentButtonActionPerformed
-        cardPaymentWindow cpw = new cardPaymentWindow();
-        cpw.setVisible(true);
+        if (cardWindow == null || !cardWindow.isDisplayable()) {
+           cardWindow = new cardPaymentWindow();
+           cardWindow.setVisible(true);
+        } else {
+           cardWindow.toFront();
+           cardWindow.requestFocus();
+        }
     }//GEN-LAST:event_cardPaymentButtonActionPerformed
 
     private void exactAmountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exactAmountButtonActionPerformed
@@ -913,13 +937,16 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JButton adminButton;
     private javax.swing.JLabel balanceLabel;
     private javax.swing.JButton cardPaymentButton;
+    private javax.swing.JButton cashButton1;
+    private javax.swing.JButton cashButton2;
+    private javax.swing.JButton cashButton3;
+    private javax.swing.JButton cashButton4;
     private javax.swing.JButton cashPaymentButton;
     private javax.swing.JButton clearButton;
     private javax.swing.JButton closeButton;
     private javax.swing.JButton exactAmountButton;
     private javax.swing.JPanel foodPanel;
     private javax.swing.JButton hideButton;
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton11;
     private javax.swing.JButton jButton12;
@@ -927,9 +954,6 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JButton jButton14;
     private javax.swing.JButton jButton15;
     private javax.swing.JButton jButton16;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

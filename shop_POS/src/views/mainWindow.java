@@ -708,9 +708,15 @@ public class mainWindow extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_cardPaymentButtonActionPerformed
 
+    private dashBoard dashboardWindow;
     private void dashBoardButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashBoardButtonActionPerformed
-       dashBoard db = new dashBoard();
-       db.setVisible(true);
+        if (dashboardWindow == null || !loyaltyWindow.isDisplayable()) {
+           dashboardWindow = new dashBoard();
+           dashboardWindow.setVisible(true);
+        } else {
+           dashboardWindow.toFront();
+           dashboardWindow.requestFocus();
+        }
     }//GEN-LAST:event_dashBoardButtonActionPerformed
 
     public void setTillNo(String tillNo){
