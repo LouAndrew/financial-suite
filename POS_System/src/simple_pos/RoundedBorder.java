@@ -11,7 +11,7 @@ public class RoundedBorder extends AbstractBorder {
     private int   thickness;
     private Color fillColor;
 
-    public RoundedBorder(Color borderColor, int radius, int thickness) {
+    public RoundedBorder(int radius, Color borderColor, int thickness) {
         this.borderColor = borderColor;
         this.radius      = radius;
         this.thickness   = thickness;

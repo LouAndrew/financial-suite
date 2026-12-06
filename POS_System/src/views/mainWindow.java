@@ -266,6 +266,9 @@ public class mainWindow extends javax.swing.JFrame {
             }
         });
         payField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                payFieldKeyPressed(evt);
+            }
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 payFieldKeyReleased(evt);
             }
@@ -804,8 +807,13 @@ public class mainWindow extends javax.swing.JFrame {
     private void payFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_payFieldFocusLost
         payField.setEditable(false);
         payField.setFocusable(false);
-        payField.setEnabled(false);
+        //payField.setEnabled(false);
     }//GEN-LAST:event_payFieldFocusLost
+
+    private void payFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyPressed
+        calculateChange();
+        System.out.println("fdsdfghfd");
+    }//GEN-LAST:event_payFieldKeyPressed
 
     ArrayList<foodCard> orderPanels = new ArrayList<>();
     

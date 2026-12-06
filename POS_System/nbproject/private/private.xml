@@ -10,6 +10,10 @@
             <file>file:/home/louis/Documents/farmsms/POS_System/src/views/closeRegisterWindow.java</file>
             <file>file:/home/louis/Documents/farmsms/POS_System/src/views/businessRegistrationWindow.java</file>
             <file>file:/home/louis/Documents/farmsms/POS_System/src/simple_pos/RoundedImageIcon.java</file>
+            <file>file:/home/louis/Documents/farmsms/POS_System/src/views/cardPaymentWindow.java</file>
+            <file>file:/home/louis/Documents/farmsms/POS_System/src/views/cashPaymentWindow.java</file>
+            <file>file:/home/louis/Documents/farmsms/POS_System/src/views/mobileMoneyPaymentWindow.java</file>
+            <file>file:/home/louis/Documents/farmsms/POS_System/src/views/foodCard.java</file>
         </group>
     </open-files>
 </project-private>
