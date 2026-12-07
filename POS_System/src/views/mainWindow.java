@@ -2,24 +2,13 @@
 package views;
 
 import java.awt.Color;
-import simple_pos.RoundedImageIcon;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
-import java.awt.print.PrinterException;
 import java.io.IOException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
 import java.util.concurrent.ExecutionException;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-import static javax.swing.SwingConstants.TOP;
-import javax.swing.table.DefaultTableModel;
 import simple_pos.RoundedBorder;
 
 /**
@@ -27,14 +16,7 @@ import simple_pos.RoundedBorder;
  * @author louis
  */
 public class mainWindow extends javax.swing.JFrame {
-
-    String cashierUserName;
-    String establishMentname = "Awesome market";
-    String country = "Uganda";
-    String phoneNumber = "+256 781188934";
-    String road = "Kampala road";
-    String address = "1234";
-    String city = "Kampala";
+    
     public mainWindow() {        
         setUndecorated(true);
         //setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -65,86 +47,6 @@ public class mainWindow extends javax.swing.JFrame {
                 new Color(0x2E3A22),   // border colour 
                 12, 1                  // radius, thickness
         );
-
-    public void addtable(int id, String name, int qty, double price) {
-        
-    }
-    
-    public void cal(){
-    
-    }
-    
-  /* public void Bill() {
-        // bill print
-        
-        /*try {
-            
-            recieptPanel.setText("                         "+establishMentname+" \n");
-            recieptPanel.setText(recieptPanel.getText() + "                        "+address+"/ "+road+", \n");
-            recieptPanel.setText(recieptPanel.getText() + "                         "+city+", "+country+", \n");
-            recieptPanel.setText(recieptPanel.getText() + "                         "+phoneNumber+", \n");
-            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------------\n");
-            recieptPanel.setText(recieptPanel.getText() + "  Item \t\tQty \tPrice" +"\n");
-            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------------\n");
-            
-            DefaultTableModel df = (DefaultTableModel) orderTable.getModel();
-            
-            // get table Product details
-            
-            for (int i = 0; i < orderTable.getRowCount(); i++) {
-                
-                String Name = df.getValueAt(i, 1).toString();
-                String Qty = df.getValueAt(i, 2).toString();
-                String Price = df.getValueAt(i, 3).toString();
-                
-                recieptPanel.setText(recieptPanel.getText() +" "+ Name+"\t\t"+Qty +"\t"+Price + "\n");
-            }
-            
-            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------------\n");
-            recieptPanel.setText(recieptPanel.getText() + "Sub Total : " + totalValueLabel.getText() +"\n");
-            recieptPanel.setText(recieptPanel.getText() + "Cash      : " + payField.getText() +"\n");
-            recieptPanel.setText(recieptPanel.getText() + "Balance   : " + balanceLabel.getText() +"\n");
-            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------------\n");
-            recieptPanel.setText(recieptPanel.getText() + "              Thanks For Your Business...!"+"\n");
-            recieptPanel.setText(recieptPanel.getText() + "-------------------------------------------------\n");
-            recieptPanel.setText(recieptPanel.getText() + "                 Software by LouisAndrew"+"\n");
-            
-           
-       
-            
-        } catch (Exception e) {
-            
-            JOptionPane.showMessageDialog(this, e, "Error", JOptionPane.ERROR_MESSAGE);
-            
-            
-        }*/
- 
-   /*public void pay(){
-   // pat btn action
-
-    String totalText = totalValueLabel.getText();
-    String payText = payField.getText();
-
-    // Check if the total or pay fields are empty or null
-    
-    try {
-        if (payField.getText().isEmpty()){
-            payField.setText("0");
-        }
-        double tot = Double.parseDouble(totalText);
-        double paid = Double.parseDouble(payText);
-        double balance = paid - tot;
-        DecimalFormat df = new DecimalFormat("00");
-
-        balanceLabel.setText(String.valueOf(df.format(balance)));
-
-        Bill(); // Call your Bill method
-
-    } catch (NumberFormatException e) {
-        // Handle invalid number format
-        JOptionPane.showMessageDialog(this, "Please enter valid values Pay", "Input Error", JOptionPane.ERROR_MESSAGE);
-    }
-   }*/
     private int total = 0;
     private int cashReceived = 0;
     private void calculateTotal(){
@@ -200,8 +102,8 @@ public class mainWindow extends javax.swing.JFrame {
         cashPaymentButton = new javax.swing.JButton();
         cardPaymentButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
-        jButton10 = new javax.swing.JButton();
-        jButton11 = new javax.swing.JButton();
+        takeAwayButton = new javax.swing.JButton();
+        dineInButton = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         hideButton = new javax.swing.JButton();
@@ -212,11 +114,11 @@ public class mainWindow extends javax.swing.JFrame {
         );
         logOutButton = new javax.swing.JButton();
         adminButton = new javax.swing.JButton();
-        jButton12 = new javax.swing.JButton();
-        jButton13 = new javax.swing.JButton();
-        jButton14 = new javax.swing.JButton();
-        jButton15 = new javax.swing.JButton();
-        jButton16 = new javax.swing.JButton();
+        allItemsButton = new javax.swing.JButton();
+        breakFastItemsButton = new javax.swing.JButton();
+        mainMealItemsButton = new javax.swing.JButton();
+        drinksButton = new javax.swing.JButton();
+        sidesItemsButton = new javax.swing.JButton();
         jTextField1 = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         onlineStatusPanel = new javax.swing.JPanel();
@@ -350,16 +252,16 @@ public class mainWindow extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         jLabel1.setText("VAT(18%, included): 0");
 
-        jButton10.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
-        jButton10.setText("Take-away");
-        jButton10.setToolTipText("");
+        takeAwayButton.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        takeAwayButton.setText("Take-away");
+        takeAwayButton.setToolTipText("");
 
-        jButton11.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
-        jButton11.setText("Dine-in");
-        jButton11.setToolTipText("");
-        jButton11.addActionListener(new java.awt.event.ActionListener() {
+        dineInButton.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        dineInButton.setText("Dine-in");
+        dineInButton.setToolTipText("");
+        dineInButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton11ActionPerformed(evt);
+                dineInButtonActionPerformed(evt);
             }
         });
 
@@ -403,9 +305,9 @@ public class mainWindow extends javax.swing.JFrame {
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                     .addComponent(cashButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(dineInButton, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton10, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(takeAwayButton, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -422,8 +324,8 @@ public class mainWindow extends javax.swing.JFrame {
                 .addComponent(clearButton)
                 .addGap(26, 26, 26)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton10, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(takeAwayButton, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(dineInButton, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel2)
                 .addGap(18, 18, Short.MAX_VALUE)
@@ -504,44 +406,44 @@ public class mainWindow extends javax.swing.JFrame {
             }
         });
 
-        jButton12.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton12.setText("All");
-        jButton12.addActionListener(new java.awt.event.ActionListener() {
+        allItemsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        allItemsButton.setText("All");
+        allItemsButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton12ActionPerformed(evt);
+                allItemsButtonActionPerformed(evt);
             }
         });
 
-        jButton13.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton13.setText("Breakfast");
-        jButton13.addActionListener(new java.awt.event.ActionListener() {
+        breakFastItemsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        breakFastItemsButton.setText("Breakfast");
+        breakFastItemsButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton13ActionPerformed(evt);
+                breakFastItemsButtonActionPerformed(evt);
             }
         });
 
-        jButton14.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton14.setText("Mains");
-        jButton14.addActionListener(new java.awt.event.ActionListener() {
+        mainMealItemsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        mainMealItemsButton.setText("Mains");
+        mainMealItemsButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton14ActionPerformed(evt);
+                mainMealItemsButtonActionPerformed(evt);
             }
         });
 
-        jButton15.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton15.setText("Drinks");
-        jButton15.setToolTipText("");
-        jButton15.addActionListener(new java.awt.event.ActionListener() {
+        drinksButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        drinksButton.setText("Drinks");
+        drinksButton.setToolTipText("");
+        drinksButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton15ActionPerformed(evt);
+                drinksButtonActionPerformed(evt);
             }
         });
 
-        jButton16.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        jButton16.setText("Sides");
-        jButton16.addActionListener(new java.awt.event.ActionListener() {
+        sidesItemsButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
+        sidesItemsButton.setText("Sides");
+        sidesItemsButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton16ActionPerformed(evt);
+                sidesItemsButtonActionPerformed(evt);
             }
         });
 
@@ -612,15 +514,15 @@ public class mainWindow extends javax.swing.JFrame {
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(jTextField1)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(allItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(breakFastItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(35, 35, 35)
-                                        .addComponent(jButton14, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(mainMealItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(44, 44, 44)
-                                        .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(sidesItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(39, 39, 39)
-                                        .addComponent(jButton15, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                        .addComponent(drinksButton, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                         .addGap(15, 15, 15)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -654,11 +556,11 @@ public class mainWindow extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton14, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton15, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(allItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(breakFastItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mainMealItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(sidesItemsButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(drinksButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -735,9 +637,9 @@ public class mainWindow extends javax.swing.JFrame {
         payField.setEditable(false);
     }//GEN-LAST:event_cashButton1ActionPerformed
 
-    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+    private void dineInButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dineInButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton11ActionPerformed
+    }//GEN-LAST:event_dineInButtonActionPerformed
 
     private void cashButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton4ActionPerformed
         cashReceived = 50000;
@@ -755,25 +657,25 @@ public class mainWindow extends javax.swing.JFrame {
         payField.setEditable(false);
     }//GEN-LAST:event_cashButton3ActionPerformed
 
-    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+    private void breakFastItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_breakFastItemsButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton13ActionPerformed
+    }//GEN-LAST:event_breakFastItemsButtonActionPerformed
 
-    private void jButton14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton14ActionPerformed
+    private void mainMealItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mainMealItemsButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton14ActionPerformed
+    }//GEN-LAST:event_mainMealItemsButtonActionPerformed
 
-    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
+    private void drinksButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_drinksButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton15ActionPerformed
+    }//GEN-LAST:event_drinksButtonActionPerformed
 
-    private void jButton16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton16ActionPerformed
+    private void sidesItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sidesItemsButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton16ActionPerformed
+    }//GEN-LAST:event_sidesItemsButtonActionPerformed
 
-    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+    private void allItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allItemsButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton12ActionPerformed
+    }//GEN-LAST:event_allItemsButtonActionPerformed
 
     private void payFieldMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_payFieldMouseClicked
         payField.setText("");
@@ -942,7 +844,9 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JLabel EfrisStatusLabel;
     private javax.swing.JPanel EfrisStatusPanel;
     private javax.swing.JButton adminButton;
+    private javax.swing.JButton allItemsButton;
     private javax.swing.JLabel balanceLabel;
+    private javax.swing.JButton breakFastItemsButton;
     private javax.swing.JButton cardPaymentButton;
     private javax.swing.JButton cashButton1;
     private javax.swing.JButton cashButton2;
@@ -951,16 +855,11 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JButton cashPaymentButton;
     private javax.swing.JButton clearButton;
     private javax.swing.JButton closeButton;
+    private javax.swing.JButton dineInButton;
+    private javax.swing.JButton drinksButton;
     private javax.swing.JButton exactAmountButton;
     private javax.swing.JPanel foodPanel;
     private javax.swing.JButton hideButton;
-    private javax.swing.JButton jButton10;
-    private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
-    private javax.swing.JButton jButton13;
-    private javax.swing.JButton jButton14;
-    private javax.swing.JButton jButton15;
-    private javax.swing.JButton jButton16;
     private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -970,12 +869,15 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JButton logOutButton;
+    private javax.swing.JButton mainMealItemsButton;
     private javax.swing.JButton mobileMoneyPaymentButton;
     private javax.swing.JLabel onlineStatusLabel;
     private javax.swing.JPanel onlineStatusPanel;
     private javax.swing.JPanel orderDetailsPanel;
     private javax.swing.JButton payButton;
     private javax.swing.JTextField payField;
+    private javax.swing.JButton sidesItemsButton;
+    private javax.swing.JButton takeAwayButton;
     private javax.swing.JLabel totalValueLabel;
     // End of variables declaration//GEN-END:variables
 }

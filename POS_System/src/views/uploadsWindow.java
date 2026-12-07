@@ -12,14 +12,19 @@ import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author louis
  */
 public class uploadsWindow extends javax.swing.JFrame {
+    private File selectedImage;
     
     /**
      * Creates new form uploadsWindow
@@ -124,6 +129,22 @@ public class uploadsWindow extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void uploadButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uploadButtonActionPerformed
+        if (selectedImage != null) {
+            Path destinationDirectory = Path.of(System.getProperty("user.home"), ".pos_system", "images");
+            Path destination = destinationDirectory.resolve(selectedImage.getName());
+            try {
+                Files.createDirectories(destinationDirectory);
+                if (!selectedImage.toPath().toAbsolutePath().normalize()
+                        .equals(destination.toAbsolutePath().normalize())) {
+                    Files.copy(selectedImage.toPath(), destination, StandardCopyOption.REPLACE_EXISTING);
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "Could not save the selected image:\n" + ex.getMessage(),
+                        "Image upload error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+
         openRegisterWindow ow = new openRegisterWindow();
         ow.setVisible(true);
         this.dispose();
@@ -150,21 +171,12 @@ public class uploadsWindow extends javax.swing.JFrame {
         
         if(result==JFileChooser.APPROVE_OPTION){
             File selectedFile = jf.getSelectedFile();
-            String path = selectedFile.getAbsolutePath();
-
-            File destDir = new File(System.getProperty("user.home") + "/.pos_system/images");
-            destDir.mkdirs();
-            File destFile = new File(destDir,selectedFile.getName());
-            try {
-                java.nio.file.Files.copy(selectedFile.toPath(),destFile.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException ex) {
-                System.getLogger(uploadsWindow.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
-            
-            ImageIcon icon = new ImageIcon(path);
+            ImageIcon icon = new ImageIcon(selectedFile.getAbsolutePath());
             Image scaled = icon.getImage().getScaledInstance(150,150,Image.SCALE_SMOOTH);
             ImageIcon icn = new ImageIcon(scaled);
             openFIleSystemButton.setIcon(icn);
+            this.selectedImage = selectedFile;
+            statusLabel.setText(selectedFile.getName());
         }
     }//GEN-LAST:event_openFIleSystemButtonActionPerformed
 

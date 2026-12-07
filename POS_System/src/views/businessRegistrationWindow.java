@@ -8,6 +8,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import simple_pos.BusinessSettingsDAO;
 
 /**
  *
@@ -208,10 +210,41 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_businessAddressFieldActionPerformed
 
     private void registerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerButtonActionPerformed
+        String name = businessNameField.getText().trim();
+        if (name.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter a business name.", "Business registration",
+                    JOptionPane.WARNING_MESSAGE);
+            businessNameField.requestFocusInWindow();
+            return;
+        }
+
+        String address = businessAddressField.getText().trim();
+        String location = businessLocationField.getText().trim();
+        if (!location.isEmpty()) {
+            address = address.isEmpty() ? location : address + ", " + location;
+        }
+
+        try {
+            new BusinessSettingsDAO().save(
+                    name,
+                    nullableValue(address),
+                    nullableValue(businessNumberField.getText()),
+                    nullableValue(jTextField2.getText()));
+        } catch (java.sql.SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not save business details to PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         uploadsWindow ow = new uploadsWindow();
         ow.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_registerButtonActionPerformed
+
+    private String nullableValue(String value) {
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
 
     private void businessNameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_businessNameFieldActionPerformed
         // TODO add your handling code here:

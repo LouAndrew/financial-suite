@@ -76,7 +76,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
         hideButton = new javax.swing.JButton();
         closeButton = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         title.setFont(new java.awt.Font("Inter", 1, 25)); // NOI18N
         title.setText("Close register");

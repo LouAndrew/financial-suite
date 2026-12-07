@@ -56,7 +56,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
         label5 = new javax.swing.JLabel();
         title = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         closeButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/close.png"))); // NOI18N
         closeButton.addActionListener(this::closeButtonActionPerformed);

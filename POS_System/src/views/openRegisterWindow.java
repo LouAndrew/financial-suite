@@ -11,13 +11,19 @@ import javax.swing.JFrame;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import simple_pos.RegisterSessionDAO;
+import simple_pos.RegisterSessionDAO.StaffChoice;
 
 /**
  *
  * @author louis
  */
 public class openRegisterWindow extends javax.swing.JFrame {
-    
+    private List<StaffChoice> activeStaff = List.of();
 
     /**
      * Creates new form registerWindow
@@ -28,6 +34,10 @@ public class openRegisterWindow extends javax.swing.JFrame {
         initComponents();
         moveWindow(this);
         setCurrentDateTime();
+        loadStaff();
+        terminalComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {"front-counter"}));
+        terminalComboBox.setEditable(true);
+        startingCashField.setText("0.00");
         
     }
 
@@ -73,9 +83,6 @@ public class openRegisterWindow extends javax.swing.JFrame {
 
         dateField.addActionListener(this::dateFieldActionPerformed);
 
-        terminalComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        cashierComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cashierComboBox.addActionListener(this::cashierComboBoxActionPerformed);
 
         label1.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
@@ -190,6 +197,44 @@ public class openRegisterWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void openRegisterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_openRegisterButtonActionPerformed
+        int selectedCashierIndex = cashierComboBox.getSelectedIndex();
+        if (selectedCashierIndex < 0 || selectedCashierIndex >= activeStaff.size()) {
+            JOptionPane.showMessageDialog(this, "Add an active staff member before opening a register.",
+                    "No cashier available", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        StaffChoice cashier = activeStaff.get(selectedCashierIndex);
+
+        String terminal = String.valueOf(terminalComboBox.getEditor().getItem()).trim();
+        if (terminal.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter a register/terminal name.",
+                    "Invalid register", JOptionPane.WARNING_MESSAGE);
+            terminalComboBox.requestFocusInWindow();
+            return;
+        }
+
+        BigDecimal startingCash;
+        try {
+            startingCash = new BigDecimal(startingCashField.getText().trim());
+            if (startingCash.signum() < 0) {
+                throw new NumberFormatException("Starting cash cannot be negative.");
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Enter a valid non-negative starting cash amount.",
+                    "Invalid starting cash", JOptionPane.WARNING_MESSAGE);
+            startingCashField.requestFocusInWindow();
+            return;
+        }
+
+        try {
+            new RegisterSessionDAO().open(cashier.getId(), terminal, startingCash,
+                    nullableValue(NotesField.getText()));
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not open the register in PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         mainWindow mw = new mainWindow();
         mw.setVisible(true);
         this.dispose();
@@ -213,6 +258,28 @@ public class openRegisterWindow extends javax.swing.JFrame {
         String str = dateTime.format(formatter);
         dateField.setText(str);
         dateField.setEditable(false);
+    }
+
+    private void loadStaff() {
+        try {
+            activeStaff = new RegisterSessionDAO().findActiveStaff();
+            String[] cashierNames = activeStaff.stream().map(StaffChoice::toString).toArray(String[]::new);
+            cashierComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(cashierNames));
+            if (activeStaff.isEmpty()) {
+                openRegisterButton.setEnabled(false);
+                JOptionPane.showMessageDialog(this, "No active staff found. Add staff before opening a register.",
+                        "No cashier available", JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (SQLException ex) {
+            openRegisterButton.setEnabled(false);
+            JOptionPane.showMessageDialog(this, "Could not load active staff from PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private String nullableValue(String value) {
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     private int x = 0;

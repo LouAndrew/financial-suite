@@ -1,0 +1,162 @@
+POS SYSTEM DATABASE STRUCTURE (PostgreSQL, database: pos_db)
+=============================================================
+
+OVERVIEW
+--------
+10 tables in 4 groups:
+  Menu:             category, menu_item, modifier_group, modifier_option
+  People / shifts:  staff, register_session
+  Sales:            customer_order, order_item, order_item_modifier
+  Config:           business_settings
+
+
+TABLES
+======
+
+business_settings        (one row: shop details used on receipts)
+-----------------------------------------------------------------
+  id              SERIAL        PRIMARY KEY
+  name            TEXT          NOT NULL
+  address         TEXT
+  phone           TEXT
+  tin             TEXT          (URA Tax Identification Number)
+  vat_rate        NUMERIC(5,2)  NOT NULL, DEFAULT 18.00
+  receipt_footer  TEXT
+
+
+staff
+-----
+  id              SERIAL        PRIMARY KEY
+  full_name       TEXT          NOT NULL
+  username        TEXT          NOT NULL, UNIQUE
+  password_hash   TEXT          NOT NULL
+  role            TEXT          NOT NULL, CHECK in ('ADMIN', 'CASHIER')
+  is_active       BOOLEAN       NOT NULL, DEFAULT TRUE
+  created_at      TIMESTAMP     NOT NULL, DEFAULT now()
+
+
+category
+--------
+  id              SERIAL        PRIMARY KEY
+  name            TEXT          NOT NULL, UNIQUE
+
+
+menu_item
+---------
+  id                    SERIAL        PRIMARY KEY
+  category_id           INTEGER       FOREIGN KEY -> category(id)
+  name                  TEXT          NOT NULL
+  base_price            NUMERIC(10,2) NOT NULL, CHECK >= 0
+  image_path            TEXT          (e.g. /pic/i1.jpg)
+  efris_commodity_code  TEXT          (URA commodity/tax classification)
+  vat_rate              NUMERIC(5,2)  NOT NULL, DEFAULT 18.00
+  is_available          BOOLEAN       NOT NULL, DEFAULT TRUE
+
+
+modifier_group           (a set of choices on an item, e.g. "Choose your drink")
+-----------------------------------------------------------------------------
+  id              SERIAL        PRIMARY KEY
+  menu_item_id    INTEGER       NOT NULL, FOREIGN KEY -> menu_item(id) ON DELETE CASCADE
+  name            TEXT          NOT NULL
+  is_required     BOOLEAN       NOT NULL, DEFAULT FALSE
+  max_select      INTEGER       NOT NULL, DEFAULT 1  (1 = single choice)
+
+
+modifier_option          (a choice inside a group, e.g. "Pepsi")
+-----------------------------------------------------------------
+  id                  SERIAL        PRIMARY KEY
+  modifier_group_id   INTEGER       NOT NULL, FOREIGN KEY -> modifier_group(id) ON DELETE CASCADE
+  name                TEXT          NOT NULL
+  price_delta         NUMERIC(10,2) NOT NULL, DEFAULT 0  (extra charge, 0 = included)
+
+
+register_session         (one cashier shift on one till)
+-----------------------------------------------------------
+  id              SERIAL        PRIMARY KEY
+  staff_id        INTEGER       NOT NULL, FOREIGN KEY -> staff(id)
+  terminal_id     TEXT          NOT NULL, DEFAULT 'front-counter'
+  opened_at       TIMESTAMP     NOT NULL, DEFAULT now()
+  closed_at       TIMESTAMP     (NULL while the register is open)
+  starting_cash   NUMERIC(10,2) NOT NULL, DEFAULT 0
+  counted_cash    NUMERIC(10,2) (entered by the cashier at close)
+  notes           TEXT
+
+
+customer_order
+--------------
+  id                        SERIAL        PRIMARY KEY
+  register_session_id       INTEGER       NOT NULL, FOREIGN KEY -> register_session(id)
+  staff_id                  INTEGER       NOT NULL, FOREIGN KEY -> staff(id)
+  created_at                TIMESTAMP     NOT NULL, DEFAULT now()
+  subtotal                  NUMERIC(10,2) NOT NULL, DEFAULT 0
+  total                     NUMERIC(10,2) NOT NULL, DEFAULT 0
+  payment_method            TEXT          NOT NULL, CHECK in ('CASH', 'CARD', 'MOBILE_MONEY')
+  cash_received             NUMERIC(10,2)
+  balance                   NUMERIC(10,2)
+  efris_status              TEXT          NOT NULL, DEFAULT 'PENDING',
+                                          CHECK in ('PENDING', 'SUBMITTED', 'FAILED')
+  efris_fiscal_doc_no       TEXT          (returned by URA)
+  efris_verification_code   TEXT          (returned by URA)
+  efris_submitted_at        TIMESTAMP
+
+  Note: named customer_order because ORDER is a reserved SQL word.
+
+
+order_item
+----------
+  id              SERIAL        PRIMARY KEY
+  order_id        INTEGER       NOT NULL, FOREIGN KEY -> customer_order(id) ON DELETE CASCADE
+  menu_item_id    INTEGER       NOT NULL, FOREIGN KEY -> menu_item(id)
+  quantity        INTEGER       NOT NULL, CHECK > 0
+  unit_price      NUMERIC(10,2) NOT NULL  (price at time of sale)
+  line_total      NUMERIC(10,2) NOT NULL
+
+
+order_item_modifier      (which modifier options were picked on an order line)
+------------------------------------------------------------------------------
+  id                    SERIAL    PRIMARY KEY
+  order_item_id         INTEGER   NOT NULL, FOREIGN KEY -> order_item(id) ON DELETE CASCADE
+  modifier_option_id    INTEGER   NOT NULL, FOREIGN KEY -> modifier_option(id)
+
+
+RELATIONSHIPS (one -> many)
+===========================
+  category          -> menu_item
+  menu_item         -> modifier_group
+  modifier_group    -> modifier_option
+  staff             -> register_session
+  register_session  -> customer_order
+  staff             -> customer_order
+  customer_order    -> order_item
+  menu_item         -> order_item
+  order_item        -> order_item_modifier
+  modifier_option   -> order_item_modifier
+
+  business_settings has no relationships.
+
+
+INDEXES
+=======
+  idx_menu_item_category     menu_item(category_id)
+  idx_order_register         customer_order(register_session_id)
+  idx_order_created_at       customer_order(created_at)
+  idx_order_item_order       order_item(order_id)
+  idx_order_efris_status     customer_order(efris_status)
+
+
+NOTES
+=====
+  - Do not DELETE menu items that have been sold; order_item references
+    menu_item, so Postgres will refuse. Set is_available = FALSE instead.
+  - Every order needs an open register_session (register_session_id is NOT NULL).
+  - unit_price on order_item keeps history correct if menu prices change later.
+
+
+SUGGESTED ADDITIONS (not in the database yet)
+=============================================
+  customer_order:  order_type (DINE_IN / TAKEAWAY)
+  customer_order:  status (COMPLETED / VOIDED / REFUNDED)
+  customer_order:  efris_attempts, efris_last_error
+  order_item:      item_name, vat_rate (snapshot at time of sale, for EFRIS)
+  new table:       cash_movement (register_session_id, amount, reason, created_at)
+                   for cash payouts and drops during a shift

@@ -47,7 +47,7 @@ public class managerApproval extends javax.swing.JFrame {
         hideButton = new javax.swing.JButton();
         closeButton = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         approvalHeading.setFont(new java.awt.Font("Inter", 1, 30)); // NOI18N
         approvalHeading.setText("Manager approval");

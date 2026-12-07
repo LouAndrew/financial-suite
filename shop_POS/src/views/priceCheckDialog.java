@@ -51,7 +51,7 @@ public class priceCheckDialog extends javax.swing.JFrame {
         itemCodeLabel = new javax.swing.JLabel();
         priceCheckGuideLabel = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         checkAnotherButton.setFont(new java.awt.Font("Inter", 0, 18)); // NOI18N
         checkAnotherButton.setText("Check another");
