@@ -8,21 +8,46 @@ import java.awt.Image;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.io.File;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.TemporalAdjusters;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import javax.swing.JOptionPane;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
+import javax.swing.RowFilter;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import simple_pos.AdminDAO;
+import simple_pos.BusinessSettingsDAO;
+import simple_pos.BusinessSettingsDAO.Settings;
+import simple_pos.RegisterSessionDAO;
 /**
  *
  * @author louis
  */
 public class adminWindow extends javax.swing.JFrame {
-    
+    private final AdminDAO adminDAO = new AdminDAO();
+    private TableRowSorter<DefaultTableModel> menuItemsSorter;
+
 
     /**
      * Creates new form adminWindow
@@ -33,7 +58,351 @@ public class adminWindow extends javax.swing.JFrame {
         
         moveWindow(this);
         initComponents();
+        wireAdminActions();
         togglePanel("dashboard");
+    }
+
+    private void wireAdminActions() {
+        addItemButton.addActionListener(evt -> addMenuItem());
+        clearItemButton.addActionListener(evt -> {
+            newItemNameField.setText("");
+            priceField.setText("");
+            newItemNameField.requestFocusInWindow();
+        });
+        saveSettingsButton.addActionListener(evt -> saveSettings());
+        closeRegisterButton.addActionListener(evt -> closeSelectedRegister());
+        exportCSVButton.addActionListener(evt -> exportOrders());
+        reviewQueueButton.addActionListener(evt -> togglePanel("EFRISQueue"));
+        retryEfrisButton.setEnabled(false);
+        closeRegisterButton.setEnabled(false);
+        registerTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        registerTable.getSelectionModel().addListSelectionListener(evt -> {
+            if (!evt.getValueIsAdjusting()) {
+                updateSelectedRegister();
+            }
+        });
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[] {"Today", "This week", "This month", "All time"}));
+        jComboBox2.addActionListener(evt -> loadReports());
+        searchItemsField.setText("");
+        searchItemsField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent event) {
+                filterMenuItems();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent event) {
+                filterMenuItems();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent event) {
+                filterMenuItems();
+            }
+        });
+    }
+
+    private void refreshData(String panelName) {
+        try {
+            switch (panelName) {
+                case "dashboard" -> loadDashboard();
+                case "menuitems" -> loadMenuItems();
+                case "categories" -> loadCategories();
+                case "orders" -> loadOrders();
+                case "registers" -> loadRegisters();
+                case "staff" -> loadStaff();
+                case "EFRISQueue" -> loadEfrisQueue();
+                case "reports" -> loadReports();
+                case "settings" -> loadSettings();
+                default -> {
+                    return;
+                }
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not load admin data from PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void loadDashboard() throws SQLException {
+        Object[] metrics = adminDAO.findTodayMetrics();
+        salesValueLabel.setText(formatAmount((BigDecimal) metrics[0]));
+        ordersValueLabel.setText(String.valueOf(metrics[1]));
+        avgOrderValueLabel.setText(formatAmount((BigDecimal) metrics[2]));
+        efrisValueLabel.setText(String.valueOf(metrics[3]));
+        ordersWaitingLabel.setText(metrics[3] + " orders waiting on URA");
+    }
+
+    private void loadMenuItems() throws SQLException {
+        setTableData(menuItemsTable, new String[] {"Item", "Category", "Price", "Status"},
+                adminDAO.findMenuItems());
+        @SuppressWarnings("unchecked")
+        DefaultTableModel model = (DefaultTableModel) menuItemsTable.getModel();
+        menuItemsSorter = new TableRowSorter<>(model);
+        menuItemsTable.setRowSorter(menuItemsSorter);
+        filterMenuItems();
+        List<String> categories = adminDAO.findCategoryNames();
+        categoryComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(categories.toArray(String[]::new)));
+    }
+
+    private void loadCategories() throws SQLException {
+        setTableData(categoryTable, new String[] {"Category", "Items"}, adminDAO.findCategories());
+        List<String> categories = adminDAO.findCategoryNames();
+        categoryComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(categories.toArray(String[]::new)));
+    }
+
+    private void loadOrders() throws SQLException {
+        setTableData(ordersTable, new String[] {"#", "Time", "Total", "Payment", "EFRIS"},
+                adminDAO.findOrders());
+    }
+
+    private void loadRegisters() throws SQLException {
+        setTableData(registerTable,
+                new String[] {"ID", "Cashier", "Terminal", "Opened", "Starting cash",
+                    "Expected cash", "Status", "Counted cash"},
+                adminDAO.findRegisters());
+        updateSelectedRegister();
+    }
+
+    private void loadStaff() throws SQLException {
+        setTableData(staffTable, new String[] {"Name", "Username", "Role", "Status"}, adminDAO.findStaff());
+    }
+
+    private void loadEfrisQueue() throws SQLException {
+        setTableData(efrisQueueTable, new String[] {"Order", "Total", "Status", "FDN"},
+                adminDAO.findEfrisQueue());
+    }
+
+    private void loadReports() {
+        try {
+            Timestamp from = null;
+            Timestamp to = Timestamp.valueOf(LocalDateTime.now());
+            LocalDate today = LocalDate.now();
+            String period = String.valueOf(jComboBox2.getSelectedItem());
+            switch (period) {
+                case "Today" -> from = Timestamp.valueOf(today.atStartOfDay());
+                case "This week" -> from = Timestamp.valueOf(today.with(
+                        TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).atStartOfDay());
+                case "This month" -> from = Timestamp.valueOf(today.withDayOfMonth(1).atStartOfDay());
+                case "All time" -> {
+                    from = null;
+                    to = null;
+                }
+                default -> throw new IllegalStateException("Unknown report period: " + period);
+            }
+            Object[] metrics = adminDAO.findReportMetrics(from, to);
+            salesrValue.setText(formatAmount((BigDecimal) metrics[0]));
+            ordersrValue.setText(String.valueOf(metrics[1]));
+            vatrValue.setText(formatAmount((BigDecimal) metrics[2]));
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not load report data from PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void loadSettings() throws SQLException {
+        Settings settings = new BusinessSettingsDAO().find();
+        if (settings == null) {
+            businessNameLabel.setText("");
+            tinField.setText("");
+            vatRareField.setText("18.00");
+            return;
+        }
+        businessNameLabel.setText(settings.getName());
+        tinField.setText(settings.getTin() == null ? "" : settings.getTin());
+        vatRareField.setText(settings.getVatRate().toPlainString());
+    }
+
+    private void addMenuItem() {
+        String name = newItemNameField.getText().trim();
+        String category = (String) categoryComboBox.getSelectedItem();
+        if (name.isEmpty() || category == null) {
+            JOptionPane.showMessageDialog(this, "Enter an item name and create/select a category.",
+                    "Menu item required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        BigDecimal price;
+        try {
+            price = new BigDecimal(priceField.getText().trim());
+            if (price.signum() < 0) {
+                throw new NumberFormatException("Price cannot be negative.");
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Enter a valid non-negative item price.",
+                    "Invalid price", JOptionPane.WARNING_MESSAGE);
+            priceField.requestFocusInWindow();
+            return;
+        }
+
+        try {
+            adminDAO.addMenuItem(name, category, price);
+            newItemNameField.setText("");
+            priceField.setText("");
+            loadMenuItems();
+        } catch (SQLException ex) {
+            showDatabaseError("Could not add the menu item", ex);
+        }
+    }
+
+    private void saveSettings() {
+        String name = businessNameLabel.getText().trim();
+        if (name.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Business name is required.",
+                    "Invalid settings", JOptionPane.WARNING_MESSAGE);
+            businessNameLabel.requestFocusInWindow();
+            return;
+        }
+
+        BigDecimal vatRate;
+        try {
+            vatRate = new BigDecimal(vatRareField.getText().trim());
+            if (vatRate.signum() < 0 || vatRate.compareTo(new BigDecimal("100")) > 0) {
+                throw new NumberFormatException("VAT rate must be between 0 and 100.");
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Enter a VAT rate between 0 and 100.",
+                    "Invalid VAT rate", JOptionPane.WARNING_MESSAGE);
+            vatRareField.requestFocusInWindow();
+            return;
+        }
+
+        try {
+            String tin = tinField.getText().trim();
+            new BusinessSettingsDAO().saveAdminSettings(name, tin.isEmpty() ? null : tin, vatRate);
+            JOptionPane.showMessageDialog(this, "Business settings saved.",
+                    "Settings", JOptionPane.INFORMATION_MESSAGE);
+        } catch (SQLException ex) {
+            showDatabaseError("Could not save business settings", ex);
+        }
+    }
+
+    private void closeSelectedRegister() {
+        int selectedRow = registerTable.getSelectedRow();
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Select an open register session first.",
+                    "No register selected", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int row = registerTable.convertRowIndexToModel(selectedRow);
+        if (!"OPEN".equals(registerTable.getModel().getValueAt(row, 6))) {
+            JOptionPane.showMessageDialog(this, "The selected register session is already closed.",
+                    "Register closed", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        BigDecimal countedCash;
+        try {
+            countedCash = new BigDecimal(cashInDrawerField.getText().trim().replace(",", ""));
+            if (countedCash.signum() < 0) {
+                throw new NumberFormatException("Counted cash cannot be negative.");
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Enter a valid non-negative counted cash amount.",
+                    "Invalid cash count", JOptionPane.WARNING_MESSAGE);
+            cashInDrawerField.requestFocusInWindow();
+            return;
+        }
+
+        int sessionId = ((Number) registerTable.getModel().getValueAt(row, 0)).intValue();
+        try {
+            if (!new RegisterSessionDAO().close(sessionId, countedCash)) {
+                JOptionPane.showMessageDialog(this, "The register session has already been closed.",
+                        "Register closed", JOptionPane.WARNING_MESSAGE);
+            }
+            loadRegisters();
+        } catch (SQLException ex) {
+            showDatabaseError("Could not close the register", ex);
+        }
+    }
+
+    private void updateSelectedRegister() {
+        int selectedRow = registerTable.getSelectedRow();
+        boolean open = false;
+        if (selectedRow >= 0 && registerTable.getColumnCount() > 6) {
+            int row = registerTable.convertRowIndexToModel(selectedRow);
+            open = "OPEN".equals(registerTable.getModel().getValueAt(row, 6));
+            expectedCashLabel.setText("Expected cash in drawer: UGX "
+                    + registerTable.getModel().getValueAt(row, 5));
+            cashInDrawerField.setText("");
+        } else {
+            expectedCashLabel.setText("Expected cash in drawer:");
+        }
+        closeRegisterButton.setEnabled(open);
+        if (!open) {
+            cashInDrawerField.setText("");
+        }
+    }
+
+    private void exportOrders() {
+        try {
+            loadOrders();
+        } catch (SQLException ex) {
+            showDatabaseError("Could not load orders for export", ex);
+            return;
+        }
+
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Export orders");
+        chooser.setSelectedFile(new File("orders.csv"));
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        DefaultTableModel model = (DefaultTableModel) ordersTable.getModel();
+        List<String> lines = new ArrayList<>();
+        lines.add("Order,Time,Total,Payment,EFRIS");
+        for (int row = 0; row < model.getRowCount(); row++) {
+            List<String> values = new ArrayList<>();
+            for (int column = 0; column < model.getColumnCount(); column++) {
+                values.add(csvValue(model.getValueAt(row, column)));
+            }
+            lines.add(String.join(",", values));
+        }
+        try {
+            Files.write(chooser.getSelectedFile().toPath(), lines, StandardCharsets.UTF_8);
+            JOptionPane.showMessageDialog(this, "Orders exported.",
+                    "Export complete", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Could not export orders:\n" + ex.getMessage(),
+                    "Export error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private String csvValue(Object value) {
+        String text = value == null ? "" : value.toString();
+        return "\"" + text.replace("\"", "\"\"") + "\"";
+    }
+
+    private void filterMenuItems() {
+        if (menuItemsSorter != null) {
+            String text = searchItemsField.getText().trim();
+            menuItemsSorter.setRowFilter(text.isEmpty() ? null : RowFilter.regexFilter(
+                    "(?i)" + java.util.regex.Pattern.quote(text)));
+        }
+    }
+
+    private void setTableData(javax.swing.JTable table, String[] columns, List<Object[]> rows) {
+        DefaultTableModel model = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        for (Object[] row : rows) {
+            model.addRow(row);
+        }
+        table.setModel(model);
+    }
+
+    private String formatAmount(BigDecimal amount) {
+        return new DecimalFormat("#,##0.##").format(amount);
+    }
+
+    private void showDatabaseError(String action, SQLException ex) {
+        JOptionPane.showMessageDialog(this, action + ":\n" + ex.getMessage(),
+                "Database error", JOptionPane.ERROR_MESSAGE);
     }
 
     /**
@@ -1206,7 +1575,21 @@ public class adminWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_menuItemsButtonActionPerformed
 
     private void addCategoryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addCategoryButtonActionPerformed
-        // TODO add your handling code here:
+        String category = newCategoryField.getText().trim();
+        if (category.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter a category name.",
+                    "Category required", JOptionPane.WARNING_MESSAGE);
+            newCategoryField.requestFocusInWindow();
+            return;
+        }
+        try {
+            adminDAO.addCategory(category);
+            newCategoryField.setText("");
+            loadCategories();
+            loadMenuItems();
+        } catch (SQLException ex) {
+            showDatabaseError("Could not add the category", ex);
+        }
     }//GEN-LAST:event_addCategoryButtonActionPerformed
 
     private void openFIleSystemButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_openFIleSystemButtonActionPerformed
@@ -1222,21 +1605,25 @@ public class adminWindow extends javax.swing.JFrame {
 
         if(result==JFileChooser.APPROVE_OPTION){
             File selectedFile = jf.getSelectedFile();
-            String path = selectedFile.getAbsolutePath();
-
-            File destDir = new File(System.getProperty("user.home") + "/.pos_system/images");
-            destDir.mkdirs();
-            File destFile = new File(destDir,selectedFile.getName());
+            Path destinationDirectory = Path.of(System.getProperty("user.home"), ".pos_system", "images");
+            Path destination = destinationDirectory.resolve(selectedFile.getName());
             try {
-                java.nio.file.Files.copy(selectedFile.toPath(),destFile.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                Files.createDirectories(destinationDirectory);
+                if (!selectedFile.toPath().toAbsolutePath().normalize()
+                        .equals(destination.toAbsolutePath().normalize())) {
+                    Files.copy(selectedFile.toPath(), destination, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
             } catch (IOException ex) {
-                System.getLogger(uploadsWindow.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                JOptionPane.showMessageDialog(this, "Could not save the selected logo:\n" + ex.getMessage(),
+                        "Image upload error", JOptionPane.ERROR_MESSAGE);
+                return;
             }
 
-            ImageIcon icon = new ImageIcon(path);
+            ImageIcon icon = new ImageIcon(selectedFile.getAbsolutePath());
             Image scaled = icon.getImage().getScaledInstance(150,150,Image.SCALE_SMOOTH);
             ImageIcon icn = new ImageIcon(scaled);
             openFIleSystemButton.setIcon(icn);
+            businessLogoLabel.setText(selectedFile.getName());
         }
     }//GEN-LAST:event_openFIleSystemButtonActionPerformed
 
@@ -1287,6 +1674,7 @@ public class adminWindow extends javax.swing.JFrame {
                 subPanel.get(key).setVisible(true);
             }
         }
+        refreshData(board);
     }
     private int x = 0;
     private int y = 0;

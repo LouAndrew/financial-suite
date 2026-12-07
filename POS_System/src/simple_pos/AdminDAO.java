@@ -1,0 +1,164 @@
+package simple_pos;
+
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AdminDAO {
+
+    public List<Object[]> findMenuItems() throws SQLException {
+        String sql = "SELECT m.name, COALESCE(c.name, 'Uncategorized') AS category, "
+                + "m.base_price, CASE WHEN m.is_available THEN 'Available' ELSE 'Unavailable' END AS status "
+                + "FROM menu_item m "
+                + "LEFT JOIN category c ON c.id = m.category_id ORDER BY m.name";
+        return queryRows(sql);
+    }
+
+    public List<String> findCategoryNames() throws SQLException {
+        List<String> categories = new ArrayList<>();
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT name FROM category ORDER BY name");
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                categories.add(results.getString("name"));
+            }
+        }
+        return categories;
+    }
+
+    public List<Object[]> findCategories() throws SQLException {
+        String sql = "SELECT c.name, COUNT(m.id) AS item_count FROM category c "
+                + "LEFT JOIN menu_item m ON m.category_id = c.id "
+                + "GROUP BY c.id ORDER BY c.name";
+        return queryRows(sql);
+    }
+
+    public List<Object[]> findOrders() throws SQLException {
+        String sql = "SELECT id, created_at, total, payment_method, efris_status "
+                + "FROM customer_order ORDER BY created_at DESC LIMIT 500";
+        return queryRows(sql);
+    }
+
+    public List<Object[]> findRegisters() throws SQLException {
+        String sql = "SELECT rs.id, s.full_name, rs.terminal_id, rs.opened_at, rs.starting_cash, "
+                + "rs.starting_cash + COALESCE(SUM(CASE WHEN o.payment_method = 'CASH' "
+                + "THEN o.total ELSE 0 END), 0) AS expected_cash, "
+                + "CASE WHEN rs.closed_at IS NULL THEN 'OPEN' ELSE 'CLOSED' END AS status, "
+                + "rs.counted_cash FROM register_session rs "
+                + "JOIN staff s ON s.id = rs.staff_id "
+                + "LEFT JOIN customer_order o ON o.register_session_id = rs.id "
+                + "GROUP BY rs.id, s.full_name ORDER BY rs.opened_at DESC LIMIT 500";
+        return queryRows(sql);
+    }
+
+    public List<Object[]> findStaff() throws SQLException {
+        String sql = "SELECT full_name, username, role, "
+                + "CASE WHEN is_active THEN 'Active' ELSE 'Inactive' END AS status "
+                + "FROM staff ORDER BY full_name";
+        return queryRows(sql);
+    }
+
+    public List<Object[]> findEfrisQueue() throws SQLException {
+        String sql = "SELECT id, total, efris_status, efris_fiscal_doc_no "
+                + "FROM customer_order WHERE efris_status IN ('PENDING', 'FAILED') "
+                + "ORDER BY created_at LIMIT 500";
+        return queryRows(sql);
+    }
+
+    public Object[] findTodayMetrics() throws SQLException {
+        String sql = "SELECT COALESCE(SUM(total), 0) AS sales, COUNT(*) AS order_count, "
+                + "COALESCE(AVG(total), 0) AS average_order, "
+                + "COUNT(*) FILTER (WHERE efris_status IN ('PENDING', 'FAILED')) AS efris_pending "
+                + "FROM customer_order WHERE created_at >= CURRENT_DATE";
+        return querySingleRow(sql);
+    }
+
+    public Object[] findReportMetrics(Timestamp from, Timestamp to) throws SQLException {
+        StringBuilder sql = new StringBuilder(
+                "SELECT COALESCE(SUM(total), 0) AS sales, COUNT(*) AS order_count, "
+                + "COALESCE(SUM(total - subtotal), 0) AS vat_total FROM customer_order");
+        List<Timestamp> values = new ArrayList<>();
+        if (from != null) {
+            sql.append(" WHERE created_at >= ?");
+            values.add(from);
+        }
+        if (to != null) {
+            sql.append(from == null ? " WHERE" : " AND").append(" created_at < ?");
+            values.add(to);
+        }
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql.toString())) {
+            for (int i = 0; i < values.size(); i++) {
+                statement.setTimestamp(i + 1, values.get(i));
+            }
+            try (ResultSet results = statement.executeQuery()) {
+                results.next();
+                return new Object[] {
+                    results.getBigDecimal("sales"),
+                    results.getLong("order_count"),
+                    results.getBigDecimal("vat_total")
+                };
+            }
+        }
+    }
+
+    public void addCategory(String name) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "INSERT INTO category (name) VALUES (?)")) {
+            statement.setString(1, name);
+            statement.executeUpdate();
+        }
+    }
+
+    public void addMenuItem(String name, String categoryName, BigDecimal price) throws SQLException {
+        String sql = "INSERT INTO menu_item (name, category_id, base_price) "
+                + "SELECT ?, id, ? FROM category WHERE name = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, name);
+            statement.setBigDecimal(2, price);
+            statement.setString(3, categoryName);
+            if (statement.executeUpdate() != 1) {
+                throw new SQLException("The selected category no longer exists.");
+            }
+        }
+    }
+
+    private List<Object[]> queryRows(String sql) throws SQLException {
+        List<Object[]> rows = new ArrayList<>();
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet results = statement.executeQuery()) {
+            int columns = results.getMetaData().getColumnCount();
+            while (results.next()) {
+                Object[] row = new Object[columns];
+                for (int column = 1; column <= columns; column++) {
+                    row[column - 1] = results.getObject(column);
+                }
+                rows.add(row);
+            }
+        }
+        return rows;
+    }
+
+    private Object[] querySingleRow(String sql) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet results = statement.executeQuery()) {
+            results.next();
+            return new Object[] {
+                results.getBigDecimal("sales"),
+                results.getLong("order_count"),
+                results.getBigDecimal("average_order"),
+                results.getLong("efris_pending")
+            };
+        }
+    }
+}
