@@ -132,6 +132,22 @@ public class uploadsWindow extends javax.swing.JFrame {
 
     private void uploadButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uploadButtonActionPerformed
         String logoPath = null;
+        if (selectedImage == null) {
+            try {
+                BusinessSettingsDAO.Settings settings = new BusinessSettingsDAO().find();
+                String savedLogoPath = settings == null ? null : settings.getLogoPath();
+                if (savedLogoPath == null || savedLogoPath.isBlank() || !new File(savedLogoPath).isFile()) {
+                    JOptionPane.showMessageDialog(this, "Select a business logo before continuing.",
+                            "Business logo required", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(this, "Could not check the saved business logo:\n"
+                        + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+
         if (selectedImage != null) {
             Path destinationDirectory = Path.of(System.getProperty("user.home"), ".pos_system", "images");
             Path destination = destinationDirectory.resolve(selectedImage.getName());

@@ -7,7 +7,13 @@ package simple_pos;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
+import java.io.File;
+import java.util.concurrent.ExecutionException;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
 import javax.swing.UIManager;
+import views.openRegisterWindow;
+import views.uploadsWindow;
 import views.businessRegistrationWindow;
 /**
  *
@@ -44,10 +50,46 @@ public class Simple_POS {
             // Set Space Grotesk as default font for all components
            javax.swing.UIManager.put("defaultFont",simple_pos.AppFonts.regular(13f));
 
-         java.awt.EventQueue.invokeLater(() -> {
-           businessRegistrationWindow or = new businessRegistrationWindow();
-           or.setVisible(true);
-        });
+        java.awt.EventQueue.invokeLater(Simple_POS::checkSetupAndLaunch);
+    }
+
+    private static void checkSetupAndLaunch() {
+        new SwingWorker<BusinessSettingsDAO.Settings, Void>() {
+            @Override
+            protected BusinessSettingsDAO.Settings doInBackground() throws Exception {
+                return new BusinessSettingsDAO().find();
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    BusinessSettingsDAO.Settings settings = get();
+                    if (settings == null || settings.getName() == null || settings.getName().isBlank()) {
+                        new businessRegistrationWindow().setVisible(true);
+                        return;
+                    }
+
+                    String logoPath = settings.getLogoPath();
+                    if (logoPath == null || logoPath.isBlank() || !new File(logoPath).isFile()) {
+                        new uploadsWindow().setVisible(true);
+                        return;
+                    }
+
+                    new openRegisterWindow().setVisible(true);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    showStartupError("Startup setup check was interrupted.", ex);
+                } catch (ExecutionException ex) {
+                    showStartupError("Could not check the saved business setup in PostgreSQL.",
+                            ex.getCause() == null ? ex : ex.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private static void showStartupError(String message, Throwable error) {
+        JOptionPane.showMessageDialog(null, message + "\n" + error.getMessage(),
+                "Startup database error", JOptionPane.ERROR_MESSAGE);
     }
     
 }
