@@ -44,6 +44,70 @@ public class RegisterSessionDAO {
         }
     }
 
+    public CloseSummary findOpenSummary(int sessionId) throws SQLException {
+        String sql = "SELECT rs.starting_cash, "
+                + "COALESCE(SUM(CASE WHEN o.payment_method = 'CASH' THEN o.total ELSE 0 END), 0) AS cash_sales, "
+                + "COALESCE(SUM(CASE WHEN o.payment_method IN ('CARD', 'MOBILE_MONEY') "
+                + "THEN o.total ELSE 0 END), 0) AS non_cash_sales "
+                + "FROM register_session rs "
+                + "LEFT JOIN customer_order o ON o.register_session_id = rs.id "
+                + "WHERE rs.id = ? AND rs.closed_at IS NULL "
+                + "GROUP BY rs.id";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, sessionId);
+            try (ResultSet results = statement.executeQuery()) {
+                if (!results.next()) {
+                    throw new SQLException("The register session is not open or does not exist.");
+                }
+                return new CloseSummary(
+                        results.getBigDecimal("starting_cash"),
+                        results.getBigDecimal("cash_sales"),
+                        results.getBigDecimal("non_cash_sales"));
+            }
+        }
+    }
+
+    public boolean close(int sessionId, BigDecimal countedCash) throws SQLException {
+        String sql = "UPDATE register_session SET closed_at = now(), counted_cash = ? "
+                + "WHERE id = ? AND closed_at IS NULL";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setBigDecimal(1, countedCash);
+            statement.setInt(2, sessionId);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    public static final class CloseSummary {
+        private final BigDecimal startingCash;
+        private final BigDecimal cashSales;
+        private final BigDecimal nonCashSales;
+
+        private CloseSummary(BigDecimal startingCash, BigDecimal cashSales, BigDecimal nonCashSales) {
+            this.startingCash = startingCash;
+            this.cashSales = cashSales;
+            this.nonCashSales = nonCashSales;
+        }
+
+        public BigDecimal getStartingCash() {
+            return startingCash;
+        }
+
+        public BigDecimal getCashSales() {
+            return cashSales;
+        }
+
+        public BigDecimal getNonCashSales() {
+            return nonCashSales;
+        }
+
+        public BigDecimal getExpectedCash() {
+            return startingCash.add(cashSales);
+        }
+    }
+
     public static final class StaffChoice {
         private final int id;
         private final String fullName;

@@ -227,16 +227,15 @@ public class openRegisterWindow extends javax.swing.JFrame {
         }
 
         try {
-            new RegisterSessionDAO().open(cashier.getId(), terminal, startingCash,
+            int sessionId = new RegisterSessionDAO().open(cashier.getId(), terminal, startingCash,
                     nullableValue(NotesField.getText()));
+            mainWindow mw = new mainWindow(sessionId);
+            mw.setVisible(true);
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Could not open the register in PostgreSQL:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-
-        mainWindow mw = new mainWindow();
-        mw.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_openRegisterButtonActionPerformed
 

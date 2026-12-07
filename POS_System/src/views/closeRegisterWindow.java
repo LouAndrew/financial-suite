@@ -7,23 +7,56 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.text.DecimalFormat;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import simple_pos.RegisterSessionDAO;
+import simple_pos.RegisterSessionDAO.CloseSummary;
 
 /**
  *
  * @author louis
  */
 public class closeRegisterWindow extends javax.swing.JFrame {
-    
+    private final int registerSessionId;
+    private final JFrame returnWindow;
+    private BigDecimal expectedCash = BigDecimal.ZERO;
 
     /**
      * Creates new form closeRegisterWindow
      */
     public closeRegisterWindow() {
+        this(-1, null);
+    }
+
+    public closeRegisterWindow(int registerSessionId, JFrame returnWindow) {
+        this.registerSessionId = registerSessionId;
+        this.returnWindow = returnWindow;
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
         moveWindow(this);
+        loadRegisterSummary();
+        manualCashCountField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent event) {
+                updateOverShort();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent event) {
+                updateOverShort();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent event) {
+                updateOverShort();
+            }
+        });
     }
 
     /**
@@ -314,8 +347,36 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void closeRegisterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeRegisterButtonActionPerformed
-        openRegisterWindow ow = new openRegisterWindow();
-        ow.setVisible(true);
+        BigDecimal countedCash;
+        try {
+            countedCash = parseCash(manualCashCountField.getText());
+            if (countedCash.signum() < 0) {
+                throw new NumberFormatException("Counted cash cannot be negative.");
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Enter a valid non-negative counted cash amount.",
+                    "Invalid cash count", JOptionPane.WARNING_MESSAGE);
+            manualCashCountField.requestFocusInWindow();
+            return;
+        }
+
+        try {
+            if (!new RegisterSessionDAO().close(registerSessionId, countedCash)) {
+                JOptionPane.showMessageDialog(this, "This register session is already closed.",
+                        "Register already closed", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not close the register in PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        openRegisterWindow nextRegister = new openRegisterWindow();
+        nextRegister.setVisible(true);
+        if (returnWindow != null) {
+            returnWindow.dispose();
+        }
         this.dispose();
     }//GEN-LAST:event_closeRegisterButtonActionPerformed
 
@@ -324,6 +385,9 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_hideButtonActionPerformed
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
+        if (returnWindow != null) {
+            returnWindow.setVisible(true);
+        }
         this.dispose();
     }//GEN-LAST:event_closeButtonActionPerformed
 
@@ -341,6 +405,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
                 x = me.getX();
                 y = me.getY();
             }
+
         });
         addMouseMotionListener(new MouseMotionAdapter (){
             @Override
@@ -349,6 +414,49 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             }
         });
     }
+
+    private void loadRegisterSummary() {
+        closeRegisterButton.setEnabled(false);
+        if (registerSessionId <= 0) {
+            return;
+        }
+
+        try {
+            CloseSummary summary = new RegisterSessionDAO().findOpenSummary(registerSessionId);
+            expectedCash = summary.getExpectedCash();
+            startingCashValueLabel.setText(formatCash(summary.getStartingCash()));
+            cashSalesValueLabel.setText(formatCash(summary.getCashSales()));
+            cardSalesValueLabel.setText(formatCash(summary.getNonCashSales()));
+            cashPayoutsValueLabel.setText(formatCash(BigDecimal.ZERO));
+            cashInDrawerValueLabel.setText(formatCash(expectedCash));
+            closeRegisterButton.setEnabled(true);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not load the register summary from PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void updateOverShort() {
+        if (registerSessionId <= 0 || manualCashCountField.getText().isBlank()) {
+            overnshortValueLabel.setText("0");
+            return;
+        }
+        try {
+            BigDecimal countedCash = parseCash(manualCashCountField.getText());
+            overnshortValueLabel.setText(formatCash(countedCash.subtract(expectedCash)));
+        } catch (NumberFormatException ex) {
+            overnshortValueLabel.setText("Invalid");
+        }
+    }
+
+    private BigDecimal parseCash(String value) {
+        return new BigDecimal(value.replace(",", "").trim());
+    }
+
+    private String formatCash(BigDecimal amount) {
+        return new DecimalFormat("#,##0.##").format(amount);
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel cardSalesLabel;
     private javax.swing.JLabel cardSalesValueLabel;

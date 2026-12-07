@@ -5,19 +5,30 @@ import java.awt.Color;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
+import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import simple_pos.RoundedBorder;
+import simple_pos.menuItem;
+import simple_pos.menuItemDAO;
 
 /**
  *
  * @author louis
  */
 public class mainWindow extends javax.swing.JFrame {
-    
-    public mainWindow() {        
+    private final int registerSessionId;
+
+    public mainWindow() {
+        this(-1);
+    }
+
+    public mainWindow(int registerSessionId) {
+        this.registerSessionId = registerSessionId;
         setUndecorated(true);
         //setExtendedState(JFrame.MAXIMIZED_BOTH);
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
@@ -599,7 +610,7 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_payFieldKeyReleased
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
-        this.dispose();
+        logOutButtonActionPerformed(evt);
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void clearButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButtonActionPerformed
@@ -613,9 +624,14 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_clearButtonActionPerformed
 
     private void logOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutButtonActionPerformed
-        closeRegisterWindow cw = new closeRegisterWindow();
+        if (registerSessionId <= 0) {
+            JOptionPane.showMessageDialog(this, "This window has no active register session.",
+                    "Register unavailable", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        closeRegisterWindow cw = new closeRegisterWindow(registerSessionId, this);
         cw.setVisible(true);
-        dispose();
+        setVisible(false);
     }//GEN-LAST:event_logOutButtonActionPerformed
 
     private adminWindow adminwindow;
@@ -751,37 +767,47 @@ public class mainWindow extends javax.swing.JFrame {
     ArrayList<foodCard> orderPanels = new ArrayList<>();
     
     private void generateButtons(){
-        int xPos = 30;
-        int yPos = 10;
-        int padding = 20;
+        List<menuItem> items;
+        try {
+            items = new menuItemDAO().findAvailable();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not load available menu items from PostgreSQL:\n"
+                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        foodPanel.setLayout(null);
         int buttonHeight = 180;
         int buttonWidth = 274;
-        float panelHieght = foodPanel.getHeight();
-        float panelWidth = foodPanel.getWidth();
-        
-        String[] menuItems = {"rice","chicken","eggs","pigs","wolf","chips","pop corn","salad","fruits","cabbage","melon","orange","bird","ostrich","cars"};        
-        String[] menuImages = {"/pic/i1.jpg","/pic/i2.jpg","/pic/i3.jpg","/pic/i4.jpg","/pic/i5.jpg","/pic/i6.jpg","/pic/i7.jpg","/pic/i8.jpg","/pic/i9.jpg","/pic/i10.jpg","/pic/i11.jpg","/pic/i12.jpg","/pic/i13.jpg"};
-        int nums = 0;
-        for (int i = 1;i<=(int)(panelHieght/180);i++){
-            for(int j = 0;j<(int)(panelWidth/274);j++){
-                final int itemNumber = nums;
-    
-                foodCard fc = new foodCard();
-                fc.setVisible(true);
-                fc.setLocation(xPos, yPos);
-                fc.setBounds(xPos, yPos, buttonWidth, buttonHeight);
-                fc.setFoodName(menuItems[nums]);
-                fc.setFoodPrice(30000);
-                fc.setButtonImage(menuImages[itemNumber]);
+        int gap = 20;
+        int panelWidth = foodPanel.getWidth() > 0 ? foodPanel.getWidth() : 920;
+        int columns = Math.max(1, (panelWidth - gap) / (buttonWidth + gap));
 
-                orderPanels.add(fc);
-                foodPanel.add(fc);
-                nums++;
-                xPos += buttonWidth+padding;
-            }
-            xPos = 25;
-            yPos += buttonHeight+padding;
+        for (int index = 0; index < items.size(); index++) {
+            menuItem item = items.get(index);
+            foodCard card = new foodCard();
+            int column = index % columns;
+            int row = index / columns;
+            int x = 30 + column * (buttonWidth + gap);
+            int y = 10 + row * (buttonHeight + gap);
+
+            card.setFoodName(item.getName());
+            card.setFoodPrice(item.getPrice());
+            card.setButtonImage(resolveImagePath(item.getImagePath()));
+            card.setBounds(x, y, buttonWidth, buttonHeight);
+            card.setVisible(true);
+            orderPanels.add(card);
+            foodPanel.add(card);
         }
+        foodPanel.revalidate();
+        foodPanel.repaint();
+    }
+
+    private String resolveImagePath(String imagePath) {
+        if (imagePath != null && !imagePath.isBlank() && getClass().getResource(imagePath) != null) {
+            return imagePath;
+        }
+        return "/pic/i1.jpg";
     }
     public void setUserDetails(String cashierName){
         //this.cashierUserName = cashierName;
