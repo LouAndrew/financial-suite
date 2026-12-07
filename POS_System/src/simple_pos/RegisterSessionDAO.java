@@ -46,9 +46,14 @@ public class RegisterSessionDAO {
 
     public CloseSummary findOpenSummary(int sessionId) throws SQLException {
         String sql = "SELECT rs.starting_cash, "
-                + "COALESCE(SUM(CASE WHEN o.payment_method = 'CASH' THEN o.total ELSE 0 END), 0) AS cash_sales, "
+                + "COALESCE(SUM(CASE WHEN o.payment_method = 'CASH' AND o.status = 'COMPLETED' "
+                + "THEN o.total ELSE 0 END), 0) AS cash_sales, "
                 + "COALESCE(SUM(CASE WHEN o.payment_method IN ('CARD', 'MOBILE_MONEY') "
-                + "THEN o.total ELSE 0 END), 0) AS non_cash_sales "
+                + "AND o.status = 'COMPLETED' THEN o.total ELSE 0 END), 0) AS non_cash_sales, "
+                + "COALESCE((SELECT SUM(cm.amount) FROM cash_movement cm "
+                + "WHERE cm.register_session_id = rs.id), 0) AS cash_movements, "
+                + "COALESCE((SELECT SUM(-cm.amount) FROM cash_movement cm "
+                + "WHERE cm.register_session_id = rs.id AND cm.amount < 0), 0) AS cash_payouts "
                 + "FROM register_session rs "
                 + "LEFT JOIN customer_order o ON o.register_session_id = rs.id "
                 + "WHERE rs.id = ? AND rs.closed_at IS NULL "
@@ -64,7 +69,46 @@ public class RegisterSessionDAO {
                 return new CloseSummary(
                         results.getBigDecimal("starting_cash"),
                         results.getBigDecimal("cash_sales"),
-                        results.getBigDecimal("non_cash_sales"));
+                        results.getBigDecimal("non_cash_sales"),
+                        results.getBigDecimal("cash_movements"),
+                        results.getBigDecimal("cash_payouts"));
+            }
+        }
+    }
+
+    public void addCashMovement(int sessionId, BigDecimal amount, String reason) throws SQLException {
+        String staffSql = "SELECT staff_id FROM register_session "
+                + "WHERE id = ? AND closed_at IS NULL FOR UPDATE";
+        String insertSql = "INSERT INTO cash_movement (register_session_id, staff_id, amount, reason) "
+                + "VALUES (?, ?, ?, ?)";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            connection.setAutoCommit(false);
+            try {
+                int staffId;
+                try (PreparedStatement statement = connection.prepareStatement(staffSql)) {
+                    statement.setInt(1, sessionId);
+                    try (ResultSet results = statement.executeQuery()) {
+                        if (!results.next()) {
+                            throw new SQLException("The register session is closed or does not exist.");
+                        }
+                        staffId = results.getInt("staff_id");
+                    }
+                }
+                try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
+                    statement.setInt(1, sessionId);
+                    statement.setInt(2, staffId);
+                    statement.setBigDecimal(3, amount);
+                    statement.setString(4, reason);
+                    statement.executeUpdate();
+                }
+                connection.commit();
+            } catch (SQLException ex) {
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackException) {
+                    ex.addSuppressed(rollbackException);
+                }
+                throw ex;
             }
         }
     }
@@ -84,11 +128,16 @@ public class RegisterSessionDAO {
         private final BigDecimal startingCash;
         private final BigDecimal cashSales;
         private final BigDecimal nonCashSales;
+        private final BigDecimal cashMovements;
+        private final BigDecimal cashPayouts;
 
-        private CloseSummary(BigDecimal startingCash, BigDecimal cashSales, BigDecimal nonCashSales) {
+        private CloseSummary(BigDecimal startingCash, BigDecimal cashSales, BigDecimal nonCashSales,
+                BigDecimal cashMovements, BigDecimal cashPayouts) {
             this.startingCash = startingCash;
             this.cashSales = cashSales;
             this.nonCashSales = nonCashSales;
+            this.cashMovements = cashMovements;
+            this.cashPayouts = cashPayouts;
         }
 
         public BigDecimal getStartingCash() {
@@ -103,8 +152,16 @@ public class RegisterSessionDAO {
             return nonCashSales;
         }
 
+        public BigDecimal getCashMovements() {
+            return cashMovements;
+        }
+
+        public BigDecimal getCashPayouts() {
+            return cashPayouts;
+        }
+
         public BigDecimal getExpectedCash() {
-            return startingCash.add(cashSales);
+            return startingCash.add(cashSales).add(cashMovements);
         }
     }
 

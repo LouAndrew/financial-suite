@@ -232,8 +232,10 @@ public class openRegisterWindow extends javax.swing.JFrame {
             mainWindow mw = new mainWindow(sessionId);
             mw.setVisible(true);
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not open the register in PostgreSQL:\n"
-                    + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+            String message = "23505".equals(ex.getSQLState())
+                    ? "This terminal already has an open register session."
+                    : "Could not open the register in PostgreSQL:\n" + ex.getMessage();
+            JOptionPane.showMessageDialog(this, message, "Database error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         this.dispose();

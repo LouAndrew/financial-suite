@@ -47,6 +47,8 @@ import simple_pos.RegisterSessionDAO;
 public class adminWindow extends javax.swing.JFrame {
     private final AdminDAO adminDAO = new AdminDAO();
     private TableRowSorter<DefaultTableModel> menuItemsSorter;
+    private String businessLogoPath;
+    private boolean businessLogoChanged;
 
 
     /**
@@ -153,7 +155,7 @@ public class adminWindow extends javax.swing.JFrame {
     }
 
     private void loadOrders() throws SQLException {
-        setTableData(ordersTable, new String[] {"#", "Time", "Total", "Payment", "EFRIS"},
+        setTableData(ordersTable, new String[] {"#", "Time", "Total", "Payment", "Type", "Status", "EFRIS"},
                 adminDAO.findOrders());
     }
 
@@ -207,11 +209,26 @@ public class adminWindow extends javax.swing.JFrame {
             businessNameLabel.setText("");
             tinField.setText("");
             vatRareField.setText("18.00");
+            businessLogoPath = null;
+            businessLogoChanged = false;
+            businessLogoLabel.setText("Business logo");
+            openFIleSystemButton.setIcon(new ImageIcon(getClass().getResource("/pic/up_loadFile.png")));
             return;
         }
         businessNameLabel.setText(settings.getName());
         tinField.setText(settings.getTin() == null ? "" : settings.getTin());
         vatRareField.setText(settings.getVatRate().toPlainString());
+        businessLogoPath = settings.getLogoPath();
+        businessLogoChanged = false;
+        if (businessLogoPath != null && !businessLogoPath.isBlank() && new File(businessLogoPath).isFile()) {
+            ImageIcon icon = new ImageIcon(businessLogoPath);
+            openFIleSystemButton.setIcon(new ImageIcon(icon.getImage()
+                    .getScaledInstance(150, 150, Image.SCALE_SMOOTH)));
+            businessLogoLabel.setText(new File(businessLogoPath).getName());
+        } else {
+            businessLogoLabel.setText("Business logo");
+            openFIleSystemButton.setIcon(new ImageIcon(getClass().getResource("/pic/up_loadFile.png")));
+        }
     }
 
     private void addMenuItem() {
@@ -270,7 +287,9 @@ public class adminWindow extends javax.swing.JFrame {
 
         try {
             String tin = tinField.getText().trim();
-            new BusinessSettingsDAO().saveAdminSettings(name, tin.isEmpty() ? null : tin, vatRate);
+            new BusinessSettingsDAO().saveAdminSettings(
+                    name, tin.isEmpty() ? null : tin, vatRate, businessLogoPath, businessLogoChanged);
+            businessLogoChanged = false;
             JOptionPane.showMessageDialog(this, "Business settings saved.",
                     "Settings", JOptionPane.INFORMATION_MESSAGE);
         } catch (SQLException ex) {
@@ -352,7 +371,11 @@ public class adminWindow extends javax.swing.JFrame {
 
         DefaultTableModel model = (DefaultTableModel) ordersTable.getModel();
         List<String> lines = new ArrayList<>();
-        lines.add("Order,Time,Total,Payment,EFRIS");
+        List<String> headers = new ArrayList<>();
+        for (int column = 0; column < model.getColumnCount(); column++) {
+            headers.add(csvValue(model.getColumnName(column)));
+        }
+        lines.add(String.join(",", headers));
         for (int row = 0; row < model.getRowCount(); row++) {
             List<String> values = new ArrayList<>();
             for (int column = 0; column < model.getColumnCount(); column++) {
@@ -1624,6 +1647,8 @@ public class adminWindow extends javax.swing.JFrame {
             ImageIcon icn = new ImageIcon(scaled);
             openFIleSystemButton.setIcon(icn);
             businessLogoLabel.setText(selectedFile.getName());
+            businessLogoPath = destination.toAbsolutePath().toString();
+            businessLogoChanged = true;
         }
     }//GEN-LAST:event_openFIleSystemButtonActionPerformed
 

@@ -18,6 +18,8 @@ import java.nio.file.StandardCopyOption;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import java.sql.SQLException;
+import simple_pos.BusinessSettingsDAO;
 
 /**
  *
@@ -129,6 +131,7 @@ public class uploadsWindow extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void uploadButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uploadButtonActionPerformed
+        String logoPath = null;
         if (selectedImage != null) {
             Path destinationDirectory = Path.of(System.getProperty("user.home"), ".pos_system", "images");
             Path destination = destinationDirectory.resolve(selectedImage.getName());
@@ -141,6 +144,17 @@ public class uploadsWindow extends javax.swing.JFrame {
             } catch (IOException ex) {
                 JOptionPane.showMessageDialog(this, "Could not save the selected image:\n" + ex.getMessage(),
                         "Image upload error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            logoPath = destination.toAbsolutePath().toString();
+        }
+
+        if (logoPath != null) {
+            try {
+                new BusinessSettingsDAO().saveLogoPath(logoPath);
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(this, "Could not save the business logo path to PostgreSQL:\n"
+                        + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
         }

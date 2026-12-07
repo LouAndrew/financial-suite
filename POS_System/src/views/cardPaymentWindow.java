@@ -4,26 +4,53 @@
  */
 package views;
 
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.sql.SQLException;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author louis
  */
 public class cardPaymentWindow extends javax.swing.JFrame {
-    
+    private final BigDecimal amountDue;
+    private final PaymentCompletionHandler completionHandler;
+
     /**
      * Creates new form cardPaymentWindow
      */
     public cardPaymentWindow() {
+        this(BigDecimal.ZERO, null);
+    }
+
+    public cardPaymentWindow(BigDecimal amountDue, PaymentCompletionHandler completionHandler) {
+        this.amountDue = amountDue;
+        this.completionHandler = completionHandler;
         setSize(730,511);
         setLocation(250,100);
         setUndecorated(true);
         initComponents();
         moveWindow(this);
+        feeAmount.setText(new DecimalFormat("#,##0.##").format(amountDue));
+        confirmPaymentButton.addActionListener(evt -> confirmPayment());
+    }
+
+    private void confirmPayment() {
+        if (completionHandler == null) {
+            return;
+        }
+        try {
+            completionHandler.complete("CARD", null, null);
+            dispose();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not save this sale:\n" + ex.getMessage(),
+                    "Database error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     /**

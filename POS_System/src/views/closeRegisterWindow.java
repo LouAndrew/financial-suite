@@ -10,6 +10,7 @@ import java.awt.event.MouseMotionAdapter;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
+import java.awt.Cursor;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.event.DocumentEvent;
@@ -41,6 +42,14 @@ public class closeRegisterWindow extends javax.swing.JFrame {
         initComponents();
         moveWindow(this);
         loadRegisterSummary();
+        cashPayoutsValueLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        cashPayoutsValueLabel.setToolTipText("Record a cash payout or cash drop");
+        cashPayoutsValueLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                recordCashPayout();
+            }
+        });
         manualCashCountField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent event) {
@@ -427,12 +436,46 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             startingCashValueLabel.setText(formatCash(summary.getStartingCash()));
             cashSalesValueLabel.setText(formatCash(summary.getCashSales()));
             cardSalesValueLabel.setText(formatCash(summary.getNonCashSales()));
-            cashPayoutsValueLabel.setText(formatCash(BigDecimal.ZERO));
+            cashPayoutsValueLabel.setText(formatCash(summary.getCashPayouts()));
             cashInDrawerValueLabel.setText(formatCash(expectedCash));
             closeRegisterButton.setEnabled(true);
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Could not load the register summary from PostgreSQL:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void recordCashPayout() {
+        String amountText = JOptionPane.showInputDialog(this,
+                "Enter the amount paid out or dropped from the drawer:", "Record cash payout",
+                JOptionPane.QUESTION_MESSAGE);
+        if (amountText == null) {
+            return;
+        }
+        String reason = JOptionPane.showInputDialog(this, "Reason for the payout/drop:",
+                "Record cash payout", JOptionPane.QUESTION_MESSAGE);
+        if (reason == null) {
+            return;
+        }
+
+        BigDecimal amount;
+        try {
+            amount = parseCash(amountText);
+            if (amount.signum() <= 0 || reason.trim().isEmpty()) {
+                throw new NumberFormatException("Amount and reason are required.");
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Enter a positive amount and a reason.",
+                    "Invalid cash movement", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            new RegisterSessionDAO().addCashMovement(registerSessionId, amount.negate(), reason.trim());
+            loadRegisterSummary();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not record cash movement:\n" + ex.getMessage(),
+                    "Database error", JOptionPane.ERROR_MESSAGE);
         }
     }
 

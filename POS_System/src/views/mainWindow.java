@@ -4,17 +4,26 @@ package views;
 import java.awt.Color;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
+import java.awt.Image;
+import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import simple_pos.RoundedBorder;
 import simple_pos.menuItem;
 import simple_pos.menuItemDAO;
+import simple_pos.OrderLine;
+import simple_pos.SaleDAO;
+import simple_pos.BusinessSettingsDAO;
+import simple_pos.BusinessSettingsDAO.Settings;
 
 /**
  *
@@ -42,6 +51,7 @@ public class mainWindow extends javax.swing.JFrame {
         checkEfrisConnected();
         generateButtons();
         calculateTotal();
+        loadBusinessHeader();
 
         //orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         //orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);
@@ -58,29 +68,40 @@ public class mainWindow extends javax.swing.JFrame {
                 new Color(0x2E3A22),   // border colour 
                 12, 1                  // radius, thickness
         );
-    private int total = 0;
-    private int cashReceived = 0;
+    private BigDecimal total = BigDecimal.ZERO;
+    private BigDecimal cashReceived = BigDecimal.ZERO;
+    private String orderType = "DINE_IN";
     private void calculateTotal(){
         for(foodCard fc : orderPanels){
             fc.button.addActionListener(e ->{
-                total += fc.getFoodPrice();
-                totalValueLabel.setText("Total : UGX "+addComma(total));
+                recalculateTotal();
                 calculateChange();
 
             });
         }
-        int total = 0;
-        totalValueLabel.setText("Total : "+total);
+        recalculateTotal();
     }
     private void calculateChange(){
-        int diff = cashReceived - total;
-        if(cashReceived > 0 && total > 0){
-            balanceLabel.setText("Change due : UGX "+diff);
+        BigDecimal diff = cashReceived.subtract(total);
+        if(cashReceived.signum() > 0 && total.signum() > 0){
+            balanceLabel.setText("Change due : UGX "+formatAmount(diff));
         }  
     }
-    private String addComma(int value){
-        DecimalFormat df = new DecimalFormat("#,##0");
-        return df.format(value);
+    private void recalculateTotal() {
+        total = BigDecimal.ZERO;
+        BigDecimal subtotal = BigDecimal.ZERO;
+        for (foodCard card : orderPanels) {
+            BigDecimal lineTotal = card.getFoodPrice().multiply(BigDecimal.valueOf(card.getCount()));
+            total = total.add(lineTotal);
+            BigDecimal divisor = BigDecimal.ONE.add(card.getVatRate().movePointLeft(2));
+            subtotal = subtotal.add(lineTotal.divide(divisor, 2, RoundingMode.HALF_UP));
+        }
+        totalValueLabel.setText("Total : UGX " + formatAmount(total));
+        jLabel1.setText("VAT (included): UGX " + formatAmount(total.subtract(subtotal)));
+    }
+
+    private String formatAmount(BigDecimal value) {
+        return new DecimalFormat("#,##0.##").format(value);
     }
     private int removeComma(String value){
         value = value.replace(",", "");
@@ -266,6 +287,7 @@ public class mainWindow extends javax.swing.JFrame {
         takeAwayButton.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         takeAwayButton.setText("Take-away");
         takeAwayButton.setToolTipText("");
+        takeAwayButton.addActionListener(evt -> orderType = "TAKEAWAY");
 
         dineInButton.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         dineInButton.setText("Dine-in");
@@ -602,7 +624,7 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_hideButtonActionPerformed
 
     private void payButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_payButtonActionPerformed
-
+        openPayment("CASH");
     }//GEN-LAST:event_payButtonActionPerformed
 
     private void payFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyReleased
@@ -617,8 +639,9 @@ public class mainWindow extends javax.swing.JFrame {
         for(foodCard panel: orderPanels){
             panel.resetCount();
         }
-        total = 0;
-        totalValueLabel.setText("Total: 0");
+        total = BigDecimal.ZERO;
+        cashReceived = BigDecimal.ZERO;
+        totalValueLabel.setText("Total: UGX 0");
         payField.setText("Cash received");
         balanceLabel.setText("Change due: 0");
     }//GEN-LAST:event_clearButtonActionPerformed
@@ -646,7 +669,7 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_adminButtonActionPerformed
 
     private void cashButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton1ActionPerformed
-        cashReceived = 5000;
+        cashReceived = BigDecimal.valueOf(5000);
         payField.setEditable(true);
         payField.setText("5,000");
         calculateChange();
@@ -654,11 +677,11 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_cashButton1ActionPerformed
 
     private void dineInButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dineInButtonActionPerformed
-        // TODO add your handling code here:
+        orderType = "DINE_IN";
     }//GEN-LAST:event_dineInButtonActionPerformed
 
     private void cashButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton4ActionPerformed
-        cashReceived = 50000;
+        cashReceived = BigDecimal.valueOf(50000);
         payField.setEditable(true);
         payField.setText("50,000");
         calculateChange();
@@ -666,7 +689,7 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_cashButton4ActionPerformed
 
     private void cashButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton3ActionPerformed
-        cashReceived = 20000;
+        cashReceived = BigDecimal.valueOf(20000);
         payField.setEditable(true);
         payField.setText("20,000");
         calculateChange();
@@ -698,7 +721,7 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_payFieldMouseClicked
 
     private void cashButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton2ActionPerformed
-        cashReceived = 10000;
+        cashReceived = BigDecimal.valueOf(10000);
         payField.setEditable(true);
         payField.setText("10,000");
         calculateChange();
@@ -707,35 +730,17 @@ public class mainWindow extends javax.swing.JFrame {
 
     private cashPaymentWindow cashWindow;
     private void cashPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashPaymentButtonActionPerformed
-        if (cashWindow == null || !cashWindow.isDisplayable()) {
-           cashWindow = new cashPaymentWindow();
-           cashWindow.setVisible(true);
-        } else {
-           cashWindow.toFront();
-           cashWindow.requestFocus();
-        }
+        openPayment("CASH");
     }//GEN-LAST:event_cashPaymentButtonActionPerformed
 
     private mobileMoneyPaymentWindow mobileMoneyWindow;
     private void mobileMoneyPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mobileMoneyPaymentButtonActionPerformed
-        if (mobileMoneyWindow == null || !mobileMoneyWindow.isDisplayable()) {
-           mobileMoneyWindow = new mobileMoneyPaymentWindow();
-           mobileMoneyWindow.setVisible(true);
-        } else {
-           mobileMoneyWindow.toFront();
-           mobileMoneyWindow.requestFocus();
-        }
+        openPayment("MOBILE_MONEY");
     }//GEN-LAST:event_mobileMoneyPaymentButtonActionPerformed
 
     private cardPaymentWindow cardWindow;
     private void cardPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cardPaymentButtonActionPerformed
-        if (cardWindow == null || !cardWindow.isDisplayable()) {
-           cardWindow = new cardPaymentWindow();
-           cardWindow.setVisible(true);
-        } else {
-           cardWindow.toFront();
-           cardWindow.requestFocus();
-        }
+        openPayment("CARD");
     }//GEN-LAST:event_cardPaymentButtonActionPerformed
 
     private void exactAmountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exactAmountButtonActionPerformed
@@ -743,7 +748,7 @@ public class mainWindow extends javax.swing.JFrame {
         payField.setFocusable(true);
         payField.setEnabled(true);
         payField.setText("");
-        cashReceived = 0;
+        cashReceived = BigDecimal.ZERO;
         balanceLabel.setText("Change due: 0");
         payField.requestFocusInWindow();
     }//GEN-LAST:event_exactAmountButtonActionPerformed
@@ -756,10 +761,7 @@ public class mainWindow extends javax.swing.JFrame {
 
     private void payFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_payFieldKeyTyped
 
-        if ( (Character.isDigit(evt.getKeyChar()) || (evt.getKeyChar() == KeyEvent.VK_BACK_SPACE))) {
-           cashReceived = Integer.parseInt(payField.getText() + evt.getKeyChar());
-           calculateChange(); 
-        } else {
+        if (!Character.isDigit(evt.getKeyChar()) && evt.getKeyChar() != KeyEvent.VK_BACK_SPACE) {
            evt.consume(); // block non-digits
         }
     }//GEN-LAST:event_payFieldKeyTyped
@@ -792,7 +794,8 @@ public class mainWindow extends javax.swing.JFrame {
             int y = 10 + row * (buttonHeight + gap);
 
             card.setFoodName(item.getName());
-            card.setFoodPrice(item.getPrice());
+            card.setMenuItemId(item.getId());
+            card.setFoodPrice(item.getPrice(), item.getVatRate());
             card.setButtonImage(resolveImagePath(item.getImagePath()));
             card.setBounds(x, y, buttonWidth, buttonHeight);
             card.setVisible(true);
@@ -808,6 +811,86 @@ public class mainWindow extends javax.swing.JFrame {
             return imagePath;
         }
         return "/pic/i1.jpg";
+    }
+
+    private void loadBusinessHeader() {
+        try {
+            Settings settings = new BusinessSettingsDAO().find();
+            if (settings == null) {
+                return;
+            }
+            jLabel3.setText(settings.getName() + "  |  Register #" + registerSessionId);
+            String logoPath = settings.getLogoPath();
+            if (logoPath != null && new File(logoPath).isFile()) {
+                ImageIcon logo = new ImageIcon(logoPath);
+                jLabel3.setIcon(new ImageIcon(logo.getImage()
+                        .getScaledInstance(36, 36, Image.SCALE_SMOOTH)));
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not load business settings:\n" + ex.getMessage(),
+                    "Database error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void openPayment(String paymentMethod) {
+        List<OrderLine> lines = new ArrayList<>();
+        BigDecimal orderTotal = BigDecimal.ZERO;
+        BigDecimal subtotal = BigDecimal.ZERO;
+        for (foodCard card : orderPanels) {
+            int quantity = card.getCount();
+            if (quantity == 0) {
+                continue;
+            }
+            OrderLine line = new OrderLine(card.getMenuItemId(), card.getFoodName(), quantity,
+                    card.getFoodPrice(), card.getVatRate());
+            lines.add(line);
+            BigDecimal lineTotal = line.getLineTotal();
+            orderTotal = orderTotal.add(lineTotal);
+            BigDecimal divisor = BigDecimal.ONE.add(card.getVatRate().movePointLeft(2));
+            subtotal = subtotal.add(lineTotal.divide(divisor, 2, RoundingMode.HALF_UP));
+        }
+
+        if (lines.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Add at least one item to the order.",
+                    "Empty order", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (registerSessionId <= 0) {
+            JOptionPane.showMessageDialog(this, "Open a register before creating an order.",
+                    "Register unavailable", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        BigDecimal savedSubtotal = subtotal;
+        BigDecimal savedTotal = orderTotal;
+        String savedOrderType = orderType;
+        PaymentCompletionHandler completion = (method, received, balance) -> {
+            new SaleDAO().create(registerSessionId, savedOrderType, method,
+                    savedSubtotal, savedTotal, received, balance, lines);
+            for (foodCard card : orderPanels) {
+                card.resetCount();
+            }
+            cashReceived = BigDecimal.ZERO;
+            recalculateTotal();
+            balanceLabel.setText("Change due: 0");
+            payField.setText("0");
+        };
+
+        switch (paymentMethod) {
+            case "CASH" -> {
+                cashWindow = new cashPaymentWindow(orderTotal, completion);
+                cashWindow.setVisible(true);
+            }
+            case "CARD" -> {
+                cardWindow = new cardPaymentWindow(orderTotal, completion);
+                cardWindow.setVisible(true);
+            }
+            case "MOBILE_MONEY" -> {
+                mobileMoneyWindow = new mobileMoneyPaymentWindow(orderTotal, completion);
+                mobileMoneyWindow.setVisible(true);
+            }
+            default -> throw new IllegalArgumentException("Unsupported payment method: " + paymentMethod);
+        }
     }
     public void setUserDetails(String cashierName){
         //this.cashierUserName = cashierName;

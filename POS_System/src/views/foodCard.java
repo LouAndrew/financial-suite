@@ -5,7 +5,7 @@
 package views;
 
 import java.awt.Color;
-import java.util.ArrayList;
+import java.math.BigDecimal;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
@@ -26,22 +26,47 @@ public class foodCard extends RoundedPanel {
         initComponents();
     }
     JButton button;
-    private int price;
+    private int menuItemId;
+    private String itemName;
+    private BigDecimal price = BigDecimal.ZERO;
+    private BigDecimal vatRate = BigDecimal.ZERO;
 
 
     public void setFoodName(String name){
+        this.itemName = name;
         this.foodLabel.setText(name);
     }
-    
-    public void setFoodPrice(int price){
-        this.price = price;
-        this.foodPrice.setText("UGX "+price);
+
+    public String getFoodName() {
+        return itemName;
     }
     
-    public int getFoodPrice(){
+    public void setMenuItemId(int menuItemId) {
+        this.menuItemId = menuItemId;
+    }
+
+    public int getMenuItemId() {
+        return menuItemId;
+    }
+
+    public void setFoodPrice(BigDecimal price, BigDecimal vatRate){
+        this.price = price;
+        this.vatRate = vatRate;
+        this.foodPrice.setText("UGX " + price.stripTrailingZeros().toPlainString());
+    }
+    
+    public BigDecimal getFoodPrice(){
         return price;
     }
+
+    public BigDecimal getVatRate() {
+        return vatRate;
+    }
     
+    public int getCount() {
+        return Integer.parseInt(button.getText());
+    }
+
     public void resetCount(){
         button.setText("0");
     }

@@ -39,7 +39,7 @@ public class AdminDAO {
     }
 
     public List<Object[]> findOrders() throws SQLException {
-        String sql = "SELECT id, created_at, total, payment_method, efris_status "
+        String sql = "SELECT id, created_at, total, payment_method, order_type, status, efris_status "
                 + "FROM customer_order ORDER BY created_at DESC LIMIT 500";
         return queryRows(sql);
     }
@@ -47,7 +47,9 @@ public class AdminDAO {
     public List<Object[]> findRegisters() throws SQLException {
         String sql = "SELECT rs.id, s.full_name, rs.terminal_id, rs.opened_at, rs.starting_cash, "
                 + "rs.starting_cash + COALESCE(SUM(CASE WHEN o.payment_method = 'CASH' "
-                + "THEN o.total ELSE 0 END), 0) AS expected_cash, "
+                + "AND o.status = 'COMPLETED' THEN o.total ELSE 0 END), 0) "
+                + "+ COALESCE((SELECT SUM(cm.amount) FROM cash_movement cm "
+                + "WHERE cm.register_session_id = rs.id), 0) AS expected_cash, "
                 + "CASE WHEN rs.closed_at IS NULL THEN 'OPEN' ELSE 'CLOSED' END AS status, "
                 + "rs.counted_cash FROM register_session rs "
                 + "JOIN staff s ON s.id = rs.staff_id "
@@ -65,7 +67,8 @@ public class AdminDAO {
 
     public List<Object[]> findEfrisQueue() throws SQLException {
         String sql = "SELECT id, total, efris_status, efris_fiscal_doc_no "
-                + "FROM customer_order WHERE efris_status IN ('PENDING', 'FAILED') "
+                + "FROM customer_order WHERE status = 'COMPLETED' "
+                + "AND efris_status IN ('PENDING', 'FAILED') "
                 + "ORDER BY created_at LIMIT 500";
         return queryRows(sql);
     }
@@ -74,21 +77,22 @@ public class AdminDAO {
         String sql = "SELECT COALESCE(SUM(total), 0) AS sales, COUNT(*) AS order_count, "
                 + "COALESCE(AVG(total), 0) AS average_order, "
                 + "COUNT(*) FILTER (WHERE efris_status IN ('PENDING', 'FAILED')) AS efris_pending "
-                + "FROM customer_order WHERE created_at >= CURRENT_DATE";
+                + "FROM customer_order WHERE status = 'COMPLETED' AND created_at >= CURRENT_DATE";
         return querySingleRow(sql);
     }
 
     public Object[] findReportMetrics(Timestamp from, Timestamp to) throws SQLException {
         StringBuilder sql = new StringBuilder(
                 "SELECT COALESCE(SUM(total), 0) AS sales, COUNT(*) AS order_count, "
-                + "COALESCE(SUM(total - subtotal), 0) AS vat_total FROM customer_order");
+                + "COALESCE(SUM(total - subtotal), 0) AS vat_total FROM customer_order "
+                + "WHERE status = 'COMPLETED'");
         List<Timestamp> values = new ArrayList<>();
         if (from != null) {
-            sql.append(" WHERE created_at >= ?");
+            sql.append(" AND created_at >= ?");
             values.add(from);
         }
         if (to != null) {
-            sql.append(from == null ? " WHERE" : " AND").append(" created_at < ?");
+            sql.append(" AND created_at < ?");
             values.add(to);
         }
 

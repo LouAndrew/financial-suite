@@ -4,26 +4,57 @@
  */
 package views;
 
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.sql.SQLException;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author louis
  */
 public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
+    private final PaymentCompletionHandler completionHandler;
 
     /**
      * Creates new form mobileMoneyPaymentWindow
      */
     public mobileMoneyPaymentWindow() {
+        this(BigDecimal.ZERO, null);
+    }
+
+    public mobileMoneyPaymentWindow(BigDecimal amountDue, PaymentCompletionHandler completionHandler) {
+        this.completionHandler = completionHandler;
         setLocation(200,200);
         setSize(700,624);
         setUndecorated(true);
         initComponents();
         moveWindow(this);
+        amountValue.setText(new DecimalFormat("#,##0.##").format(amountDue));
+        confirmPaymentButton.addActionListener(evt -> confirmPayment());
+    }
+
+    private void confirmPayment() {
+        if (completionHandler == null) {
+            return;
+        }
+        if (transactionIDField.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter the transaction ID from the payment confirmation.",
+                    "Transaction ID required", JOptionPane.WARNING_MESSAGE);
+            transactionIDField.requestFocusInWindow();
+            return;
+        }
+        try {
+            completionHandler.complete("MOBILE_MONEY", null, null);
+            dispose();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Could not save this sale:\n" + ex.getMessage(),
+                    "Database error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     /**

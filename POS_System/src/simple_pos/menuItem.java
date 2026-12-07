@@ -4,6 +4,8 @@
  */
 package simple_pos;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author louis
@@ -12,20 +14,23 @@ public class menuItem {
     private final int id;
     private final String category;
     private final String name;
-    private final int price;
+    private final BigDecimal price;
+    private final BigDecimal vatRate;
     private final String imagePath;
 
-    public menuItem(int id, String category, String name, int price, String imagePath) {
+    public menuItem(int id, String category, String name, BigDecimal price, BigDecimal vatRate, String imagePath) {
         this.id = id;
         this.category = category;
         this.name = name;
         this.price = price;
+        this.vatRate = vatRate;
         this.imagePath = imagePath;
     }
 
     public int getId() { return id; }
     public String getCategory() { return category; }
     public String getName() { return name; }
-    public int getPrice() { return price; }
+    public BigDecimal getPrice() { return price; }
+    public BigDecimal getVatRate() { return vatRate; }
     public String getImagePath() { return imagePath; }
 }

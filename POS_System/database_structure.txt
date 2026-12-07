@@ -3,11 +3,11 @@ POS SYSTEM DATABASE STRUCTURE (PostgreSQL, database: pos_db)
 
 OVERVIEW
 --------
-10 tables in 4 groups:
+11 tables in 4 groups:
   Menu:             category, menu_item, modifier_group, modifier_option
   People / shifts:  staff, register_session
   Sales:            customer_order, order_item, order_item_modifier
-  Config:           business_settings
+  Config:           business_settings, cash_movement
 
 
 TABLES
@@ -20,6 +20,7 @@ business_settings        (one row: shop details used on receipts)
   address         TEXT
   phone           TEXT
   tin             TEXT          (URA Tax Identification Number)
+  logo_path       TEXT          (saved business logo file path)
   vat_rate        NUMERIC(5,2)  NOT NULL, DEFAULT 18.00
   receipt_footer  TEXT
 
@@ -81,6 +82,17 @@ register_session         (one cashier shift on one till)
   counted_cash    NUMERIC(10,2) (entered by the cashier at close)
   notes           TEXT
 
+cash_movement            (cash paid into or out of a register drawer)
+----------------------------------------------------------------------
+  id                  SERIAL        PRIMARY KEY
+  register_session_id INTEGER       NOT NULL, FOREIGN KEY -> register_session(id)
+  staff_id            INTEGER       FOREIGN KEY -> staff(id)
+  amount              NUMERIC(10,2) NOT NULL, CHECK <> 0
+  reason              TEXT          NOT NULL
+  created_at          TIMESTAMP     NOT NULL, DEFAULT now()
+
+  Positive amount adds cash to the drawer; negative amount records a payout/drop.
+
 
 customer_order
 --------------
@@ -88,6 +100,8 @@ customer_order
   register_session_id       INTEGER       NOT NULL, FOREIGN KEY -> register_session(id)
   staff_id                  INTEGER       NOT NULL, FOREIGN KEY -> staff(id)
   created_at                TIMESTAMP     NOT NULL, DEFAULT now()
+  order_type                TEXT          NOT NULL, CHECK in ('DINE_IN', 'TAKEAWAY')
+  status                    TEXT          NOT NULL, CHECK in ('COMPLETED', 'VOIDED', 'REFUNDED')
   subtotal                  NUMERIC(10,2) NOT NULL, DEFAULT 0
   total                     NUMERIC(10,2) NOT NULL, DEFAULT 0
   payment_method            TEXT          NOT NULL, CHECK in ('CASH', 'CARD', 'MOBILE_MONEY')
@@ -110,6 +124,8 @@ order_item
   quantity        INTEGER       NOT NULL, CHECK > 0
   unit_price      NUMERIC(10,2) NOT NULL  (price at time of sale)
   line_total      NUMERIC(10,2) NOT NULL
+  item_name       TEXT          (name snapshot at time of sale)
+  vat_rate        NUMERIC(5,2)  (VAT snapshot at time of sale)
 
 
 order_item_modifier      (which modifier options were picked on an order line)
@@ -125,6 +141,8 @@ RELATIONSHIPS (one -> many)
   menu_item         -> modifier_group
   modifier_group    -> modifier_option
   staff             -> register_session
+  register_session  -> cash_movement
+  staff             -> cash_movement
   register_session  -> customer_order
   staff             -> customer_order
   customer_order    -> order_item
@@ -142,6 +160,7 @@ INDEXES
   idx_order_created_at       customer_order(created_at)
   idx_order_item_order       order_item(order_id)
   idx_order_efris_status     customer_order(efris_status)
+  uq_register_open_terminal  UNIQUE register_session(terminal_id) WHERE closed_at IS NULL
 
 
 NOTES
@@ -150,13 +169,10 @@ NOTES
     menu_item, so Postgres will refuse. Set is_available = FALSE instead.
   - Every order needs an open register_session (register_session_id is NOT NULL).
   - unit_price on order_item keeps history correct if menu prices change later.
+  - order_item.item_name and vat_rate preserve sale-time receipt/tax details.
+  - Only one register_session may remain open per terminal_id.
 
 
 SUGGESTED ADDITIONS (not in the database yet)
 =============================================
-  customer_order:  order_type (DINE_IN / TAKEAWAY)
-  customer_order:  status (COMPLETED / VOIDED / REFUNDED)
   customer_order:  efris_attempts, efris_last_error
-  order_item:      item_name, vat_rate (snapshot at time of sale, for EFRIS)
-  new table:       cash_movement (register_session_id, amount, reason, created_at)
-                   for cash payouts and drops during a shift

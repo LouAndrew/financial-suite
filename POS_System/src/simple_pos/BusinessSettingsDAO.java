@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 public class BusinessSettingsDAO {
 
     public Settings find() throws SQLException {
-        String sql = "SELECT name, tin, vat_rate FROM business_settings ORDER BY id LIMIT 1";
+        String sql = "SELECT name, tin, vat_rate, logo_path FROM business_settings ORDER BY id LIMIT 1";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet results = statement.executeQuery()) {
@@ -19,28 +19,38 @@ public class BusinessSettingsDAO {
             return new Settings(
                     results.getString("name"),
                     results.getString("tin"),
-                    results.getBigDecimal("vat_rate"));
+                    results.getBigDecimal("vat_rate"),
+                    results.getString("logo_path"));
         }
     }
 
     public void saveAdminSettings(String name, String tin, BigDecimal vatRate) throws SQLException {
+        saveAdminSettings(name, tin, vatRate, null, false);
+    }
+
+    public void saveAdminSettings(String name, String tin, BigDecimal vatRate, String logoPath,
+            boolean updateLogoPath) throws SQLException {
         String updateSql = "UPDATE business_settings SET name = ?, tin = ?, vat_rate = ? "
+                + (updateLogoPath ? ", logo_path = ? " : "")
                 + "WHERE id = (SELECT id FROM business_settings ORDER BY id LIMIT 1)";
-        String insertSql = "INSERT INTO business_settings (name, tin, vat_rate) VALUES (?, ?, ?)";
+        String insertSql = updateLogoPath
+                ? "INSERT INTO business_settings (name, tin, vat_rate, logo_path) VALUES (?, ?, ?, ?)"
+                : "INSERT INTO business_settings (name, tin, vat_rate) VALUES (?, ?, ?)";
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
             try {
                 int updated;
                 try (PreparedStatement statement = connection.prepareStatement(updateSql)) {
-                    setAdminValues(statement, name, tin, vatRate);
+                    setAdminValues(statement, name, tin, vatRate, logoPath, updateLogoPath);
                     updated = statement.executeUpdate();
                 }
                 if (updated == 0) {
                     try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
-                        setAdminValues(statement, name, tin, vatRate);
+                        setAdminValues(statement, name, tin, vatRate, logoPath, updateLogoPath);
                         statement.executeUpdate();
                     }
                 }
+
                 connection.commit();
             } catch (SQLException ex) {
                 try {
@@ -49,6 +59,18 @@ public class BusinessSettingsDAO {
                     ex.addSuppressed(rollbackException);
                 }
                 throw ex;
+            }
+        }
+    }
+
+    public void saveLogoPath(String logoPath) throws SQLException {
+        String sql = "UPDATE business_settings SET logo_path = ? "
+                + "WHERE id = (SELECT id FROM business_settings ORDER BY id LIMIT 1)";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, logoPath);
+            if (statement.executeUpdate() == 0) {
+                throw new SQLException("Business settings have not been registered yet.");
             }
         }
     }
@@ -93,22 +115,27 @@ public class BusinessSettingsDAO {
         statement.setString(4, tin);
     }
 
-    private void setAdminValues(PreparedStatement statement, String name, String tin, BigDecimal vatRate)
-            throws SQLException {
+    private void setAdminValues(PreparedStatement statement, String name, String tin, BigDecimal vatRate,
+            String logoPath, boolean updateLogoPath) throws SQLException {
         statement.setString(1, name);
         statement.setString(2, tin);
         statement.setBigDecimal(3, vatRate);
+        if (updateLogoPath) {
+            statement.setString(4, logoPath);
+        }
     }
 
     public static final class Settings {
         private final String name;
         private final String tin;
         private final BigDecimal vatRate;
+        private final String logoPath;
 
-        private Settings(String name, String tin, BigDecimal vatRate) {
+        private Settings(String name, String tin, BigDecimal vatRate, String logoPath) {
             this.name = name;
             this.tin = tin;
             this.vatRate = vatRate;
+            this.logoPath = logoPath;
         }
 
         public String getName() {
@@ -121,6 +148,10 @@ public class BusinessSettingsDAO {
 
         public BigDecimal getVatRate() {
             return vatRate;
+        }
+
+        public String getLogoPath() {
+            return logoPath;
         }
     }
 }
