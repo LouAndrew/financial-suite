@@ -67,6 +67,10 @@ public class foodCard extends RoundedPanel {
         return Integer.parseInt(button.getText());
     }
 
+    public void incrementCount() {
+        button.setText(String.valueOf(getCount() + 1));
+    }
+
     public void resetCount(){
         button.setText("0");
     }
@@ -82,11 +86,6 @@ public class foodCard extends RoundedPanel {
         button.setHorizontalTextPosition(SwingConstants.CENTER);
         button.setVerticalTextPosition(SwingConstants.CENTER);
         button.setText("0");
-        button.addActionListener(e -> {
-                    int count = Integer.parseInt(button.getText());
-                    count++;
-                    button.setText(String.valueOf(count));
-                });
 
         this.add(button);
     }

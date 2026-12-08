@@ -86,6 +86,7 @@ public class mainWindow extends javax.swing.JFrame {
     private void calculateTotal(){
         for(foodCard fc : orderPanels){
             fc.button.addActionListener(e ->{
+                fc.incrementCount();
                 recalculateTotal();
                 calculateChange();
 
