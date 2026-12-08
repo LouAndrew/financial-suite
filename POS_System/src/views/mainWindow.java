@@ -3,6 +3,7 @@ package views;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.BorderLayout;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.Image;
@@ -13,11 +14,15 @@ import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import simple_pos.RoundedBorder;
 import simple_pos.menuItem;
 import simple_pos.menuItemDAO;
@@ -32,6 +37,12 @@ import simple_pos.BusinessSettingsDAO.Settings;
  */
 public class mainWindow extends javax.swing.JFrame {
     private final int registerSessionId;
+    private static final int FOOD_CARD_WIDTH = 274;
+    private static final int FOOD_CARD_HEIGHT = 180;
+    private static final int FOOD_CARD_GAP = 20;
+    private static final int FOOD_CARD_ORIGIN_X = 30;
+    private static final int FOOD_CARD_ORIGIN_Y = 10;
+    private final Map<Integer, String> itemCategories = new HashMap<>();
 
     public mainWindow() {
         this(-1);
@@ -698,23 +709,23 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_cashButton3ActionPerformed
 
     private void breakFastItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_breakFastItemsButtonActionPerformed
-        // TODO add your handling code here:
+        filterMenuItems("Breakfast");
     }//GEN-LAST:event_breakFastItemsButtonActionPerformed
 
     private void mainMealItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mainMealItemsButtonActionPerformed
-        // TODO add your handling code here:
+        filterMenuItems("Mains");
     }//GEN-LAST:event_mainMealItemsButtonActionPerformed
 
     private void drinksButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_drinksButtonActionPerformed
-        // TODO add your handling code here:
+        filterMenuItems("Drinks");
     }//GEN-LAST:event_drinksButtonActionPerformed
 
     private void sidesItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sidesItemsButtonActionPerformed
-        // TODO add your handling code here:
+        filterMenuItems("Sides");
     }//GEN-LAST:event_sidesItemsButtonActionPerformed
 
     private void allItemsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allItemsButtonActionPerformed
-        // TODO add your handling code here:
+        filterMenuItems("All");
     }//GEN-LAST:event_allItemsButtonActionPerformed
 
     private void payFieldMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_payFieldMouseClicked
@@ -768,6 +779,8 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_payFieldKeyTyped
 
     ArrayList<foodCard> orderPanels = new ArrayList<>();
+    private JPanel foodItemsPanel;
+    private JScrollPane foodScrollPane;
     
     private void generateButtons(){
         List<menuItem> items;
@@ -780,33 +793,65 @@ public class mainWindow extends javax.swing.JFrame {
         }
 
         Dimension foodPanelSize = foodPanel.getPreferredSize();
-        foodPanel.setLayout(null);
+        foodPanel.setLayout(new BorderLayout());
         foodPanel.setPreferredSize(foodPanelSize);
-        int buttonHeight = 180;
-        int buttonWidth = 274;
-        int gap = 20;
-        int panelWidth = foodPanel.getWidth() > 0 ? foodPanel.getWidth() : 920;
-        int columns = Math.max(1, (panelWidth - gap) / (buttonWidth + gap));
+        foodItemsPanel = new JPanel(null);
+        foodItemsPanel.setOpaque(false);
+        foodScrollPane = new JScrollPane(foodItemsPanel);
+        foodScrollPane.setBorder(null);
+        foodScrollPane.setOpaque(false);
+        foodScrollPane.getViewport().setOpaque(false);
+        foodScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        foodPanel.add(foodScrollPane, BorderLayout.CENTER);
 
-        for (int index = 0; index < items.size(); index++) {
-            menuItem item = items.get(index);
+        for (menuItem item : items) {
             foodCard card = new foodCard();
-            int column = index % columns;
-            int row = index / columns;
-            int x = 30 + column * (buttonWidth + gap);
-            int y = 10 + row * (buttonHeight + gap);
-
             card.setFoodName(item.getName());
             card.setMenuItemId(item.getId());
             card.setFoodPrice(item.getPrice(), item.getVatRate());
             card.setButtonImage(resolveImagePath(item.getImagePath()));
-            card.setBounds(x, y, buttonWidth, buttonHeight);
+            card.setBounds(FOOD_CARD_ORIGIN_X, FOOD_CARD_ORIGIN_Y,
+                    FOOD_CARD_WIDTH, FOOD_CARD_HEIGHT);
             card.setVisible(true);
             orderPanels.add(card);
-            foodPanel.add(card);
+            itemCategories.put(item.getId(), item.getCategory());
+            foodItemsPanel.add(card);
         }
-        foodPanel.revalidate();
-        foodPanel.repaint();
+        filterMenuItems("All");
+    }
+
+    private void filterMenuItems(String selectedCategory) {
+        int panelWidth = foodItemsPanel.getWidth() > 0 ? foodItemsPanel.getWidth() : 920;
+        int columns = Math.max(1, (panelWidth - FOOD_CARD_GAP)
+                / (FOOD_CARD_WIDTH + FOOD_CARD_GAP));
+        int visibleIndex = 0;
+
+        for (foodCard card : orderPanels) {
+            String itemCategory = itemCategories.get(card.getMenuItemId());
+            boolean visible = "All".equalsIgnoreCase(selectedCategory)
+                    || (itemCategory != null
+                    && selectedCategory.equalsIgnoreCase(itemCategory.trim()));
+            card.setVisible(visible);
+            if (!visible) {
+                continue;
+            }
+
+            int column = visibleIndex % columns;
+            int row = visibleIndex / columns;
+            int x = FOOD_CARD_ORIGIN_X + column * (FOOD_CARD_WIDTH + FOOD_CARD_GAP);
+            int y = FOOD_CARD_ORIGIN_Y + row * (FOOD_CARD_HEIGHT + FOOD_CARD_GAP);
+            card.setBounds(x, y, FOOD_CARD_WIDTH, FOOD_CARD_HEIGHT);
+            visibleIndex++;
+        }
+
+        Dimension panelSize = foodPanel.getPreferredSize();
+        int rows = (visibleIndex + columns - 1) / columns;
+        int contentHeight = Math.max(panelSize.height,
+                FOOD_CARD_ORIGIN_Y + rows * (FOOD_CARD_HEIGHT + FOOD_CARD_GAP) - FOOD_CARD_GAP);
+        foodItemsPanel.setPreferredSize(new Dimension(panelSize.width, contentHeight));
+        foodItemsPanel.revalidate();
+        foodItemsPanel.repaint();
+        foodScrollPane.getVerticalScrollBar().setValue(0);
     }
 
     private String resolveImagePath(String imagePath) {
