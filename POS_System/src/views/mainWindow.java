@@ -644,7 +644,7 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_payFieldKeyReleased
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
-        logOutButtonActionPerformed(evt);
+        requestRegisterClose();
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void clearButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButtonActionPerformed
@@ -659,6 +659,10 @@ public class mainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_clearButtonActionPerformed
 
     private void logOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutButtonActionPerformed
+        requestRegisterClose();
+    }//GEN-LAST:event_logOutButtonActionPerformed
+
+    private void requestRegisterClose() {
         if (registerSessionId <= 0) {
             JOptionPane.showMessageDialog(this, "This window has no active register session.",
                     "Register unavailable", JOptionPane.ERROR_MESSAGE);
@@ -667,7 +671,7 @@ public class mainWindow extends javax.swing.JFrame {
         closeRegisterWindow cw = new closeRegisterWindow(registerSessionId, this);
         cw.setVisible(true);
         setVisible(false);
-    }//GEN-LAST:event_logOutButtonActionPerformed
+    }
 
     private adminWindow adminwindow;
     private void adminButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_adminButtonActionPerformed
