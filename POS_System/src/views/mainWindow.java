@@ -2,6 +2,7 @@
 package views;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.Image;
@@ -778,7 +779,9 @@ public class mainWindow extends javax.swing.JFrame {
             return;
         }
 
+        Dimension foodPanelSize = foodPanel.getPreferredSize();
         foodPanel.setLayout(null);
+        foodPanel.setPreferredSize(foodPanelSize);
         int buttonHeight = 180;
         int buttonWidth = 274;
         int gap = 20;
