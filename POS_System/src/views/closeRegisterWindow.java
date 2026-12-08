@@ -25,6 +25,8 @@ import simple_pos.RegisterSessionDAO.CloseSummary;
 public class closeRegisterWindow extends javax.swing.JFrame {
     private final int registerSessionId;
     private final JFrame returnWindow;
+    private final Runnable afterSuccessfulClose;
+    private final boolean requireClosure;
     private BigDecimal expectedCash = BigDecimal.ZERO;
 
     /**
@@ -35,8 +37,15 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     }
 
     public closeRegisterWindow(int registerSessionId, JFrame returnWindow) {
+        this(registerSessionId, returnWindow, null, false);
+    }
+
+    public closeRegisterWindow(int registerSessionId, JFrame returnWindow,
+            Runnable afterSuccessfulClose, boolean requireClosure) {
         this.registerSessionId = registerSessionId;
         this.returnWindow = returnWindow;
+        this.afterSuccessfulClose = afterSuccessfulClose;
+        this.requireClosure = requireClosure;
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
@@ -381,6 +390,12 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             return;
         }
 
+        if (afterSuccessfulClose != null) {
+            this.dispose();
+            afterSuccessfulClose.run();
+            return;
+        }
+
         openRegisterWindow nextRegister = new openRegisterWindow();
         nextRegister.setVisible(true);
         if (returnWindow != null) {
@@ -394,6 +409,12 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_hideButtonActionPerformed
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
+        if (requireClosure) {
+            JOptionPane.showMessageDialog(this,
+                    "Close this open register session before continuing.",
+                    "Register must be closed", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         if (returnWindow != null) {
             returnWindow.setVisible(true);
         }

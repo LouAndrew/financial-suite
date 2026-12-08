@@ -24,6 +24,20 @@ public class RegisterSessionDAO {
         return staff;
     }
 
+    public List<Integer> findOpenSessionIds() throws SQLException {
+        String sql = "SELECT id FROM register_session WHERE closed_at IS NULL ORDER BY opened_at";
+        List<Integer> sessionIds = new ArrayList<>();
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                sessionIds.add(results.getInt("id"));
+            }
+        }
+        return sessionIds;
+    }
+
     public int open(int staffId, String terminalId, BigDecimal startingCash, String notes) throws SQLException {
         String sql = "INSERT INTO register_session (staff_id, terminal_id, starting_cash, notes) "
                 + "VALUES (?, ?, ?, ?) RETURNING id";

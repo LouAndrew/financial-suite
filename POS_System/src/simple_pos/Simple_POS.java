@@ -8,10 +8,12 @@ package simple_pos;
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import java.io.File;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.SwingWorker;
 import javax.swing.UIManager;
+import views.closeRegisterWindow;
 import views.openRegisterWindow;
 import views.uploadsWindow;
 import views.businessRegistrationWindow;
@@ -54,28 +56,22 @@ public class Simple_POS {
     }
 
     private static void checkSetupAndLaunch() {
-        new SwingWorker<BusinessSettingsDAO.Settings, Void>() {
+        new SwingWorker<StartupState, Void>() {
             @Override
-            protected BusinessSettingsDAO.Settings doInBackground() throws Exception {
-                return new BusinessSettingsDAO().find();
+            protected StartupState doInBackground() throws Exception {
+                return new StartupState(new BusinessSettingsDAO().find(),
+                        new RegisterSessionDAO().findOpenSessionIds());
             }
 
             @Override
             protected void done() {
                 try {
-                    BusinessSettingsDAO.Settings settings = get();
-                    if (settings == null || settings.getName() == null || settings.getName().isBlank()) {
-                        new businessRegistrationWindow().setVisible(true);
+                    StartupState startupState = get();
+                    if (!startupState.openSessionIds.isEmpty()) {
+                        closeOpenSessions(startupState, 0);
                         return;
                     }
-
-                    String logoPath = settings.getLogoPath();
-                    if (logoPath == null || logoPath.isBlank() || !new File(logoPath).isFile()) {
-                        new uploadsWindow().setVisible(true);
-                        return;
-                    }
-
-                    new openRegisterWindow().setVisible(true);
+                    showNextStartupWindow(startupState.settings);
                 } catch (InterruptedException ex) {
                     Thread.currentThread().interrupt();
                     showStartupError("Startup setup check was interrupted.", ex);
@@ -85,6 +81,43 @@ public class Simple_POS {
                 }
             }
         }.execute();
+    }
+
+    private static void closeOpenSessions(StartupState startupState, int index) {
+        if (index >= startupState.openSessionIds.size()) {
+            showNextStartupWindow(startupState.settings);
+            return;
+        }
+
+        int sessionId = startupState.openSessionIds.get(index);
+        closeRegisterWindow closeWindow = new closeRegisterWindow(sessionId, null,
+                () -> closeOpenSessions(startupState, index + 1), true);
+        closeWindow.setVisible(true);
+    }
+
+    private static void showNextStartupWindow(BusinessSettingsDAO.Settings settings) {
+        if (settings == null || settings.getName() == null || settings.getName().isBlank()) {
+            new businessRegistrationWindow().setVisible(true);
+            return;
+        }
+
+        String logoPath = settings.getLogoPath();
+        if (logoPath == null || logoPath.isBlank() || !new File(logoPath).isFile()) {
+            new uploadsWindow().setVisible(true);
+            return;
+        }
+
+        new openRegisterWindow().setVisible(true);
+    }
+
+    private static final class StartupState {
+        private final BusinessSettingsDAO.Settings settings;
+        private final List<Integer> openSessionIds;
+
+        private StartupState(BusinessSettingsDAO.Settings settings, List<Integer> openSessionIds) {
+            this.settings = settings;
+            this.openSessionIds = openSessionIds;
+        }
     }
 
     private static void showStartupError(String message, Throwable error) {
