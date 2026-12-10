@@ -20,6 +20,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
@@ -29,6 +30,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.UIManager;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import simple_pos.RoundedBorder;
 import simple_pos.menuItem;
 import simple_pos.menuItemDAO;
@@ -49,6 +52,7 @@ public class mainWindow extends javax.swing.JFrame {
     private static final int FOOD_CARD_ORIGIN_X = 30;
     private static final int FOOD_CARD_ORIGIN_Y = 10;
     private final Map<Integer, String> itemCategories = new HashMap<>();
+    private String currentCategory = "All";
     private String businessName = "";
 
     public mainWindow() {
@@ -61,6 +65,25 @@ public class mainWindow extends javax.swing.JFrame {
         //setExtendedState(JFrame.MAXIMIZED_BOTH);
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         initComponents();
+        jTextField1.setText("");
+        jTextField1.setToolTipText("Search menu items");
+        jTextField1.putClientProperty("JTextField.placeholderText", "Search items");
+        jTextField1.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent event) {
+                applyMenuFilters();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent event) {
+                applyMenuFilters();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent event) {
+                applyMenuFilters();
+            }
+        });
         dineInButton.addActionListener(e -> setOrderType("DINE_IN"));
         takeAwayButton.addActionListener(e -> setOrderType("TAKEAWAY"));
         setOrderType("DINE_IN");
@@ -837,10 +860,20 @@ public class mainWindow extends javax.swing.JFrame {
             itemCategories.put(item.getId(), item.getCategory());
             foodItemsPanel.add(card);
         }
-        filterMenuItems("All");
+        applyMenuFilters();
     }
 
     private void filterMenuItems(String selectedCategory) {
+        currentCategory = selectedCategory;
+        applyMenuFilters();
+    }
+
+    private void applyMenuFilters() {
+        if (foodItemsPanel == null) {
+            return;
+        }
+
+        String searchText = jTextField1.getText().trim().toLowerCase(Locale.ROOT);
         int panelWidth = foodItemsPanel.getWidth() > 0 ? foodItemsPanel.getWidth() : 920;
         int columns = Math.max(1, (panelWidth - FOOD_CARD_GAP)
                 / (FOOD_CARD_WIDTH + FOOD_CARD_GAP));
@@ -848,9 +881,12 @@ public class mainWindow extends javax.swing.JFrame {
 
         for (foodCard card : orderPanels) {
             String itemCategory = itemCategories.get(card.getMenuItemId());
-            boolean visible = "All".equalsIgnoreCase(selectedCategory)
+            boolean categoryMatches = "All".equalsIgnoreCase(currentCategory)
                     || (itemCategory != null
-                    && selectedCategory.equalsIgnoreCase(itemCategory.trim()));
+                    && currentCategory.equalsIgnoreCase(itemCategory.trim()));
+            boolean nameMatches = searchText.isEmpty()
+                    || card.getFoodName().toLowerCase(Locale.ROOT).contains(searchText);
+            boolean visible = categoryMatches && nameMatches;
             card.setVisible(visible);
             if (!visible) {
                 continue;
