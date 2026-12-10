@@ -6,13 +6,17 @@ import java.awt.Dimension;
 import java.awt.BorderLayout;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
+import java.awt.Font;
 import java.awt.Image;
+import java.awt.print.PrinterException;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -23,6 +27,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import simple_pos.RoundedBorder;
 import simple_pos.menuItem;
 import simple_pos.menuItemDAO;
@@ -43,6 +48,7 @@ public class mainWindow extends javax.swing.JFrame {
     private static final int FOOD_CARD_ORIGIN_X = 30;
     private static final int FOOD_CARD_ORIGIN_Y = 10;
     private final Map<Integer, String> itemCategories = new HashMap<>();
+    private String businessName = "";
 
     public mainWindow() {
         this(-1);
@@ -54,6 +60,9 @@ public class mainWindow extends javax.swing.JFrame {
         //setExtendedState(JFrame.MAXIMIZED_BOTH);
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         initComponents();
+        dineInButton.addActionListener(e -> setOrderType("DINE_IN"));
+        takeAwayButton.addActionListener(e -> setOrderType("TAKEAWAY"));
+        setOrderType("DINE_IN");
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         onlineStatusPanel.setOpaque(false);
         EfrisStatusPanel.setOpaque(false);
@@ -100,6 +109,22 @@ public class mainWindow extends javax.swing.JFrame {
             balanceLabel.setText("Change due : UGX "+formatAmount(diff));
         }  
     }
+
+    private void setOrderType(String type) {
+        orderType = type;
+        boolean dineIn = "DINE_IN".equals(type);
+        Color activeColor = new Color(0x1F4A33);
+        Color inactiveColor = new Color(0x1A2420);
+        dineInButton.setBackground(dineIn ? activeColor : inactiveColor);
+        takeAwayButton.setBackground(dineIn ? inactiveColor : activeColor);
+        dineInButton.setForeground(Color.WHITE);
+        takeAwayButton.setForeground(Color.WHITE);
+        dineInButton.setOpaque(true);
+        takeAwayButton.setOpaque(true);
+        dineInButton.setContentAreaFilled(true);
+        takeAwayButton.setContentAreaFilled(true);
+    }
+
     private void recalculateTotal() {
         total = BigDecimal.ZERO;
         BigDecimal subtotal = BigDecimal.ZERO;
@@ -300,16 +325,10 @@ public class mainWindow extends javax.swing.JFrame {
         takeAwayButton.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         takeAwayButton.setText("Take-away");
         takeAwayButton.setToolTipText("");
-        takeAwayButton.addActionListener(evt -> orderType = "TAKEAWAY");
 
         dineInButton.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
         dineInButton.setText("Dine-in");
         dineInButton.setToolTipText("");
-        dineInButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                dineInButtonActionPerformed(evt);
-            }
-        });
 
         jLabel2.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
         jLabel2.setText("Tap an item  to start an order");
@@ -657,6 +676,7 @@ public class mainWindow extends javax.swing.JFrame {
         totalValueLabel.setText("Total: UGX 0");
         payField.setText("Cash received");
         balanceLabel.setText("Change due: 0");
+        setOrderType("DINE_IN");
     }//GEN-LAST:event_clearButtonActionPerformed
 
     private void logOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutButtonActionPerformed
@@ -692,10 +712,6 @@ public class mainWindow extends javax.swing.JFrame {
         calculateChange();
         payField.setEditable(false);
     }//GEN-LAST:event_cashButton1ActionPerformed
-
-    private void dineInButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dineInButtonActionPerformed
-        orderType = "DINE_IN";
-    }//GEN-LAST:event_dineInButtonActionPerformed
 
     private void cashButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton4ActionPerformed
         cashReceived = BigDecimal.valueOf(50000);
@@ -872,7 +888,8 @@ public class mainWindow extends javax.swing.JFrame {
             if (settings == null) {
                 return;
             }
-            jLabel3.setText(settings.getName() + "  |  Register #" + registerSessionId);
+            businessName = settings.getName();
+            jLabel3.setText(businessName + "  |  Register #" + registerSessionId);
             String logoPath = settings.getLogoPath();
             if (logoPath != null && new File(logoPath).isFile()) {
                 ImageIcon logo = new ImageIcon(logoPath);
@@ -918,8 +935,10 @@ public class mainWindow extends javax.swing.JFrame {
         BigDecimal savedTotal = orderTotal;
         String savedOrderType = orderType;
         PaymentCompletionHandler completion = (method, received, balance) -> {
-            new SaleDAO().create(registerSessionId, savedOrderType, method,
+            int orderId = new SaleDAO().create(registerSessionId, savedOrderType, method,
                     savedSubtotal, savedTotal, received, balance, lines);
+            showReceiptPreview(orderId, savedOrderType, method, received, balance,
+                    savedSubtotal, savedTotal, lines);
             for (foodCard card : orderPanels) {
                 card.resetCount();
             }
@@ -927,6 +946,7 @@ public class mainWindow extends javax.swing.JFrame {
             recalculateTotal();
             balanceLabel.setText("Change due: 0");
             payField.setText("0");
+            setOrderType("DINE_IN");
         };
 
         switch (paymentMethod) {
@@ -945,6 +965,61 @@ public class mainWindow extends javax.swing.JFrame {
             default -> throw new IllegalArgumentException("Unsupported payment method: " + paymentMethod);
         }
     }
+
+    private void showReceiptPreview(int orderId, String savedOrderType, String paymentMethod,
+            BigDecimal received, BigDecimal balance, BigDecimal subtotal, BigDecimal orderTotal,
+            List<OrderLine> lines) {
+        StringBuilder receipt = new StringBuilder();
+        if (!businessName.isBlank()) {
+            receipt.append(businessName).append('\n');
+        }
+        receipt.append("SALES RECEIPT\n");
+        receipt.append("Order type: ")
+                .append("DINE_IN".equals(savedOrderType) ? "Dine-in" : "Take-away")
+                .append('\n');
+        receipt.append("Order #: ").append(orderId).append('\n');
+        receipt.append("Date: ").append(LocalDateTime.now().format(
+                DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))).append('\n');
+        receipt.append("----------------------------------------\n");
+        for (OrderLine line : lines) {
+            receipt.append(line.getItemName()).append('\n');
+            receipt.append("  ").append(line.getQuantity()).append(" x UGX ")
+                    .append(formatAmount(line.getUnitPrice())).append(" = UGX ")
+                    .append(formatAmount(line.getLineTotal())).append('\n');
+        }
+        receipt.append("----------------------------------------\n");
+        receipt.append("Subtotal: UGX ").append(formatAmount(subtotal)).append('\n');
+        receipt.append("VAT included: UGX ").append(formatAmount(orderTotal.subtract(subtotal))).append('\n');
+        receipt.append("TOTAL: UGX ").append(formatAmount(orderTotal)).append('\n');
+        receipt.append("Payment: ").append(paymentMethod.replace('_', ' ')).append('\n');
+        if (received != null) {
+            receipt.append("Cash received: UGX ").append(formatAmount(received)).append('\n');
+        }
+        if (balance != null) {
+            receipt.append("Change: UGX ").append(formatAmount(balance)).append('\n');
+        }
+
+        JTextArea receiptText = new JTextArea(receipt.toString());
+        receiptText.setEditable(false);
+        receiptText.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 14));
+        receiptText.setCaretPosition(0);
+        JScrollPane receiptScrollPane = new JScrollPane(receiptText);
+        receiptScrollPane.setPreferredSize(new Dimension(420, 500));
+
+        Object[] options = {"Print", "Close"};
+        int choice = JOptionPane.showOptionDialog(this, receiptScrollPane, "Receipt preview",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[1]);
+        if (choice == 0) {
+            try {
+                receiptText.print();
+            } catch (PrinterException ex) {
+                JOptionPane.showMessageDialog(this,
+                        "The sale was saved, but the receipt could not be printed:\n" + ex.getMessage(),
+                        "Receipt print error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
     public void setUserDetails(String cashierName){
         //this.cashierUserName = cashierName;
     }
