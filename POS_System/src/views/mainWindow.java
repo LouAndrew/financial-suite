@@ -28,6 +28,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.UIManager;
 import simple_pos.RoundedBorder;
 import simple_pos.menuItem;
 import simple_pos.menuItemDAO;
@@ -113,16 +114,14 @@ public class mainWindow extends javax.swing.JFrame {
     private void setOrderType(String type) {
         orderType = type;
         boolean dineIn = "DINE_IN".equals(type);
-        Color activeColor = new Color(0x1F4A33);
-        Color inactiveColor = new Color(0x1A2420);
-        dineInButton.setBackground(dineIn ? activeColor : inactiveColor);
-        takeAwayButton.setBackground(dineIn ? inactiveColor : activeColor);
-        dineInButton.setForeground(Color.WHITE);
-        takeAwayButton.setForeground(Color.WHITE);
-        dineInButton.setOpaque(true);
-        takeAwayButton.setOpaque(true);
-        dineInButton.setContentAreaFilled(true);
-        takeAwayButton.setContentAreaFilled(true);
+        Color activeBackground = UIManager.getColor("ToggleButton.selectedBackground");
+        Color inactiveBackground = UIManager.getColor("Button.background");
+        Color activeForeground = UIManager.getColor("ToggleButton.selectedForeground");
+        Color inactiveForeground = UIManager.getColor("Button.foreground");
+        dineInButton.setBackground(dineIn ? activeBackground : inactiveBackground);
+        takeAwayButton.setBackground(dineIn ? inactiveBackground : activeBackground);
+        dineInButton.setForeground(dineIn ? activeForeground : inactiveForeground);
+        takeAwayButton.setForeground(dineIn ? inactiveForeground : activeForeground);
     }
 
     private void recalculateTotal() {
