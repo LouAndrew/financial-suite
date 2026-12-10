@@ -7,12 +7,17 @@ package simple_pos;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
+import java.awt.BorderLayout;
 import java.io.File;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import javax.swing.JOptionPane;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
 import javax.swing.SwingWorker;
 import javax.swing.UIManager;
+import javax.swing.JWindow;
 import views.closeRegisterWindow;
 import views.openRegisterWindow;
 import views.uploadsWindow;
@@ -56,6 +61,15 @@ public class Simple_POS {
     }
 
     private static void checkSetupAndLaunch() {
+        JWindow splash = new JWindow();
+        JLabel statusLabel = new JLabel("Checking business setup and open registers...",
+                SwingConstants.CENTER);
+        statusLabel.setBorder(BorderFactory.createEmptyBorder(24, 36, 24, 36));
+        splash.add(statusLabel, BorderLayout.CENTER);
+        splash.pack();
+        splash.setLocationRelativeTo(null);
+        splash.setVisible(true);
+
         new SwingWorker<StartupState, Void>() {
             @Override
             protected StartupState doInBackground() throws Exception {
@@ -65,6 +79,7 @@ public class Simple_POS {
 
             @Override
             protected void done() {
+                splash.dispose();
                 try {
                     StartupState startupState = get();
                     if (!startupState.openSessionIds.isEmpty()) {
