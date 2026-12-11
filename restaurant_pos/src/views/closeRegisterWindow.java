@@ -15,6 +15,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import simple_pos.AppTheme;
 import simple_pos.RegisterSessionDAO;
 import simple_pos.RegisterSessionDAO.CloseSummary;
 
@@ -49,6 +50,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
+        AppTheme.styleWindow(this);
         moveWindow(this);
         loadRegisterSummary();
         cashPayoutsValueLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));

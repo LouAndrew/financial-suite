@@ -18,6 +18,7 @@ import java.nio.file.StandardCopyOption;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import simple_pos.AppTheme;
 import java.sql.SQLException;
 import simple_pos.BusinessSettingsDAO;
 
@@ -35,6 +36,7 @@ public class uploadsWindow extends javax.swing.JFrame {
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
+        AppTheme.styleWindow(this);
         moveWindow(this);
     }
 

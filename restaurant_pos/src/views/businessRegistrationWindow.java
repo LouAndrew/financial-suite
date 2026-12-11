@@ -9,6 +9,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import simple_pos.AppTheme;
 import simple_pos.BusinessSettingsDAO;
 
 /**
@@ -27,6 +28,7 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
         this.setLocation(400,50);
         moveWindow(this);
         initComponents();
+        AppTheme.styleWindow(this);
     }
 
     /*

@@ -33,6 +33,7 @@ import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import simple_pos.RoundedBorder;
+import simple_pos.AppTheme;
 import simple_pos.menuItem;
 import simple_pos.menuItemDAO;
 import simple_pos.OrderLine;
@@ -65,6 +66,7 @@ public class mainWindow extends javax.swing.JFrame {
         //setExtendedState(JFrame.MAXIMIZED_BOTH);
         setSize(Toolkit.getDefaultToolkit().getScreenSize());
         initComponents();
+        AppTheme.styleWindow(this);
         jTextField1.setText("");
         jTextField1.setToolTipText("Search menu items");
         jTextField1.putClientProperty("JTextField.placeholderText", "Search items");
@@ -97,6 +99,7 @@ public class mainWindow extends javax.swing.JFrame {
         generateButtons();
         calculateTotal();
         loadBusinessHeader();
+        AppTheme.styleWindow(this);
 
         //orderTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         //orderTable.getColumnModel().getColumn(1).setPreferredWidth(200);

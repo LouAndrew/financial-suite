@@ -15,6 +15,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import simple_pos.AppTheme;
 import simple_pos.RoundedBorder;
 
 /**
@@ -41,6 +42,7 @@ public class cashPaymentWindow extends javax.swing.JFrame {
         setLocation(200,100);
 
         initComponents();
+        AppTheme.styleWindow(this);
         moveWindow(this);
         changeDuePanel.setOpaque(false);
         changeDuePanel.setBorder(changeDueBorder);

@@ -11,6 +11,7 @@ import javax.swing.JButton;
 import javax.swing.SwingConstants;
 import simple_pos.RoundedImageIcon;
 import simple_pos.RoundedPanel;
+import simple_pos.AppTheme;
 
 /**
  *
@@ -24,6 +25,7 @@ public class foodCard extends RoundedPanel {
     public foodCard() {
         super(new Color(0x1A2420), new Color(0x2A3A32), 50, 1); // must be first line
         initComponents();
+        AppTheme.styleComponentTree(this);
     }
     JButton button;
     private int menuItemId;

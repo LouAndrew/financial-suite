@@ -50,6 +50,7 @@ import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.renderer.category.BarRenderer;
 import org.jfree.data.category.DefaultCategoryDataset;
 import simple_pos.AdminDAO;
+import simple_pos.AppTheme;
 import simple_pos.BusinessSettingsDAO;
 import simple_pos.BusinessSettingsDAO.Settings;
 import simple_pos.RegisterSessionDAO;
@@ -74,6 +75,7 @@ public class adminWindow extends javax.swing.JFrame {
         
         moveWindow(this);
         initComponents();
+        AppTheme.styleWindow(this);
         dashPanelGraph.setLayout(new BorderLayout());
         reportsGraph.setLayout(new GridLayout(1, 2, 12, 0));
         wireAdminActions();

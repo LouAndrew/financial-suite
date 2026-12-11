@@ -88,7 +88,7 @@ public class RoundedPanel extends JPanel {
     public RoundedPanel(Color bg, Color border, int radius, int thickness) {
         this.backgroundColor  = bg;
         this.borderColor      = border;
-        this.cornerRadius     = radius;
+        this.cornerRadius     = Math.min(Math.max(radius, 0), 18);
         this.borderThickness  = thickness;
         setOpaque(false);  // critical — lets us paint our own background
         setLayout(new BorderLayout());
@@ -137,6 +137,6 @@ public class RoundedPanel extends JPanel {
     }
 
     public void setCornerRadius(int r) {
-        this.cornerRadius = r; repaint();
+        this.cornerRadius = Math.min(Math.max(r, 0), 18); repaint();
     }
 }

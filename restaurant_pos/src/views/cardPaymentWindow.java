@@ -12,6 +12,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import simple_pos.AppTheme;
 
 /**
  *
@@ -35,6 +36,7 @@ public class cardPaymentWindow extends javax.swing.JFrame {
         setLocation(250,100);
         setUndecorated(true);
         initComponents();
+        AppTheme.styleWindow(this);
         moveWindow(this);
         feeAmount.setText(new DecimalFormat("#,##0.##").format(amountDue));
         confirmPaymentButton.addActionListener(evt -> confirmPayment());

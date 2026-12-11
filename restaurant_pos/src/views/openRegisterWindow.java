@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.JOptionPane;
+import simple_pos.AppTheme;
 import simple_pos.RegisterSessionDAO;
 import simple_pos.RegisterSessionDAO.StaffChoice;
 
@@ -32,6 +33,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
+        AppTheme.styleWindow(this);
         moveWindow(this);
         setCurrentDateTime();
         loadStaff();
