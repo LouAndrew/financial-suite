@@ -5,6 +5,10 @@
 package views;
 
 import java.awt.Image;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
@@ -22,6 +26,7 @@ import java.sql.Timestamp;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -36,6 +41,14 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.jfree.chart.axis.NumberAxis;
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartPanel;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.plot.CategoryPlot;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.chart.renderer.category.BarRenderer;
+import org.jfree.data.category.DefaultCategoryDataset;
 import simple_pos.AdminDAO;
 import simple_pos.BusinessSettingsDAO;
 import simple_pos.BusinessSettingsDAO.Settings;
@@ -61,6 +74,8 @@ public class adminWindow extends javax.swing.JFrame {
         
         moveWindow(this);
         initComponents();
+        dashPanelGraph.setLayout(new BorderLayout());
+        reportsGraph.setLayout(new GridLayout(1, 2, 12, 0));
         wireAdminActions();
         togglePanel("dashboard");
     }
@@ -175,6 +190,106 @@ public class adminWindow extends javax.swing.JFrame {
         avgOrderValueLabel.setText(formatAmount((BigDecimal) metrics[2]));
         efrisValueLabel.setText(String.valueOf(metrics[3]));
         ordersWaitingLabel.setText(metrics[3] + " orders waiting on URA");
+        LocalDate today = LocalDate.now();
+        Timestamp from = Timestamp.valueOf(today.minusDays(6).atStartOfDay());
+        Timestamp to = Timestamp.valueOf(today.plusDays(1).atStartOfDay());
+        List<Object[]> trend = adminDAO.findSalesTrend(from, to, "day");
+        showDashboardSalesChart(trend, today);
+    }
+
+    private void showDashboardSalesChart(List<Object[]> rows, LocalDate today) {
+        Map<LocalDate, BigDecimal> salesByDay = new HashMap<>();
+        for (Object[] row : rows) {
+            LocalDate day = ((Timestamp) row[0]).toLocalDateTime().toLocalDate();
+            salesByDay.put(day, (BigDecimal) row[1]);
+        }
+
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        DateTimeFormatter labelFormat = DateTimeFormatter.ofPattern("EEE d");
+        for (int daysAgo = 6; daysAgo >= 0; daysAgo--) {
+            LocalDate day = today.minusDays(daysAgo);
+            dataset.addValue(salesByDay.getOrDefault(day, BigDecimal.ZERO),
+                    "Sales", day.format(labelFormat));
+        }
+
+        JFreeChart chart = ChartFactory.createBarChart(
+                "Sales - last 7 days", "Date", "Sales (UGX)",
+                dataset, PlotOrientation.VERTICAL, false, true, false);
+        configureAnalyticsChart(chart);
+        ChartPanel chartPanel = new ChartPanel(chart);
+        chartPanel.setPreferredSize(new Dimension(800, 320));
+        chartPanel.setBorder(null);
+        chartPanel.setBackground(new Color(0x122018));
+        dashPanelGraph.removeAll();
+        dashPanelGraph.add(chartPanel, BorderLayout.CENTER);
+        dashPanelGraph.revalidate();
+        dashPanelGraph.repaint();
+    }
+
+    private void showReportCharts(List<Object[]> trendRows, List<Object[]> topItems, String bucket) {
+        DefaultCategoryDataset trendDataset = new DefaultCategoryDataset();
+        DateTimeFormatter labelFormat = switch (bucket) {
+            case "hour" -> DateTimeFormatter.ofPattern("h a");
+            case "day" -> DateTimeFormatter.ofPattern("MMM d");
+            case "month" -> DateTimeFormatter.ofPattern("MMM yyyy");
+            default -> throw new IllegalArgumentException("Unsupported report bucket: " + bucket);
+        };
+        for (Object[] row : trendRows) {
+            LocalDateTime period = ((Timestamp) row[0]).toLocalDateTime();
+            trendDataset.addValue((BigDecimal) row[1], "Sales", period.format(labelFormat));
+        }
+
+        DefaultCategoryDataset itemDataset = new DefaultCategoryDataset();
+        for (Object[] row : topItems) {
+            itemDataset.addValue((Long) row[1], "Quantity sold", (String) row[0]);
+        }
+
+        JFreeChart trendChart = ChartFactory.createBarChart(
+                "Sales over time", "Period", "Sales (UGX)",
+                trendDataset, PlotOrientation.VERTICAL, false, true, false);
+        JFreeChart itemsChart = ChartFactory.createBarChart(
+                "Top 10 items", "Quantity sold", "Menu item",
+                itemDataset, PlotOrientation.HORIZONTAL, false, true, false);
+        configureAnalyticsChart(trendChart);
+        configureAnalyticsChart(itemsChart);
+
+        reportsGraph.removeAll();
+        reportsGraph.add(createAnalyticsChartPanel(trendChart));
+        reportsGraph.add(createAnalyticsChartPanel(itemsChart));
+        reportsGraph.revalidate();
+        reportsGraph.repaint();
+    }
+
+    private ChartPanel createAnalyticsChartPanel(JFreeChart chart) {
+        ChartPanel chartPanel = new ChartPanel(chart);
+        chartPanel.setPreferredSize(new Dimension(390, 270));
+        chartPanel.setBorder(null);
+        chartPanel.setBackground(new Color(0x122018));
+        chartPanel.setMouseWheelEnabled(true);
+        return chartPanel;
+    }
+
+    private void configureAnalyticsChart(JFreeChart chart) {
+        Color panelColor = new Color(0x122018);
+        Color plotColor = new Color(0x1B2A22);
+        chart.setBackgroundPaint(panelColor);
+        if (chart.getTitle() != null) {
+            chart.getTitle().setPaint(Color.WHITE);
+        }
+        CategoryPlot plot = chart.getCategoryPlot();
+        plot.setBackgroundPaint(plotColor);
+        plot.setOutlinePaint(new Color(0x2A3A32));
+        plot.setRangeGridlinePaint(new Color(0x425349));
+        plot.getDomainAxis().setLabelPaint(Color.WHITE);
+        plot.getDomainAxis().setTickLabelPaint(Color.WHITE);
+        plot.getRangeAxis().setLabelPaint(Color.WHITE);
+        plot.getRangeAxis().setTickLabelPaint(Color.WHITE);
+        if (plot.getRangeAxis() instanceof NumberAxis numberAxis) {
+            numberAxis.setNumberFormatOverride(new DecimalFormat("#,##0.##"));
+        }
+        if (plot.getRenderer() instanceof BarRenderer renderer) {
+            renderer.setSeriesPaint(0, new Color(0x4DC98A));
+        }
     }
 
     private void loadMenuItems() throws SQLException {
@@ -248,6 +363,14 @@ public class adminWindow extends javax.swing.JFrame {
             salesrValue.setText(formatAmount((BigDecimal) metrics[0]));
             ordersrValue.setText(String.valueOf(metrics[1]));
             vatrValue.setText(formatAmount((BigDecimal) metrics[2]));
+            String bucket = switch (period) {
+                case "Today" -> "hour";
+                case "This week", "This month" -> "day";
+                case "All time" -> "month";
+                default -> throw new IllegalStateException("Unknown report period: " + period);
+            };
+            showReportCharts(adminDAO.findSalesTrend(from, to, bucket),
+                    adminDAO.findTopSellingItems(from, to), bucket);
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Could not load report data from PostgreSQL:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);

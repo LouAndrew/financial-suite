@@ -112,6 +112,63 @@ public class AdminDAO {
         }
     }
 
+    public List<Object[]> findSalesTrend(Timestamp from, Timestamp to, String bucket) throws SQLException {
+        if (!List.of("hour", "day", "month").contains(bucket)) {
+            throw new IllegalArgumentException("Unsupported sales trend bucket: " + bucket);
+        }
+        String sql = "SELECT date_trunc(?::text, created_at) AS period, SUM(total) AS sales "
+                + "FROM customer_order WHERE status = 'COMPLETED' "
+                + "AND (?::timestamp IS NULL OR created_at >= ?::timestamp) "
+                + "AND (?::timestamp IS NULL OR created_at < ?::timestamp) "
+                + "GROUP BY period ORDER BY period";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, bucket);
+            statement.setTimestamp(2, from);
+            statement.setTimestamp(3, from);
+            statement.setTimestamp(4, to);
+            statement.setTimestamp(5, to);
+            try (ResultSet results = statement.executeQuery()) {
+                List<Object[]> rows = new ArrayList<>();
+                while (results.next()) {
+                    rows.add(new Object[] {
+                        results.getTimestamp("period"),
+                        results.getBigDecimal("sales")
+                    });
+                }
+                return rows;
+            }
+        }
+    }
+
+    public List<Object[]> findTopSellingItems(Timestamp from, Timestamp to) throws SQLException {
+        String sql = "SELECT COALESCE(oi.item_name, m.name) AS item_name, SUM(oi.quantity) AS quantity "
+                + "FROM order_item oi JOIN customer_order co ON co.id = oi.order_id "
+                + "JOIN menu_item m ON m.id = oi.menu_item_id "
+                + "WHERE co.status = 'COMPLETED' "
+                + "AND (?::timestamp IS NULL OR co.created_at >= ?::timestamp) "
+                + "AND (?::timestamp IS NULL OR co.created_at < ?::timestamp) "
+                + "GROUP BY COALESCE(oi.item_name, m.name) "
+                + "ORDER BY quantity DESC, item_name LIMIT 10";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setTimestamp(1, from);
+            statement.setTimestamp(2, from);
+            statement.setTimestamp(3, to);
+            statement.setTimestamp(4, to);
+            try (ResultSet results = statement.executeQuery()) {
+                List<Object[]> rows = new ArrayList<>();
+                while (results.next()) {
+                    rows.add(new Object[] {
+                        results.getString("item_name"),
+                        results.getLong("quantity")
+                    });
+                }
+                return rows;
+            }
+        }
+    }
+
     public void addCategory(String name) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(
