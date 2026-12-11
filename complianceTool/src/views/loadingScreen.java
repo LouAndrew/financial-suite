@@ -5,6 +5,7 @@
 package views;
 
 import javax.swing.Timer;
+import compliancetool.ComplianceTheme;
 import compliancetool.UIAnimator;
 /**
  *
@@ -21,6 +22,7 @@ public class loadingScreen extends javax.swing.JFrame {
         setUndecorated(true);
         setLocation(300,100);
         initComponents();
+        ComplianceTheme.styleWindow(this);
     }
 
     /**

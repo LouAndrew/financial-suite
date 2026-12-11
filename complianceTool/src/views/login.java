@@ -5,11 +5,15 @@
 package views;
 
 import compliancetool.GradientPanel;
+import compliancetool.ComplianceTheme;
+import compliancetool.DatabaseConnections;
 import compliancetool.RoundedBorder;
 import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 import java.util.concurrent.ExecutionException;
@@ -25,10 +29,6 @@ public final class login extends javax.swing.JFrame {
     /**
      * Creates new form login
      */
-    private static final String DB_URL      = "jdbc:postgresql://localhost:5432/postgres";
-    private static final String DB_USER     = "postgres";
-    private static final String DB_PASSWORD = "louis@2";
-
     // Store logged in user details for passing to mainDash
     private int    loggedInUserId   = -1;
     private String loggedInFullName = "";
@@ -46,6 +46,17 @@ public final class login extends javax.swing.JFrame {
         netConnectivityPanel.setBorder(panelBorder);
         isOnInternet();
         moveWindow(this);
+        ComplianceTheme.styleWindow(this);
+        usernameField.setEditable(true);
+        usernameField.setFocusable(true);
+        passwordField.setEditable(true);
+        passwordField.setFocusable(true);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent event) {
+                usernameField.requestFocusInWindow();
+            }
+        });
     }
 
     /**
@@ -273,7 +284,6 @@ public final class login extends javax.swing.JFrame {
         String fullName = usernameField.getText().trim();  // now full name not username
         String password = new String(passwordField.getPassword()).trim();
 
-        System.out.println(fullName+" "+password);
         // 1. Check fields are not empty
         if (fullName.isEmpty()) {
             JOptionPane.showMessageDialog(this,
@@ -303,8 +313,7 @@ public final class login extends javax.swing.JFrame {
               AND active = true
         """;
 
-        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(
-                 DB_URL, DB_USER, DB_PASSWORD);
+        try (java.sql.Connection conn = DatabaseConnections.getConnection();
              java.sql.PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setString(1, fullName);
@@ -339,8 +348,15 @@ public final class login extends javax.swing.JFrame {
             }
 
         } catch (Exception e) {
+            String details = e.getMessage();
+            if (e instanceof java.sql.SQLException sqlException
+                    && "28P01".equals(sqlException.getSQLState())) {
+                details = "PostgreSQL rejected the configured password. Update "
+                        + "compliance.db.password in "
+                        + DatabaseConnections.getSettingsFile() + ".\n\n" + details;
+            }
             JOptionPane.showMessageDialog(this,
-                "Could not connect to database:\n" + e.getMessage(),
+                "Could not connect to database:\n" + details,
                 "Connection error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_SubmitButtonActionPerformed
@@ -401,8 +417,7 @@ public final class login extends javax.swing.JFrame {
                 record_id, description
             ) VALUES (?, CAST('LOGIN' AS audit_action), 'users', ?, ?)
         """;
-        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(
-                 DB_URL, DB_USER, DB_PASSWORD);
+        try (java.sql.Connection conn = DatabaseConnections.getConnection();
              java.sql.PreparedStatement ps = conn.prepareStatement(query)) {
             ps.setInt(1, userId);
             ps.setInt(2, userId);

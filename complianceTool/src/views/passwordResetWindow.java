@@ -5,6 +5,7 @@
 package views;
 
 import compliancetool.GradientPanel;
+import compliancetool.ComplianceTheme;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
@@ -26,6 +27,7 @@ public class passwordResetWindow extends javax.swing.JFrame {
         setLocation(300,100);
         initComponents();
         moveWindow(this);
+        ComplianceTheme.styleWindow(this);
     }
     /**
      * This method is called from within the constructor to initialize the form.

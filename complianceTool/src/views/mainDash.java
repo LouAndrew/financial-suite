@@ -5,6 +5,8 @@
 package views;
 
 import compliancetool.InvoiceDueDateManager;
+import compliancetool.ComplianceTheme;
+import compliancetool.DatabaseConnections;
 import compliancetool.DatabaseTableLoader;
 import compliancetool.GradientPanel;
 import compliancetool.RoundedBorder;
@@ -14,6 +16,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
+import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
@@ -23,31 +26,37 @@ import java.awt.BasicStroke;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.logging.Level;
 import javax.swing.DefaultCellEditor;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingWorker;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
-//import org.jfree.chart.ChartFactory;
-//import org.jfree.chart.ChartPanel;
-//import org.jfree.chart.JFreeChart;
-//import org.jfree.chart.plot.CategoryPlot;
-//import org.jfree.chart.renderer.category.BarRenderer;
-////import org.jfree.chart.renderer.category.StandardBarPainter;
-//import org.jfree.data.category.DefaultCategoryDataset;
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartPanel;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.plot.CategoryPlot;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.chart.renderer.category.BarRenderer;
+import org.jfree.chart.renderer.category.StandardBarPainter;
+import org.jfree.data.category.DefaultCategoryDataset;
+import org.jfree.data.category.CategoryDataset;
+import org.jfree.chart.axis.NumberAxis;
 
 /**
  *
@@ -65,10 +74,6 @@ public class mainDash extends javax.swing.JFrame {
     /**
      * Creates new form mainDash
      */
-    private static final String DB_URL = "jdbc:postgresql://localhost:5432/postgres";
-    private static final String DB_USER = "postgres";
-    private static final String DB_PASSWORD = "louis@2";
-    
     // ── Current logged in user ──────────────────────────
     private int currentUserId;
     private String currentFullName;
@@ -132,7 +137,7 @@ public class mainDash extends javax.swing.JFrame {
         setupPaymentTerms();
         
         togglePanel("dashboard");
-        displayLast6MonthsLabels();
+        setupMonthlyInvoiceChart();
         seedDemoDashboardData(invoiceTable);
         updateLabel(countLabel,countTableRows(invoiceTable));
         updateLabel(amountLabel2,countSubmittedInvoices(invoiceTable));
@@ -153,6 +158,7 @@ public class mainDash extends javax.swing.JFrame {
                      );
             jPanel1.setOpaque(false);
             jPanel1.setBorder(borderFailed);
+        ComplianceTheme.styleWindow(this);
     }
 
     public mainDash() {
@@ -190,7 +196,7 @@ public class mainDash extends javax.swing.JFrame {
               AND EXTRACT(YEAR  FROM i.issue_date) = ?
             """;
 
-        try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD);
+        try (Connection conn = DatabaseConnections.getConnection();
             PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, month);
@@ -223,7 +229,7 @@ public class mainDash extends javax.swing.JFrame {
         String query = "SELECT id, name, tin FROM customer " +
                        "WHERE active = true ORDER BY name";
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConnections.getConnection();
              java.sql.Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -242,9 +248,6 @@ public class mainDash extends javax.swing.JFrame {
         // Show loading indicator
         // Create loader with parameters
         DatabaseTableLoader loader = new DatabaseTableLoader(
-            DB_URL,
-            DB_USER, 
-            DB_PASSWORD,
             tableName,
             tableModel
         );
@@ -944,11 +947,10 @@ public class mainDash extends javax.swing.JFrame {
                         .addGroup(dashBoardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(view6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addComponent(graphView, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(barChartPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(graphView, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -2287,7 +2289,7 @@ public class mainDash extends javax.swing.JFrame {
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """;
 
-        try (Connection conn = DriverManager.getConnection(DB_URL,DB_USER,DB_PASSWORD)) {
+        try (Connection conn = DatabaseConnections.getConnection()) {
             conn.setAutoCommit(false); // transaction — all or nothing
 
             // ── Insert invoice header ───────────────────
@@ -2572,14 +2574,129 @@ public class mainDash extends javax.swing.JFrame {
             }
         }
     }
-    private void displayLast6MonthsLabels(){
-        final JLabel monthLabels[] ={month1,month2,month3,month4,month5,month6};
-        String months[] ={"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"};
-        int monthNum = 0;
-        for(JLabel labels : monthLabels){
-            labels.setText(months[monthNum]);
-            monthNum++;
+
+    private void setupMonthlyInvoiceChart() {
+        jLabel18.setText("Invoices sent per month");
+        jLabel19.setText("Last 6 months");
+        graphView.removeAll();
+        graphView.setOpaque(false);
+        graphView.setLayout(new BorderLayout(8, 0));
+        graphView.add(jLabel18, BorderLayout.WEST);
+        graphView.add(jLabel19, BorderLayout.EAST);
+        graphView.setMinimumSize(new Dimension(0, 28));
+        graphView.setPreferredSize(new Dimension(0, 28));
+        graphView.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
+
+        barChartPanel.setLayout(new BorderLayout());
+        barChartPanel.setMinimumSize(new Dimension(0, 269));
+        barChartPanel.setPreferredSize(new Dimension(0, 269));
+        barChartPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 269));
+        barChartPanel.setBackground(new Color(0x19231D));
+
+        new SwingWorker<DefaultCategoryDataset, Void>() {
+            @Override
+            protected DefaultCategoryDataset doInBackground() throws Exception {
+                return loadMonthlyInvoiceData();
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    showMonthlyInvoiceChart(get());
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    showMonthlyChartError("Loading monthly invoice data was interrupted.");
+                } catch (ExecutionException ex) {
+                    Throwable cause = ex.getCause() == null ? ex : ex.getCause();
+                    logger.log(Level.WARNING, "Could not load monthly invoice totals.", cause);
+                    showMonthlyChartError("Could not load monthly invoice totals: "
+                            + cause.getMessage());
+                }
+            }
+        }.execute();
+    }
+
+    private DefaultCategoryDataset loadMonthlyInvoiceData() throws java.sql.SQLException {
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        YearMonth currentMonth = YearMonth.now();
+        DateTimeFormatter monthLabelFormat = DateTimeFormatter.ofPattern("MMM");
+        for (int offset = 5; offset >= 0; offset--) {
+            dataset.addValue(0, "Invoices sent",
+                    currentMonth.minusMonths(offset).format(monthLabelFormat));
         }
+
+        LocalDate startDate = currentMonth.minusMonths(5).atDay(1);
+        LocalDate endDate = currentMonth.plusMonths(1).atDay(1);
+        String query = "SELECT DATE_TRUNC('month', issue_date)::date AS month_start, "
+                + "COUNT(*) AS invoice_count FROM invoice "
+                + "WHERE status = 'SUBMITTED' AND issue_date >= ? AND issue_date < ? "
+                + "GROUP BY DATE_TRUNC('month', issue_date) "
+                + "ORDER BY DATE_TRUNC('month', issue_date)";
+
+        try (Connection connection = DatabaseConnections.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setDate(1, java.sql.Date.valueOf(startDate));
+            statement.setDate(2, java.sql.Date.valueOf(endDate));
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    YearMonth month = YearMonth.from(
+                            results.getDate("month_start").toLocalDate());
+                    dataset.addValue(results.getLong("invoice_count"), "Invoices sent",
+                            month.format(monthLabelFormat));
+                }
+            }
+        }
+        return dataset;
+    }
+
+    private void showMonthlyInvoiceChart(CategoryDataset dataset) {
+        JFreeChart chart = ChartFactory.createBarChart(
+                null, "Month", "Invoices sent", dataset,
+                PlotOrientation.VERTICAL, false, true, false);
+        Color background = new Color(0x19231D);
+        Color foreground = new Color(0xA3B1A8);
+        chart.setBackgroundPaint(background);
+        chart.setBorderVisible(false);
+
+        CategoryPlot plot = chart.getCategoryPlot();
+        plot.setBackgroundPaint(background);
+        plot.setOutlineVisible(false);
+        plot.setRangeGridlinePaint(new Color(0x2B3931));
+        plot.setRangeGridlineStroke(new BasicStroke(0.7f));
+        plot.getDomainAxis().setTickLabelPaint(foreground);
+        plot.getDomainAxis().setLabelPaint(foreground);
+        plot.getDomainAxis().setAxisLineVisible(false);
+        plot.getRangeAxis().setTickLabelPaint(foreground);
+        plot.getRangeAxis().setLabelPaint(foreground);
+        plot.getRangeAxis().setAxisLineVisible(false);
+        ((NumberAxis) plot.getRangeAxis())
+                .setStandardTickUnits(NumberAxis.createIntegerTickUnits());
+
+        BarRenderer renderer = (BarRenderer) plot.getRenderer();
+        renderer.setSeriesPaint(0, new Color(0x53D69A));
+        renderer.setBarPainter(new StandardBarPainter());
+        renderer.setShadowVisible(false);
+        renderer.setMaximumBarWidth(0.18);
+
+        ChartPanel chartPanel = new ChartPanel(chart);
+        chartPanel.setBackground(background);
+        chartPanel.setBorder(null);
+        chartPanel.setMouseWheelEnabled(false);
+        chartPanel.setPreferredSize(new Dimension(0, 269));
+        barChartPanel.removeAll();
+        barChartPanel.add(chartPanel, BorderLayout.CENTER);
+        barChartPanel.revalidate();
+        barChartPanel.repaint();
+    }
+
+    private void showMonthlyChartError(String message) {
+        JLabel errorLabel = new JLabel(message);
+        errorLabel.setForeground(new Color(0xE98B8B));
+        errorLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
+        barChartPanel.removeAll();
+        barChartPanel.add(errorLabel, BorderLayout.CENTER);
+        barChartPanel.revalidate();
+        barChartPanel.repaint();
     }
     /**
      * @param args the command line arguments
@@ -2890,91 +3007,6 @@ public class mainDash extends javax.swing.JFrame {
         // Update payment terms display
         //paymentSummaryLabel.setText("Payment Terms: " + selectedTerm);
     }
-//    private void setupBarChart() {
-//
-//        // Create dataset with real monthly invoice data
-//        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-//
-//        // Replace with your real DB query
-//        String query = """
-//            SELECT TO_CHAR(issue_date, 'Mon') AS month,
-//                   COUNT(*) AS total
-//            FROM invoice
-//            WHERE issue_date >= CURRENT_DATE - INTERVAL '6 months'
-//            GROUP BY DATE_TRUNC('month', issue_date),
-//                     TO_CHAR(issue_date, 'Mon')
-//            ORDER BY DATE_TRUNC('month', issue_date)
-//        """;
-//
-//        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
-//             java.sql.Statement stmt = conn.createStatement();
-//             ResultSet rs = stmt.executeQuery(query)) {
-//
-//            while (rs.next()) {
-//                dataset.addValue(
-//                    rs.getInt("total"),
-//                    "Invoices",
-//                    rs.getString("month")
-//                );
-//            }
-//
-//        } catch (Exception e) {
-//            // fallback to sample data if DB fails
-//            dataset.addValue(30, "Invoices", "Feb");
-//            dataset.addValue(45, "Invoices", "Mar");
-//            dataset.addValue(38, "Invoices", "Apr");
-//            dataset.addValue(52, "Invoices", "May");
-//            dataset.addValue(60, "Invoices", "Jun");
-//            dataset.addValue(50, "Invoices", "Jul");
-//            e.printStackTrace();
-//        }
-//
-//        // Create the chart
-//        JFreeChart chart = ChartFactory.createBarChart(
-//            null,          // no title — your label above handles that
-//            null,          // no x axis label
-//            null,          // no y axis label
-//            dataset
-//        );
-//
-//        // Style to match your dark theme
-//        chart.setBackgroundPaint(new Color(0x0F1A14));
-//        chart.removeLegend();
-//
-//        org.jfree.chart.plot.CategoryPlot plot = chart.getCategoryPlot();
-//        plot.setBackgroundPaint(new Color(0x0F1A14));
-//        plot.setOutlineVisible(false);
-//        plot.setRangeGridlinePaint(new Color(0x2A3A32));
-//        plot.setRangeGridlineStroke(new BasicStroke(0.5f));
-//        plot.getDomainAxis().setTickLabelPaint(new Color(0x6B8070));
-//        plot.getRangeAxis().setTickLabelPaint(new Color(0x6B8070));
-//        plot.getDomainAxis().setAxisLineVisible(false);
-//        plot.getRangeAxis().setAxisLineVisible(false);
-//
-//        // Style the bars
-//        org.jfree.chart.renderer.category.BarRenderer renderer =
-//            (org.jfree.chart.renderer.category.BarRenderer)
-//            plot.getRenderer();
-//        renderer.setSeriesPaint(0, new Color(0x2A7A4F));
-//        renderer.setBarPainter(
-//            new org.jfree.chart.renderer.category.StandardBarPainter()
-//        );
-//        renderer.setShadowVisible(false);
-//        renderer.setMaximumBarWidth(0.4);
-//
-//        // Add to your NetBeans panel
-//        // replace chartPanel with your actual JPanel variable name
-//        ChartPanel chartPanel = new ChartPanel(chart);
-//        chartPanel.setBackground(new Color(0x0F1A14));
-//        chartPanel.setBorder(null);
-//
-//        // THIS is the key line — use your real panel name from NetBeans
-//        barChartPanel.setLayout(new BorderLayout());
-//        barChartPanel.removeAll();
-//        barChartPanel.add(chartPanel, BorderLayout.CENTER);
-//        barChartPanel.revalidate();
-//        barChartPanel.repaint();
-//    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField APIEndpointField;
     private javax.swing.JLabel APIEndpointLabel;

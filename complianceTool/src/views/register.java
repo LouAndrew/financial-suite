@@ -5,6 +5,8 @@
 package views;
 
 import compliancetool.GradientPanel;
+import compliancetool.ComplianceTheme;
+import compliancetool.DatabaseConnections;
 import compliancetool.UIAnimator;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -15,7 +17,6 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
@@ -46,10 +47,6 @@ public class register extends javax.swing.JFrame {
     private javax.swing.JButton selectedRoleBtn = null;
 
     // DB connection
-    private static final String DB_URL      = "jdbc:postgresql://localhost:5432/postgres";
-    private static final String DB_USER     = "postgres";
-    private static final String DB_PASSWORD = "louis@2";
-    
     public register() {
         this.roles = new String[]{"ADMIN","CASHIER","AUDITOR","ACCOUNTANT"};
         setLocation(300,100);
@@ -57,6 +54,7 @@ public class register extends javax.swing.JFrame {
         initComponents();
         moveWindow(this);
         toggleWindow("step1");
+        ComplianceTheme.styleWindow(this);
     }
 
     /**
@@ -829,7 +827,7 @@ public class register extends javax.swing.JFrame {
     // Replace usernameExists with this
     private boolean fullNameExists(String fullName) {
         String query = "SELECT COUNT(*) FROM users WHERE full_name = ?";
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+        try (Connection conn = DatabaseConnections.getConnection();
              PreparedStatement ps = conn.prepareStatement(query)) {
             ps.setString(1, fullName);
             ResultSet rs = ps.executeQuery();
@@ -1002,8 +1000,7 @@ public class register extends javax.swing.JFrame {
             ) VALUES (?, ?, ?, ?, ?, ?, ?)
         """;
 
-        try (Connection conn = DriverManager.getConnection(
-                DB_URL, DB_USER, DB_PASSWORD)) {
+        try (Connection conn = DatabaseConnections.getConnection()) {
 
             conn.setAutoCommit(false); // both succeed or both fail
 
