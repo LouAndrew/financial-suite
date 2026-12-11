@@ -629,7 +629,7 @@
                                         <Font bold="true" component="comparisonLabel" property="font" relativeSize="true" size="0"/>
                                       </FontInfo>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="12 vs last month"/>
+                                    <Property name="text" type="java.lang.String" value="-"/>
                                   </Properties>
                                 </Component>
                               </SubComponents>
@@ -702,7 +702,7 @@
                                         <Font bold="true" component="timeLabel" property="font" relativeSize="true" size="0"/>
                                       </FontInfo>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="March 2026"/>
+                                    <Property name="text" type="java.lang.String" value="-"/>
                                   </Properties>
                                 </Component>
                               </SubComponents>
@@ -775,7 +775,7 @@
                                         <Font bold="true" component="rateLabel" property="font" relativeSize="true" size="0"/>
                                       </FontInfo>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="0% rate"/>
+                                    <Property name="text" type="java.lang.String" value="-"/>
                                   </Properties>
                                 </Component>
                               </SubComponents>
@@ -879,7 +879,7 @@
                                         <Font component="VATstatusLabel" property="font" relativeSize="true" size="0"/>
                                       </FontInfo>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="VAT return due in 5 days"/>
+                                    <Property name="text" type="java.lang.String" value="Invoice-based VAT totals"/>
                                   </Properties>
                                 </Component>
                               </SubComponents>
@@ -910,7 +910,7 @@
                                         <Font bold="true" component="submissionStatus" property="font" relativeSize="true" size="-3"/>
                                       </FontInfo>
                                     </Property>
-                                    <Property name="text" type="java.lang.String" value="3 invoices failed URA submission - retry now"/>
+                                    <Property name="text" type="java.lang.String" value="Loading URA submissions..."/>
                                   </Properties>
                                 </Component>
                               </SubComponents>
@@ -1097,7 +1097,7 @@
                             <Font bold="true" component="tableTitle" property="font" relativeSize="true" size="0"/>
                           </FontInfo>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="All invoices -March 2026"/>
+                        <Property name="text" type="java.lang.String" value="All invoices"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JButton" name="exportButton">
@@ -2233,7 +2233,7 @@
                             <Font bold="true" component="vatReturnSummaryheading" property="font" relativeSize="true" size="5"/>
                           </FontInfo>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="VAT return summary - March 2026"/>
+                        <Property name="text" type="java.lang.String" value="VAT summary"/>
                       </Properties>
                     </Component>
                   </SubComponents>
@@ -2308,7 +2308,7 @@
                                 <Column editable="true" title="Last attempt" type="java.lang.String"/>
                                 <Column editable="true" title="Retries" type="java.lang.String"/>
                                 <Column editable="true" title="Error" type="java.lang.String"/>
-                                <Column editable="true" title="Action" type="java.lang.String"/>
+                                <Column editable="true" title="Status" type="java.lang.String"/>
                               </Table>
                             </Property>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">

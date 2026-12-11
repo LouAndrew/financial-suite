@@ -28,6 +28,7 @@ import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -37,7 +38,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
-import javax.swing.DefaultCellEditor;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -46,7 +46,6 @@ import javax.swing.SwingWorker;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableModel;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -108,28 +107,39 @@ public class mainDash extends javax.swing.JFrame {
         customerTINs = new java.util.ArrayList<>();
         
         DefaultTableModel tb = (DefaultTableModel) customerTable.getModel();
-        customerTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
         loadTableData("customer",tb);
         customerTable.setDefaultEditor(Object.class, null);
-        loadTableData("customer",tb);
         
         DefaultTableModel tr = (DefaultTableModel) productsTable.getModel();
-        productsTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
         loadTableData("product",tr);
         productsTable.setDefaultEditor(Object.class, null);
         
-        DefaultTableModel tp = (DefaultTableModel) invoiceTable.getModel();
-        invoiceTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
-        loadTableData("invoice",tp);
+        loadTableData("invoice", (DefaultTableModel) invoiceTable.getModel());
         invoiceTable.setDefaultEditor(Object.class, null);
-        
-        DefaultTableModel tl = (DefaultTableModel) queueTable.getModel();
-        queueTable.setDefaultEditor(Object.class,new DefaultCellEditor(new JTextField()));
-        loadTableData("submission_queue",tl);
+        loadTableData("all_invoice", (DefaultTableModel) allInvoiceTable.getModel());
+        loadTableData("vat_report", (DefaultTableModel) vatReportsTable.getModel());
+        loadTableData("submission_queue", (DefaultTableModel) queueTable.getModel());
         queueTable.setDefaultEditor(Object.class, null);
-        
-        
-        loadVATStatCards(1,2026);
+
+        YearMonth currentMonth = YearMonth.now();
+        String periodLabel = currentMonth.format(
+                DateTimeFormatter.ofPattern("MMMM yyyy"));
+        countLabel.setText("-");
+        amountLabel.setText("-");
+        amountLabel2.setText("-");
+        amountLabel3.setText("-");
+        outpVatValue.setText("-");
+        jLabel4.setText("-");
+        taxableSalesValue.setText("-");
+        exemptValue.setText("-");
+        monthLabel.setText("Invoices this month");
+        timeLabel.setText(periodLabel);
+        tableTitle.setText("All invoices");
+        vatReturnSummaryheading.setText("VAT summary - " + periodLabel);
+        VATstatusLabel.setText("Invoice-based VAT totals");
+        submissionStatus.setText("Loading URA submissions...");
+        loadVATStatCards(currentMonth.getMonthValue(), currentMonth.getYear());
+        loadDashboardStats();
         loadCustomers();
         insertCurrencies();
         setTodayDate();
@@ -138,11 +148,6 @@ public class mainDash extends javax.swing.JFrame {
         
         togglePanel("dashboard");
         setupMonthlyInvoiceChart();
-        seedDemoDashboardData(invoiceTable);
-        updateLabel(countLabel,countTableRows(invoiceTable));
-        updateLabel(amountLabel2,countSubmittedInvoices(invoiceTable));
-        updateLabel(amountLabel3,countFailedInvoices(invoiceTable));
-        updateLabel(amountLabel,calculateVATLiability(invoiceTable));
         moveWindow(mainDash.this);
         jPanel15.setOpaque(false);
         jPanel15.setBorder(new RoundedBorder(new Color(0x2E3A22), 12, 1));
@@ -175,97 +180,263 @@ public class mainDash extends javax.swing.JFrame {
             .getNumberInstance()
             .format(amount);
     }
-    //this is for the stat cards
     public void loadVATStatCards(int month, int year) {
-
+        YearMonth period = YearMonth.of(year, month);
         String query = """
             SELECT
                 COALESCE(SUM(CASE WHEN vr.name = 'Standard'
                     THEN il.line_subtotal ELSE 0 END), 0) AS taxable_sales,
                 COALESCE(SUM(CASE WHEN vr.name = 'Standard'
-                    THEN il.line_vat ELSE 0 END), 0)      AS output_vat,
+                    THEN il.line_vat ELSE 0 END), 0) AS output_vat,
                 COALESCE(SUM(CASE WHEN vr.name = 'Zero-rated'
                     THEN il.line_subtotal ELSE 0 END), 0) AS zero_rated,
                 COALESCE(SUM(CASE WHEN vr.name = 'Exempt'
                     THEN il.line_subtotal ELSE 0 END), 0) AS exempt
             FROM invoice i
-            JOIN invoice_line il ON il.invoice_id  = i.id
-            JOIN vat_rate     vr ON il.vat_rate_id = vr.id
+            LEFT JOIN invoice_line il ON il.invoice_id = i.id
+            LEFT JOIN vat_rate vr ON vr.id = il.vat_rate_id
             WHERE i.status = 'SUBMITTED'
-              AND EXTRACT(MONTH FROM i.issue_date) = ?
-              AND EXTRACT(YEAR  FROM i.issue_date) = ?
+              AND i.issue_date >= ? AND i.issue_date < ?
             """;
 
-        try (Connection conn = DatabaseConnections.getConnection();
-            PreparedStatement ps = conn.prepareStatement(query)) {
-
-            ps.setInt(1, month);
-            ps.setInt(2, year);
-
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                // Update your 4 stat card labels
-                // replace these with your actual label variable names
-                outpVatValue.setText(formatUGX(rs.getBigDecimal("output_vat")));
-                jLabel4.setText(formatUGX(rs.getBigDecimal("taxable_sales")));
-                taxableSalesValue.setText(formatUGX(rs.getBigDecimal("zero_rated")));
-                exemptValue.setText(formatUGX(rs.getBigDecimal("exempt")));
+        new SwingWorker<BigDecimal[], Void>() {
+            @Override
+            protected BigDecimal[] doInBackground() throws Exception {
+                try (Connection connection = DatabaseConnections.getConnection();
+                     PreparedStatement statement = connection.prepareStatement(query)) {
+                    statement.setDate(1, java.sql.Date.valueOf(period.atDay(1)));
+                    statement.setDate(2,
+                            java.sql.Date.valueOf(period.plusMonths(1).atDay(1)));
+                    try (ResultSet results = statement.executeQuery()) {
+                        if (!results.next()) {
+                            throw new SQLException("The VAT summary query returned no result.");
+                        }
+                        return new BigDecimal[] {
+                            results.getBigDecimal("output_vat"),
+                            results.getBigDecimal("taxable_sales"),
+                            results.getBigDecimal("zero_rated"),
+                            results.getBigDecimal("exempt")
+                        };
+                    }
+                }
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
+            @Override
+            protected void done() {
+                try {
+                    BigDecimal[] values = get();
+                    outpVatValue.setText(formatUGX(values[0]));
+                    jLabel4.setText(formatUGX(values[1]));
+                    taxableSalesValue.setText(formatUGX(values[2]));
+                    exemptValue.setText(formatUGX(values[3]));
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseLoadError("Loading VAT summary", ex);
+                } catch (ExecutionException ex) {
+                    Throwable cause = ex.getCause() == null ? ex : ex.getCause();
+                    showDatabaseLoadError("Loading VAT summary", cause);
+                }
+            }
+        }.execute();
+    }
+
+    private static final class DashboardStats {
+        private final int invoiceCount;
+        private final int previousInvoiceCount;
+        private final int submittedInvoiceCount;
+        private final int submissionsNeedingAttention;
+        private final BigDecimal vatLiability;
+
+        private DashboardStats(int invoiceCount, int previousInvoiceCount,
+                int submittedInvoiceCount, int submissionsNeedingAttention,
+                BigDecimal vatLiability) {
+            this.invoiceCount = invoiceCount;
+            this.previousInvoiceCount = previousInvoiceCount;
+            this.submittedInvoiceCount = submittedInvoiceCount;
+            this.submissionsNeedingAttention = submissionsNeedingAttention;
+            this.vatLiability = vatLiability;
         }
     }
+
+    private void loadDashboardStats() {
+        YearMonth currentMonth = YearMonth.now();
+        YearMonth previousMonth = currentMonth.minusMonths(1);
+        String invoiceQuery = """
+            SELECT
+                COUNT(*) FILTER (WHERE issue_date >= ? AND issue_date < ?) AS current_count,
+                COUNT(*) FILTER (WHERE issue_date >= ? AND issue_date < ?) AS previous_count,
+                COUNT(*) FILTER (WHERE status = 'SUBMITTED'
+                    AND issue_date >= ? AND issue_date < ?) AS submitted_count,
+                COALESCE(SUM(vat_total) FILTER (WHERE status = 'SUBMITTED'
+                    AND issue_date >= ? AND issue_date < ?), 0) AS vat_liability
+            FROM invoice
+            """;
+        String queueQuery = """
+            SELECT COUNT(*)
+            FROM submission_queue
+            WHERE status IN ('PENDING', 'RETRYING', 'FAILED')
+            """;
+
+        new SwingWorker<DashboardStats, Void>() {
+            @Override
+            protected DashboardStats doInBackground() throws Exception {
+                try (Connection connection = DatabaseConnections.getConnection();
+                     PreparedStatement invoiceStatement =
+                             connection.prepareStatement(invoiceQuery);
+                     PreparedStatement queueStatement =
+                             connection.prepareStatement(queueQuery)) {
+                    invoiceStatement.setDate(1,
+                            java.sql.Date.valueOf(currentMonth.atDay(1)));
+                    invoiceStatement.setDate(2,
+                            java.sql.Date.valueOf(currentMonth.plusMonths(1).atDay(1)));
+                    invoiceStatement.setDate(3,
+                            java.sql.Date.valueOf(previousMonth.atDay(1)));
+                    invoiceStatement.setDate(4,
+                            java.sql.Date.valueOf(currentMonth.atDay(1)));
+                    invoiceStatement.setDate(5,
+                            java.sql.Date.valueOf(currentMonth.atDay(1)));
+                    invoiceStatement.setDate(6,
+                            java.sql.Date.valueOf(currentMonth.plusMonths(1).atDay(1)));
+                    invoiceStatement.setDate(7,
+                            java.sql.Date.valueOf(currentMonth.atDay(1)));
+                    invoiceStatement.setDate(8,
+                            java.sql.Date.valueOf(currentMonth.plusMonths(1).atDay(1)));
+
+                    int invoiceCount;
+                    int previousInvoiceCount;
+                    int submittedInvoiceCount;
+                    BigDecimal vatLiability;
+                    try (ResultSet results = invoiceStatement.executeQuery()) {
+                        if (!results.next()) {
+                            throw new SQLException("The dashboard invoice query returned no result.");
+                        }
+                        invoiceCount = results.getInt("current_count");
+                        previousInvoiceCount = results.getInt("previous_count");
+                        submittedInvoiceCount = results.getInt("submitted_count");
+                        vatLiability = results.getBigDecimal("vat_liability");
+                    }
+
+                    int submissionsNeedingAttention;
+                    try (ResultSet results = queueStatement.executeQuery()) {
+                        if (!results.next()) {
+                            throw new SQLException("The submission queue query returned no result.");
+                        }
+                        submissionsNeedingAttention = results.getInt(1);
+                    }
+
+                    return new DashboardStats(invoiceCount, previousInvoiceCount,
+                            submittedInvoiceCount, submissionsNeedingAttention,
+                            vatLiability);
+                }
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    DashboardStats stats = get();
+                    updateLabel(countLabel, stats.invoiceCount);
+                    updateLabel(amountLabel2, stats.submittedInvoiceCount);
+                    updateLabel(amountLabel3, stats.submissionsNeedingAttention);
+                    amountLabel.setText(formatUGX(stats.vatLiability));
+
+                    int monthlyDifference = stats.invoiceCount - stats.previousInvoiceCount;
+                    comparisonLabel.setText((monthlyDifference > 0 ? "+" : "")
+                            + monthlyDifference + " vs last month");
+                    int submittedRate = stats.invoiceCount == 0 ? 0
+                            : (int) Math.round(stats.submittedInvoiceCount * 100.0
+                                    / stats.invoiceCount);
+                    rateLabel.setText(submittedRate + "% of invoices");
+                    rateLabel2.setText(stats.submissionsNeedingAttention == 0
+                            ? "All clear" : "Needs attention");
+
+                    String periodLabel = currentMonth.format(
+                            DateTimeFormatter.ofPattern("MMMM yyyy"));
+                    monthLabel.setText("Invoices this month");
+                    timeLabel.setText(periodLabel);
+                    tableTitle.setText("All invoices");
+                    vatReturnSummaryheading.setText("VAT summary - " + periodLabel);
+                    VATstatusLabel.setText("Totals use submitted invoices");
+                    submissionStatus.setText(stats.submissionsNeedingAttention == 0
+                            ? "No URA submissions need attention"
+                            : stats.submissionsNeedingAttention
+                                    + " URA submission(s) need attention");
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseLoadError("Loading dashboard statistics", ex);
+                } catch (ExecutionException ex) {
+                    Throwable cause = ex.getCause() == null ? ex : ex.getCause();
+                    showDatabaseLoadError("Loading dashboard statistics", cause);
+                }
+            }
+        }.execute();
+    }
+
+    private void showDatabaseLoadError(String operation, Throwable error) {
+        logger.log(Level.WARNING, operation + " failed.", error);
+        JOptionPane.showMessageDialog(this,
+                operation + " failed:\n" + error.getMessage(),
+                "Database Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private static final class CustomerOption {
+        private final int id;
+        private final String name;
+        private final String tin;
+
+        private CustomerOption(int id, String name, String tin) {
+            this.id = id;
+            this.name = name;
+            this.tin = tin;
+        }
+    }
+
     private void loadCustomers() {
         customerBox.removeAllItems();
         customerBox.addItem("-- Select customer --");
         customerIds.clear();
         customerTINs.clear();
-
         customerIds.add(-1);   // placeholder for blank first item
         customerTINs.add("");
 
-        String query = "SELECT id, name, tin FROM customer " +
-                       "WHERE active = true ORDER BY name";
-
-        try (Connection conn = DatabaseConnections.getConnection();
-             java.sql.Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(query)) {
-
-            while (rs.next()) {
-                customerBox.addItem(rs.getString("name"));
-                customerIds.add(rs.getInt("id"));
-                customerTINs.add(rs.getString("tin"));
+        new SwingWorker<java.util.List<CustomerOption>, Void>() {
+            @Override
+            protected java.util.List<CustomerOption> doInBackground() throws Exception {
+                String query = "SELECT id, name, tin FROM customer "
+                        + "WHERE active = true ORDER BY name";
+                java.util.List<CustomerOption> customers = new java.util.ArrayList<>();
+                try (Connection connection = DatabaseConnections.getConnection();
+                     PreparedStatement statement = connection.prepareStatement(query);
+                     ResultSet results = statement.executeQuery()) {
+                    while (results.next()) {
+                        customers.add(new CustomerOption(results.getInt("id"),
+                                results.getString("name"), results.getString("tin")));
+                    }
+                }
+                return customers;
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-    //with this function we shall be able to edit the data retrieved from the DB
-    private void loadTableData(String tableName, DefaultTableModel tableModel) {
-        // Show loading indicator
-        // Create loader with parameters
-        DatabaseTableLoader loader = new DatabaseTableLoader(
-            tableName,
-            tableModel
-        );
-        
-        // Add progress listener (optional)
-        loader.addPropertyChangeListener(evt -> {
-            if ("progress".equals(evt.getPropertyName())) {
-                int progress = (Integer) evt.getNewValue();
-                if (progress < 100) {
-                    //statusLabel.setText("Loading... " + progress + "%");
-                } else {
-                    //statusLabel.setText("Load complete");
+            @Override
+            protected void done() {
+                try {
+                    for (CustomerOption customer : get()) {
+                        customerBox.addItem(customer.name);
+                        customerIds.add(customer.id);
+                        customerTINs.add(customer.tin);
+                    }
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseLoadError("Loading customers", ex);
+                } catch (ExecutionException ex) {
+                    Throwable cause = ex.getCause() == null ? ex : ex.getCause();
+                    showDatabaseLoadError("Loading customers", cause);
                 }
             }
-        });
-        
-        // Execute in background
-        loader.execute();
+        }.execute();
+    }
+
+    private void loadTableData(String tableName, DefaultTableModel tableModel) {
+        tableModel.setRowCount(0);
+        new DatabaseTableLoader(tableName, tableModel, this).execute();
     }
     private boolean validateInvoice() {
 
@@ -705,7 +876,7 @@ public class mainDash extends javax.swing.JFrame {
         countLabel.setText("00");
 
         comparisonLabel.setFont(comparisonLabel.getFont().deriveFont(comparisonLabel.getFont().getStyle() | java.awt.Font.BOLD));
-        comparisonLabel.setText("12 vs last month");
+        comparisonLabel.setText("-");
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
@@ -743,7 +914,7 @@ public class mainDash extends javax.swing.JFrame {
         amountLabel.setText("00");
 
         timeLabel.setFont(timeLabel.getFont().deriveFont(timeLabel.getFont().getStyle() | java.awt.Font.BOLD));
-        timeLabel.setText("March 2026");
+        timeLabel.setText("-");
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
@@ -781,7 +952,7 @@ public class mainDash extends javax.swing.JFrame {
         amountLabel2.setText("00");
 
         rateLabel.setFont(rateLabel.getFont().deriveFont(rateLabel.getFont().getStyle() | java.awt.Font.BOLD));
-        rateLabel.setText("0% rate");
+        rateLabel.setText("-");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
         jPanel11.setLayout(jPanel11Layout);
@@ -849,7 +1020,7 @@ public class mainDash extends javax.swing.JFrame {
         );
 
         VATstatusLabel.setFont(VATstatusLabel.getFont());
-        VATstatusLabel.setText("VAT return due in 5 days");
+        VATstatusLabel.setText("Invoice-based VAT totals");
 
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
         jPanel14.setLayout(jPanel14Layout);
@@ -866,7 +1037,7 @@ public class mainDash extends javax.swing.JFrame {
         );
 
         submissionStatus.setFont(submissionStatus.getFont().deriveFont(submissionStatus.getFont().getStyle() | java.awt.Font.BOLD, submissionStatus.getFont().getSize()-3));
-        submissionStatus.setText("3 invoices failed URA submission - retry now");
+        submissionStatus.setText("Loading URA submissions...");
 
         javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
         jPanel15.setLayout(jPanel15Layout);
@@ -1010,7 +1181,7 @@ public class mainDash extends javax.swing.JFrame {
         jScrollPane1.setViewportView(allInvoiceTable);
 
         tableTitle.setFont(tableTitle.getFont().deriveFont(tableTitle.getFont().getStyle() | java.awt.Font.BOLD));
-        tableTitle.setText("All invoices -March 2026");
+        tableTitle.setText("All invoices");
 
         exportButton.setFont(exportButton.getFont());
         exportButton.setForeground(new java.awt.Color(255, 255, 255));
@@ -1574,7 +1745,7 @@ public class mainDash extends javax.swing.JFrame {
         exportPDFButton.setText("Export as PDF");
 
         vatReturnSummaryheading.setFont(vatReturnSummaryheading.getFont().deriveFont(vatReturnSummaryheading.getFont().getStyle() | java.awt.Font.BOLD, vatReturnSummaryheading.getFont().getSize()+5));
-        vatReturnSummaryheading.setText("VAT return summary - March 2026");
+        vatReturnSummaryheading.setText("VAT summary");
 
         javax.swing.GroupLayout VATreportsPanelLayout = new javax.swing.GroupLayout(VATreportsPanel);
         VATreportsPanel.setLayout(VATreportsPanelLayout);
@@ -1653,7 +1824,7 @@ public class mainDash extends javax.swing.JFrame {
                 {null, null, null, null, null, null}
             },
             new String [] {
-                "Invoice#", "Customer", "Last attempt", "Retries", "Error", "Action"
+                "Invoice#", "Customer", "Last attempt", "Retries", "Error", "Status"
             }
         ) {
             Class[] types = new Class [] {
@@ -2507,72 +2678,10 @@ public class mainDash extends javax.swing.JFrame {
        insertRow(vatReportsTable, period, taxableSales, outputVAT, status);
     }
  
-    /** queueTable (URA submission queue) columns: Invoice#, Customer, Last attempt, Retries, Error, Action */
-    private void addQueueRow(String invoiceNumber, String customer, String lastAttempt, String retries, String error, String action) {
-        insertRow(queueTable, invoiceNumber, customer, lastAttempt, retries, error, action);
-    }
-
-    private int countTableRows(JTable table){
-        TableModel model = table.getModel();
-        int rowCount = table.getRowCount();
-        int filledRows = 0;
-        for (int row = 0;row < rowCount; row++){
-            Object value = model.getValueAt(row,0);
-            if(value == null || value.toString().trim().isEmpty()){
-                break;
-            }else{
-                filledRows++;
-            }
-        }
-        return filledRows;
-    }
-    private int countSubmittedInvoices(JTable table){
-        TableModel model = table.getModel();
-        int rowCount = table.getRowCount();
-        int filledRows = 0;
-        for (int row = 0;row < rowCount; row++){
-            Object value = model.getValueAt(row,4);
-            if(value != null && value.equals("Submitted")){
-                filledRows++;
-            }
-        }
-        return filledRows;
-    }
-    private int countFailedInvoices(JTable table){
-        TableModel model = table.getModel();
-        int rowCount = table.getRowCount();
-        int filledRows = 0;
-        for (int row = 0;row < rowCount; row++){
-            Object value = model.getValueAt(row,4);
-            if(value != null){
-                if (value.equals("Submitted") || value.equals("Pending")) {
-                    filledRows++;
-                }
-            }
-        }
-        return filledRows;
-    }
-    private int calculateVATLiability(JTable table){
-        TableModel model = table.getModel();
-        int rowCount = table.getRowCount();
-        int VATLiability = 0;
-        int amount = 0;
-        for (int row = 0;row < rowCount; row++){
-            Object value = model.getValueAt(row,3);
-            if(value != null && !value.toString().trim().isEmpty()){
-                String val = value.toString();
-                amount += Integer.parseInt(val);
-            }
-        }
-        VATLiability += (amount * 0.18);
-        return Math.round(VATLiability);
-    }
-    private void seedDemoDashboardData(JTable table){
-        for(int i = 0;i< table.getRowCount();i++){
-            for(int j = 0;j< table.getColumnCount();j++){
-                 table.setValueAt(i+""+j, i,j);
-            }
-        }
+    /** queueTable columns: Invoice#, Customer, Last attempt, Retries, Error, Status */
+    private void addQueueRow(String invoiceNumber, String customer, String lastAttempt,
+            String retries, String error, String status) {
+        insertRow(queueTable, invoiceNumber, customer, lastAttempt, retries, error, status);
     }
 
     private void setupMonthlyInvoiceChart() {
