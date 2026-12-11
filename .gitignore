@@ -13,6 +13,9 @@
 /shop_POS/dist/
 /JavaApplication5/nbproject/private/
 /restaurant_pos/nbproject/private/
+/restaurant_pos/data/*.db
+/restaurant_pos/data/*.db-shm
+/restaurant_pos/data/*.db-wal
 /shop_pos/nbproject/private/
 /restaurant_pos/build/
 /POS_system/nbproject/private/

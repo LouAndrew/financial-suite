@@ -171,7 +171,7 @@ public class uploadsWindow extends javax.swing.JFrame {
             try {
                 new BusinessSettingsDAO().saveLogoPath(logoPath);
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(this, "Could not save the business logo path to PostgreSQL:\n"
+                JOptionPane.showMessageDialog(this, "Could not save the business logo path to the database:\n"
                         + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
                 return;
             }

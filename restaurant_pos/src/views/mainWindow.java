@@ -833,7 +833,7 @@ public class mainWindow extends javax.swing.JFrame {
         try {
             items = new menuItemDAO().findAvailable();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not load available menu items from PostgreSQL:\n"
+            JOptionPane.showMessageDialog(this, "Could not load available menu items from the database:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
             return;
         }

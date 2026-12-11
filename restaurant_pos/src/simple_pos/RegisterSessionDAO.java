@@ -53,7 +53,7 @@ public class RegisterSessionDAO {
                 if (results.next()) {
                     return results.getInt("id");
                 }
-                throw new SQLException("PostgreSQL did not return the new register session ID.");
+                throw new SQLException("The database did not return the new register session ID.");
             }
         }
     }
@@ -91,14 +91,15 @@ public class RegisterSessionDAO {
     }
 
     public void addCashMovement(int sessionId, BigDecimal amount, String reason) throws SQLException {
-        String staffSql = "SELECT staff_id FROM register_session "
-                + "WHERE id = ? AND closed_at IS NULL FOR UPDATE";
         String insertSql = "INSERT INTO cash_movement (register_session_id, staff_id, amount, reason) "
                 + "VALUES (?, ?, ?, ?)";
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
             try {
                 int staffId;
+                String staffSql = "SELECT staff_id FROM register_session "
+                        + "WHERE id = ? AND closed_at IS NULL"
+                        + (DatabaseConnection.isSqliteConnection(connection) ? "" : " FOR UPDATE");
                 try (PreparedStatement statement = connection.prepareStatement(staffSql)) {
                     statement.setInt(1, sessionId);
                     try (ResultSet results = statement.executeQuery()) {
@@ -128,7 +129,7 @@ public class RegisterSessionDAO {
     }
 
     public boolean close(int sessionId, BigDecimal countedCash) throws SQLException {
-        String sql = "UPDATE register_session SET closed_at = now(), counted_cash = ? "
+        String sql = "UPDATE register_session SET closed_at = CURRENT_TIMESTAMP, counted_cash = ? "
                 + "WHERE id = ? AND closed_at IS NULL";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {

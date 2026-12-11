@@ -57,8 +57,10 @@ public class Simple_POS {
         new SwingWorker<StartupState, Void>() {
             @Override
             protected StartupState doInBackground() throws Exception {
+                DatabaseConnection.initialize();
                 return new StartupState(new BusinessSettingsDAO().find(),
-                        new RegisterSessionDAO().findOpenSessionIds());
+                        new RegisterSessionDAO().findOpenSessionIds(),
+                        DatabaseConnection.getStatusMessage());
             }
 
             @Override
@@ -66,6 +68,13 @@ public class Simple_POS {
                 splash.dispose();
                 try {
                     StartupState startupState = get();
+                    if (DatabaseConnection.isOfflineMode()
+                            || startupState.databaseStatus.contains("unsynchronized")
+                            || startupState.databaseStatus.contains("could not be refreshed")
+                            || startupState.databaseStatus.contains("offline fallback is disabled")) {
+                        JOptionPane.showMessageDialog(null, startupState.databaseStatus,
+                                "Database status", JOptionPane.WARNING_MESSAGE);
+                    }
                     if (!startupState.openSessionIds.isEmpty()) {
                         closeOpenSessions(startupState, 0);
                         return;
@@ -75,7 +84,7 @@ public class Simple_POS {
                     Thread.currentThread().interrupt();
                     showStartupError("Startup setup check was interrupted.", ex);
                 } catch (ExecutionException ex) {
-                    showStartupError("Could not check the saved business setup in PostgreSQL.",
+                    showStartupError("Could not check the saved business setup in the configured database.",
                             ex.getCause() == null ? ex : ex.getCause());
                 }
             }
@@ -112,10 +121,13 @@ public class Simple_POS {
     private static final class StartupState {
         private final BusinessSettingsDAO.Settings settings;
         private final List<Integer> openSessionIds;
+        private final String databaseStatus;
 
-        private StartupState(BusinessSettingsDAO.Settings settings, List<Integer> openSessionIds) {
+        private StartupState(BusinessSettingsDAO.Settings settings, List<Integer> openSessionIds,
+                String databaseStatus) {
             this.settings = settings;
             this.openSessionIds = openSessionIds;
+            this.databaseStatus = databaseStatus;
         }
     }
 

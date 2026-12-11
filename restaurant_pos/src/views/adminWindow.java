@@ -180,7 +180,7 @@ public class adminWindow extends javax.swing.JFrame {
                 }
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not load admin data from PostgreSQL:\n"
+            JOptionPane.showMessageDialog(this, "Could not load admin data from the database:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -374,7 +374,7 @@ public class adminWindow extends javax.swing.JFrame {
             showReportCharts(adminDAO.findSalesTrend(from, to, bucket),
                     adminDAO.findTopSellingItems(from, to), bucket);
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not load report data from PostgreSQL:\n"
+            JOptionPane.showMessageDialog(this, "Could not load report data from the database:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
         }
     }

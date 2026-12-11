@@ -76,7 +76,8 @@ public class AdminDAO {
     public Object[] findTodayMetrics() throws SQLException {
         String sql = "SELECT COALESCE(SUM(total), 0) AS sales, COUNT(*) AS order_count, "
                 + "COALESCE(AVG(total), 0) AS average_order, "
-                + "COUNT(*) FILTER (WHERE efris_status IN ('PENDING', 'FAILED')) AS efris_pending "
+                + "COALESCE(SUM(CASE WHEN efris_status IN ('PENDING', 'FAILED') "
+                + "THEN 1 ELSE 0 END), 0) AS efris_pending "
                 + "FROM customer_order WHERE status = 'COMPLETED' AND created_at >= CURRENT_DATE";
         return querySingleRow(sql);
     }
@@ -116,46 +117,73 @@ public class AdminDAO {
         if (!List.of("hour", "day", "month").contains(bucket)) {
             throw new IllegalArgumentException("Unsupported sales trend bucket: " + bucket);
         }
-        String sql = "SELECT date_trunc(?::text, created_at) AS period, SUM(total) AS sales "
-                + "FROM customer_order WHERE status = 'COMPLETED' "
-                + "AND (?::timestamp IS NULL OR created_at >= ?::timestamp) "
-                + "AND (?::timestamp IS NULL OR created_at < ?::timestamp) "
-                + "GROUP BY period ORDER BY period";
-        try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, bucket);
-            statement.setTimestamp(2, from);
-            statement.setTimestamp(3, from);
-            statement.setTimestamp(4, to);
-            statement.setTimestamp(5, to);
-            try (ResultSet results = statement.executeQuery()) {
-                List<Object[]> rows = new ArrayList<>();
-                while (results.next()) {
-                    rows.add(new Object[] {
-                        results.getTimestamp("period"),
-                        results.getBigDecimal("sales")
-                    });
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            boolean sqliteMode = DatabaseConnection.isSqliteConnection(connection);
+            String periodExpression = sqliteMode
+                    ? switch (bucket) {
+                        case "hour" -> "strftime('%Y-%m-%d %H:00:00', created_at)";
+                        case "day" -> "strftime('%Y-%m-%d 00:00:00', created_at)";
+                        default -> "strftime('%Y-%m-01 00:00:00', created_at)";
+                    }
+                    : "date_trunc(?::text, created_at)";
+            StringBuilder sql = new StringBuilder("SELECT ").append(periodExpression)
+                    .append(" AS period, SUM(total) AS sales FROM customer_order ")
+                    .append("WHERE status = 'COMPLETED'");
+            if (from != null) {
+                sql.append(" AND created_at >= ?");
+            }
+            if (to != null) {
+                sql.append(" AND created_at < ?");
+            }
+            sql.append(" GROUP BY period ORDER BY period");
+            try (PreparedStatement statement = connection.prepareStatement(sql.toString())) {
+                int parameterIndex = 1;
+                if (!sqliteMode) {
+                    statement.setString(parameterIndex++, bucket);
                 }
-                return rows;
+                if (from != null) {
+                    statement.setTimestamp(parameterIndex++, from);
+                }
+                if (to != null) {
+                    statement.setTimestamp(parameterIndex, to);
+                }
+                try (ResultSet results = statement.executeQuery()) {
+                    List<Object[]> rows = new ArrayList<>();
+                    while (results.next()) {
+                        rows.add(new Object[] {
+                            results.getTimestamp("period"),
+                            results.getBigDecimal("sales")
+                        });
+                    }
+                    return rows;
+                }
             }
         }
     }
 
     public List<Object[]> findTopSellingItems(Timestamp from, Timestamp to) throws SQLException {
-        String sql = "SELECT COALESCE(oi.item_name, m.name) AS item_name, SUM(oi.quantity) AS quantity "
+        StringBuilder sql = new StringBuilder(
+                "SELECT COALESCE(oi.item_name, m.name) AS item_name, SUM(oi.quantity) AS quantity "
                 + "FROM order_item oi JOIN customer_order co ON co.id = oi.order_id "
                 + "JOIN menu_item m ON m.id = oi.menu_item_id "
-                + "WHERE co.status = 'COMPLETED' "
-                + "AND (?::timestamp IS NULL OR co.created_at >= ?::timestamp) "
-                + "AND (?::timestamp IS NULL OR co.created_at < ?::timestamp) "
-                + "GROUP BY COALESCE(oi.item_name, m.name) "
-                + "ORDER BY quantity DESC, item_name LIMIT 10";
+                + "WHERE co.status = 'COMPLETED'");
+        if (from != null) {
+            sql.append(" AND co.created_at >= ?");
+        }
+        if (to != null) {
+            sql.append(" AND co.created_at < ?");
+        }
+        sql.append(" GROUP BY COALESCE(oi.item_name, m.name) ")
+                .append("ORDER BY quantity DESC, item_name LIMIT 10");
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setTimestamp(1, from);
-            statement.setTimestamp(2, from);
-            statement.setTimestamp(3, to);
-            statement.setTimestamp(4, to);
+             PreparedStatement statement = connection.prepareStatement(sql.toString())) {
+            int parameterIndex = 1;
+            if (from != null) {
+                statement.setTimestamp(parameterIndex++, from);
+            }
+            if (to != null) {
+                statement.setTimestamp(parameterIndex, to);
+            }
             try (ResultSet results = statement.executeQuery()) {
                 List<Object[]> rows = new ArrayList<>();
                 while (results.next()) {
@@ -179,8 +207,8 @@ public class AdminDAO {
     }
 
     public boolean deleteCategoryIfEmpty(int categoryId) throws SQLException {
-        String sql = "DELETE FROM category c WHERE c.id = ? "
-                + "AND NOT EXISTS (SELECT 1 FROM menu_item m WHERE m.category_id = c.id)";
+        String sql = "DELETE FROM category WHERE id = ? "
+                + "AND NOT EXISTS (SELECT 1 FROM menu_item m WHERE m.category_id = category.id)";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, categoryId);

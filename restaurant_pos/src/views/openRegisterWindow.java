@@ -236,7 +236,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
         } catch (SQLException ex) {
             String message = "23505".equals(ex.getSQLState())
                     ? "This terminal already has an open register session."
-                    : "Could not open the register in PostgreSQL:\n" + ex.getMessage();
+                    : "Could not open the register in the database:\n" + ex.getMessage();
             JOptionPane.showMessageDialog(this, message, "Database error", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -275,7 +275,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
             }
         } catch (SQLException ex) {
             openRegisterButton.setEnabled(false);
-            JOptionPane.showMessageDialog(this, "Could not load active staff from PostgreSQL:\n"
+            JOptionPane.showMessageDialog(this, "Could not load active staff from the database:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
         }
     }

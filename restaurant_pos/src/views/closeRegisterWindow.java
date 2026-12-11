@@ -387,7 +387,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
                 return;
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not close the register in PostgreSQL:\n"
+            JOptionPane.showMessageDialog(this, "Could not close the register in the database:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -463,7 +463,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             cashInDrawerValueLabel.setText(formatCash(expectedCash));
             closeRegisterButton.setEnabled(true);
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not load the register summary from PostgreSQL:\n"
+            JOptionPane.showMessageDialog(this, "Could not load the register summary from the database:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
         }
     }

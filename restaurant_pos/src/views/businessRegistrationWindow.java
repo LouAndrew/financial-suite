@@ -233,7 +233,7 @@ public class businessRegistrationWindow extends javax.swing.JFrame {
                     nullableValue(businessNumberField.getText()),
                     nullableValue(jTextField2.getText()));
         } catch (java.sql.SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Could not save business details to PostgreSQL:\n"
+            JOptionPane.showMessageDialog(this, "Could not save business details to the database:\n"
                     + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
             return;
         }

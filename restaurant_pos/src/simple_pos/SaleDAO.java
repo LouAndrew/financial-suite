@@ -16,8 +16,6 @@ public class SaleDAO {
             throw new IllegalArgumentException("An order must contain at least one item.");
         }
 
-        String staffSql = "SELECT staff_id FROM register_session "
-                + "WHERE id = ? AND closed_at IS NULL FOR UPDATE";
         String orderSql = "INSERT INTO customer_order "
                 + "(register_session_id, staff_id, order_type, status, subtotal, total, "
                 + "payment_method, cash_received, balance) "
@@ -30,6 +28,9 @@ public class SaleDAO {
             connection.setAutoCommit(false);
             try {
                 int staffId;
+                String staffSql = "SELECT staff_id FROM register_session "
+                        + "WHERE id = ? AND closed_at IS NULL"
+                        + (DatabaseConnection.isSqliteConnection(connection) ? "" : " FOR UPDATE");
                 try (PreparedStatement statement = connection.prepareStatement(staffSql)) {
                     statement.setInt(1, registerSessionId);
                     try (ResultSet results = statement.executeQuery()) {
