@@ -5,7 +5,6 @@
 package compliancetool;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
@@ -15,10 +14,6 @@ import java.sql.Statement;
  */
 // AuditLogger.java — put this in your compliancetool package
 public class AuditLogger {
-
-    private static final String DB_URL  = "jdbc:postgresql://localhost:5432/postgres";
-    private static final String DB_USER = "postgres";
-    private static final String DB_PASS = "louis@2";
 
     public static void log(int userId,
                            Integer invoiceId,
@@ -36,7 +31,7 @@ public class AuditLogger {
             ) VALUES (?, ?, CAST(? AS audit_action), ?, ?, ?, ?, ?)
         """;
 
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+        try (Connection conn = DatabaseConnections.getConnection();
              PreparedStatement ps = conn.prepareStatement(query)) {
 
             ps.setInt(1, userId);

@@ -12,11 +12,6 @@ import java.util.List;
  */
 public class DatabaseTableLoader extends SwingWorker<Void, Void> {
     
-    // Database configuration
-    private final String dbUrl;
-    private final String dbUser;
-    private final String dbPassword;
-    
     // Table configuration
     private final String tableName;
     private final DefaultTableModel tableModel;
@@ -29,17 +24,10 @@ public class DatabaseTableLoader extends SwingWorker<Void, Void> {
     /**
      * Constructor with parameters
      * 
-     * @param dbUrl       Database connection URL
-     * @param dbUser      Database username
-     * @param dbPassword  Database password
      * @param tableName   Name of the table to query
      * @param tableModel  Table model to update with data
      */
-    public DatabaseTableLoader(String dbUrl, String dbUser, String dbPassword, 
-                               String tableName, DefaultTableModel tableModel) {
-        this.dbUrl = dbUrl;
-        this.dbUser = dbUser;
-        this.dbPassword = dbPassword;
+    public DatabaseTableLoader(String tableName, DefaultTableModel tableModel) {
         this.tableName = tableName;
         this.tableModel = tableModel;
     }
@@ -70,7 +58,7 @@ public class DatabaseTableLoader extends SwingWorker<Void, Void> {
         String columnList = String.join(", ", fields);
         String query = "SELECT " + columnList + " FROM " + tableName;
         
-        try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+        try (Connection conn = DatabaseConnections.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
             
@@ -184,7 +172,7 @@ public class DatabaseTableLoader extends SwingWorker<Void, Void> {
             LIMIT 10
         """;
 
-        try (Connection conn  = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+        try (Connection conn  = DatabaseConnections.getConnection();
             Statement stmt   = conn.createStatement();
             ResultSet rs     = stmt.executeQuery(query)) {
 
@@ -240,7 +228,7 @@ public class DatabaseTableLoader extends SwingWorker<Void, Void> {
             ORDER BY DATE_TRUNC('month', i.issue_date) DESC
             """;
 
-        try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+        try (Connection conn = DatabaseConnections.getConnection();
             Statement stmt  = conn.createStatement();
             ResultSet rs    = stmt.executeQuery(query)) {
 
