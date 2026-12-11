@@ -13,8 +13,8 @@ public class AdminDAO {
 
     public List<Object[]> findMenuItems() throws SQLException {
         String sql = "SELECT m.name, COALESCE(c.name, 'Uncategorized') AS category, "
-                + "m.base_price, CASE WHEN m.is_available THEN 'Available' ELSE 'Unavailable' END AS status "
-                + "FROM menu_item m "
+                + "m.base_price, CASE WHEN m.is_available THEN 'Available' ELSE 'Unavailable' END AS status, "
+                + "m.id FROM menu_item m "
                 + "LEFT JOIN category c ON c.id = m.category_id ORDER BY m.name";
         return queryRows(sql);
     }
@@ -32,7 +32,7 @@ public class AdminDAO {
     }
 
     public List<Object[]> findCategories() throws SQLException {
-        String sql = "SELECT c.name, COUNT(m.id) AS item_count FROM category c "
+        String sql = "SELECT c.name, COUNT(m.id) AS item_count, c.id FROM category c "
                 + "LEFT JOIN menu_item m ON m.category_id = c.id "
                 + "GROUP BY c.id ORDER BY c.name";
         return queryRows(sql);
@@ -60,8 +60,8 @@ public class AdminDAO {
 
     public List<Object[]> findStaff() throws SQLException {
         String sql = "SELECT full_name, username, role, "
-                + "CASE WHEN is_active THEN 'Active' ELSE 'Inactive' END AS status "
-                + "FROM staff ORDER BY full_name";
+                + "CASE WHEN is_active THEN 'Active' ELSE 'Inactive' END AS status, "
+                + "id FROM staff ORDER BY full_name";
         return queryRows(sql);
     }
 
@@ -121,14 +121,53 @@ public class AdminDAO {
         }
     }
 
+    public boolean deleteCategoryIfEmpty(int categoryId) throws SQLException {
+        String sql = "DELETE FROM category c WHERE c.id = ? "
+                + "AND NOT EXISTS (SELECT 1 FROM menu_item m WHERE m.category_id = c.id)";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, categoryId);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    public void setMenuItemAvailable(int menuItemId, boolean available) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "UPDATE menu_item SET is_available = ? WHERE id = ?")) {
+            statement.setBoolean(1, available);
+            statement.setInt(2, menuItemId);
+            if (statement.executeUpdate() != 1) {
+                throw new SQLException("The selected menu item no longer exists.");
+            }
+        }
+    }
+
+    public void setStaffActive(int staffId, boolean active) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     "UPDATE staff SET is_active = ? WHERE id = ?")) {
+            statement.setBoolean(1, active);
+            statement.setInt(2, staffId);
+            if (statement.executeUpdate() != 1) {
+                throw new SQLException("The selected staff member no longer exists.");
+            }
+        }
+    }
+
     public void addMenuItem(String name, String categoryName, BigDecimal price) throws SQLException {
-        String sql = "INSERT INTO menu_item (name, category_id, base_price) "
-                + "SELECT ?, id, ? FROM category WHERE name = ?";
+        addMenuItem(name, categoryName, price, null);
+    }
+
+    public void addMenuItem(String name, String categoryName, BigDecimal price, String imagePath) throws SQLException {
+        String sql = "INSERT INTO menu_item (name, category_id, base_price, image_path) "
+                + "SELECT ?, id, ?, ? FROM category WHERE name = ?";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, name);
             statement.setBigDecimal(2, price);
-            statement.setString(3, categoryName);
+            statement.setString(3, imagePath);
+            statement.setString(4, categoryName);
             if (statement.executeUpdate() != 1) {
                 throw new SQLException("The selected category no longer exists.");
             }

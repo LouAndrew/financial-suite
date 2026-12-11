@@ -49,6 +49,7 @@ public class adminWindow extends javax.swing.JFrame {
     private TableRowSorter<DefaultTableModel> menuItemsSorter;
     private String businessLogoPath;
     private boolean businessLogoChanged;
+    private String menuItemImagePath;
 
 
     /**
@@ -69,13 +70,35 @@ public class adminWindow extends javax.swing.JFrame {
         clearItemButton.addActionListener(evt -> {
             newItemNameField.setText("");
             priceField.setText("");
+            menuItemImagePath = null;
+            menuItemImageLabel.setText("No image selected");
+            menuItemImageButton.setIcon(new ImageIcon(getClass().getResource("/pic/up_loadFile.png")));
             newItemNameField.requestFocusInWindow();
         });
+        menuItemImageButton.addActionListener(evt -> selectMenuItemImage());
+        newItemNameField.setText("");
+        priceField.setText("");
+        newItemNameField.putClientProperty("JTextField.placeholderText", "Menu item name");
+        priceField.putClientProperty("JTextField.placeholderText", "Price");
+        menuItemImageLabel.setText("No image selected");
+        searchItemsField.putClientProperty("JTextField.placeholderText", "Search menu items");
+        newCategoryField.setText("");
+        newCategoryField.putClientProperty("JTextField.placeholderText", "Category name");
+        businessNameLabel.putClientProperty("JTextField.placeholderText", "Business name");
+        tinField.putClientProperty("JTextField.placeholderText", "Tax identification number (optional)");
+        vatRareField.putClientProperty("JTextField.placeholderText", "VAT rate (%)");
+        cashInDrawerField.setText("");
+        cashInDrawerField.putClientProperty("JTextField.placeholderText", "Counted cash");
+        removeMenuItemButton.addActionListener(evt -> toggleSelectedMenuItemAvailability());
+        deleteCategoryButton.addActionListener(evt -> deleteSelectedCategory());
+        toggleStaffButton.addActionListener(evt -> toggleSelectedStaffStatus());
         saveSettingsButton.addActionListener(evt -> saveSettings());
         closeRegisterButton.addActionListener(evt -> closeSelectedRegister());
         exportCSVButton.addActionListener(evt -> exportOrders());
         reviewQueueButton.addActionListener(evt -> togglePanel("EFRISQueue"));
         retryEfrisButton.setEnabled(false);
+        retryEfrisButton.setText("Retry unavailable");
+        retryEfrisButton.setToolTipText("EFRIS submission retry is not implemented yet.");
         closeRegisterButton.setEnabled(false);
         registerTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         registerTable.getSelectionModel().addListSelectionListener(evt -> {
@@ -103,6 +126,24 @@ public class adminWindow extends javax.swing.JFrame {
                 filterMenuItems();
             }
         });
+        menuItemsTable.getSelectionModel().addListSelectionListener(evt -> {
+            if (!evt.getValueIsAdjusting()) {
+                updateSelectedMenuItem();
+            }
+        });
+        categoryTable.getSelectionModel().addListSelectionListener(evt -> {
+            if (!evt.getValueIsAdjusting()) {
+                updateSelectedCategory();
+            }
+        });
+        staffTable.getSelectionModel().addListSelectionListener(evt -> {
+            if (!evt.getValueIsAdjusting()) {
+                updateSelectedStaff();
+            }
+        });
+        removeMenuItemButton.setEnabled(false);
+        deleteCategoryButton.setEnabled(false);
+        toggleStaffButton.setEnabled(false);
     }
 
     private void refreshData(String panelName) {
@@ -137,19 +178,25 @@ public class adminWindow extends javax.swing.JFrame {
     }
 
     private void loadMenuItems() throws SQLException {
-        setTableData(menuItemsTable, new String[] {"Item", "Category", "Price", "Status"},
+        setTableData(menuItemsTable, new String[] {"Item", "Category", "Price", "Status", "ID"},
                 adminDAO.findMenuItems());
+        hideModelColumn(menuItemsTable, 4);
         @SuppressWarnings("unchecked")
         DefaultTableModel model = (DefaultTableModel) menuItemsTable.getModel();
         menuItemsSorter = new TableRowSorter<>(model);
         menuItemsTable.setRowSorter(menuItemsSorter);
+        menuItemsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         filterMenuItems();
+        updateSelectedMenuItem();
         List<String> categories = adminDAO.findCategoryNames();
         categoryComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(categories.toArray(String[]::new)));
     }
 
     private void loadCategories() throws SQLException {
-        setTableData(categoryTable, new String[] {"Category", "Items"}, adminDAO.findCategories());
+        setTableData(categoryTable, new String[] {"Category", "Items", "ID"}, adminDAO.findCategories());
+        hideModelColumn(categoryTable, 2);
+        categoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        updateSelectedCategory();
         List<String> categories = adminDAO.findCategoryNames();
         categoryComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(categories.toArray(String[]::new)));
     }
@@ -168,7 +215,11 @@ public class adminWindow extends javax.swing.JFrame {
     }
 
     private void loadStaff() throws SQLException {
-        setTableData(staffTable, new String[] {"Name", "Username", "Role", "Status"}, adminDAO.findStaff());
+        setTableData(staffTable, new String[] {"Name", "Username", "Role", "Status", "ID"},
+                adminDAO.findStaff());
+        hideModelColumn(staffTable, 4);
+        staffTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        updateSelectedStaff();
     }
 
     private void loadEfrisQueue() throws SQLException {
@@ -239,6 +290,12 @@ public class adminWindow extends javax.swing.JFrame {
                     "Menu item required", JOptionPane.WARNING_MESSAGE);
             return;
         }
+        if (menuItemImagePath == null || menuItemImagePath.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Select an image for the menu item before adding it.",
+                    "Menu item image required", JOptionPane.WARNING_MESSAGE);
+            menuItemImageButton.requestFocusInWindow();
+            return;
+        }
 
         BigDecimal price;
         try {
@@ -254,13 +311,50 @@ public class adminWindow extends javax.swing.JFrame {
         }
 
         try {
-            adminDAO.addMenuItem(name, category, price);
+            adminDAO.addMenuItem(name, category, price, menuItemImagePath);
             newItemNameField.setText("");
             priceField.setText("");
+            menuItemImagePath = null;
+            menuItemImageLabel.setText("No image selected");
+            menuItemImageButton.setIcon(new ImageIcon(getClass().getResource("/pic/up_loadFile.png")));
             loadMenuItems();
         } catch (SQLException ex) {
             showDatabaseError("Could not add the menu item", ex);
         }
+    }
+
+    private void selectMenuItemImage() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Select menu item image");
+        chooser.setFileFilter(new FileNameExtensionFilter(
+                "Image files", "jpg", "jpeg", "png"));
+
+        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        File selectedFile = chooser.getSelectedFile();
+        Path destinationDirectory = Path.of(System.getProperty("user.home"), ".pos_system", "images");
+        Path destination = destinationDirectory.resolve(selectedFile.getName());
+        try {
+            Files.createDirectories(destinationDirectory);
+            if (!selectedFile.toPath().toAbsolutePath().normalize()
+                    .equals(destination.toAbsolutePath().normalize())) {
+                Files.copy(selectedFile.toPath(), destination,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "Could not save the selected menu item image:\n" + ex.getMessage(),
+                    "Image upload error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        ImageIcon icon = new ImageIcon(destination.toAbsolutePath().toString());
+        menuItemImageButton.setIcon(new ImageIcon(icon.getImage()
+                .getScaledInstance(64, 64, Image.SCALE_SMOOTH)));
+        menuItemImageLabel.setText(selectedFile.getName());
+        menuItemImagePath = destination.toAbsolutePath().toString();
     }
 
     private void saveSettings() {
@@ -402,7 +496,135 @@ public class adminWindow extends javax.swing.JFrame {
         if (menuItemsSorter != null) {
             String text = searchItemsField.getText().trim();
             menuItemsSorter.setRowFilter(text.isEmpty() ? null : RowFilter.regexFilter(
-                    "(?i)" + java.util.regex.Pattern.quote(text)));
+                    "(?i)" + java.util.regex.Pattern.quote(text), 0, 1, 2, 3));
+        }
+    }
+
+    private void hideModelColumn(javax.swing.JTable table, int modelColumn) {
+        for (int viewColumn = 0; viewColumn < table.getColumnModel().getColumnCount(); viewColumn++) {
+            if (table.getColumnModel().getColumn(viewColumn).getModelIndex() == modelColumn) {
+                table.removeColumn(table.getColumnModel().getColumn(viewColumn));
+                return;
+            }
+        }
+    }
+
+    private int selectedModelRow(javax.swing.JTable table) {
+        int selectedRow = table.getSelectedRow();
+        return selectedRow < 0 ? -1 : table.convertRowIndexToModel(selectedRow);
+    }
+
+    private int selectedRowId(javax.swing.JTable table) {
+        int modelRow = selectedModelRow(table);
+        if (modelRow < 0) {
+            return -1;
+        }
+        int idColumn = table.getModel().getColumnCount() - 1;
+        return ((Number) table.getModel().getValueAt(modelRow, idColumn)).intValue();
+    }
+
+    private void updateSelectedMenuItem() {
+        int row = selectedModelRow(menuItemsTable);
+        if (row < 0) {
+            removeMenuItemButton.setEnabled(false);
+            removeMenuItemButton.setText("Remove item");
+            return;
+        }
+        boolean available = "Available".equals(menuItemsTable.getModel().getValueAt(row, 3));
+        removeMenuItemButton.setEnabled(true);
+        removeMenuItemButton.setText(available ? "Remove item" : "Restore item");
+    }
+
+    private void toggleSelectedMenuItemAvailability() {
+        int row = selectedModelRow(menuItemsTable);
+        if (row < 0) {
+            updateSelectedMenuItem();
+            return;
+        }
+        boolean available = "Available".equals(menuItemsTable.getModel().getValueAt(row, 3));
+        String action = available ? "remove this menu item from sale" : "restore this menu item for sale";
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to " + action + "?\nPast orders and reports will be preserved.",
+                "Confirm menu item change", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choice != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            adminDAO.setMenuItemAvailable(selectedRowId(menuItemsTable), !available);
+            loadMenuItems();
+        } catch (SQLException ex) {
+            showDatabaseError("Could not update the menu item", ex);
+        }
+    }
+
+    private void updateSelectedCategory() {
+        deleteCategoryButton.setEnabled(selectedModelRow(categoryTable) >= 0);
+    }
+
+    private void deleteSelectedCategory() {
+        int row = selectedModelRow(categoryTable);
+        if (row < 0) {
+            updateSelectedCategory();
+            return;
+        }
+        int itemCount = ((Number) categoryTable.getModel().getValueAt(row, 1)).intValue();
+        if (itemCount > 0) {
+            JOptionPane.showMessageDialog(this,
+                    "This category still contains " + itemCount
+                            + " menu item(s). Remove or move those items before deleting the category.",
+                    "Category is in use", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Delete the selected empty category?", "Confirm category deletion",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choice != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            if (!adminDAO.deleteCategoryIfEmpty(selectedRowId(categoryTable))) {
+                JOptionPane.showMessageDialog(this,
+                        "The category is no longer empty and was not deleted.",
+                        "Category is in use", JOptionPane.WARNING_MESSAGE);
+            }
+            loadCategories();
+            loadMenuItems();
+        } catch (SQLException ex) {
+            showDatabaseError("Could not delete the category", ex);
+        }
+    }
+
+    private void updateSelectedStaff() {
+        int row = selectedModelRow(staffTable);
+        if (row < 0) {
+            toggleStaffButton.setEnabled(false);
+            toggleStaffButton.setText("Deactivate staff");
+            return;
+        }
+        boolean active = "Active".equals(staffTable.getModel().getValueAt(row, 3));
+        toggleStaffButton.setEnabled(true);
+        toggleStaffButton.setText(active ? "Deactivate staff" : "Reactivate staff");
+    }
+
+    private void toggleSelectedStaffStatus() {
+        int row = selectedModelRow(staffTable);
+        if (row < 0) {
+            updateSelectedStaff();
+            return;
+        }
+        boolean active = "Active".equals(staffTable.getModel().getValueAt(row, 3));
+        String action = active ? "deactivate this staff member" : "reactivate this staff member";
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to " + action + "?\nHistorical register and sales records will be preserved.",
+                "Confirm staff status change", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choice != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            adminDAO.setStaffActive(selectedRowId(staffTable), !active);
+            loadStaff();
+        } catch (SQLException ex) {
+            showDatabaseError("Could not update the staff member", ex);
         }
     }
 
@@ -499,13 +721,17 @@ public class adminWindow extends javax.swing.JFrame {
         categoryComboBox = new javax.swing.JComboBox<>();
         newItemNameField = new javax.swing.JTextField();
         priceField = new javax.swing.JTextField();
+        menuItemImageButton = new javax.swing.JButton();
+        menuItemImageLabel = new javax.swing.JLabel();
         clearItemButton = new javax.swing.JButton();
         addItemButton = new javax.swing.JButton();
+        removeMenuItemButton = new javax.swing.JButton();
         categoriesPanel = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         categoryTable = new javax.swing.JTable();
         newCategoryField = new javax.swing.JTextField();
         addCategoryButton = new javax.swing.JButton();
+        deleteCategoryButton = new javax.swing.JButton();
         headingLabel2 = new javax.swing.JLabel();
         ordersPanel = new javax.swing.JPanel();
         headingLabel3 = new javax.swing.JLabel();
@@ -527,6 +753,7 @@ public class adminWindow extends javax.swing.JFrame {
         headingLabel5 = new javax.swing.JLabel();
         jScrollPane5 = new javax.swing.JScrollPane();
         staffTable = new javax.swing.JTable();
+        toggleStaffButton = new javax.swing.JButton();
         EFRISQueuePanel = new javax.swing.JPanel();
         headingLabel6 = new javax.swing.JLabel();
         retryEfrisButton = new javax.swing.JButton();
@@ -906,10 +1133,18 @@ public class adminWindow extends javax.swing.JFrame {
         categoryComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         newItemNameField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        newItemNameField.setText("New item name");
+        newItemNameField.setText("");
+        newItemNameField.putClientProperty("JTextField.placeholderText", "Menu item name");
 
         priceField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
-        priceField.setText("Price");
+        priceField.setText("");
+        priceField.putClientProperty("JTextField.placeholderText", "Price");
+
+        menuItemImageButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/pic/up_loadFile.png"))); // NOI18N
+        menuItemImageButton.setToolTipText("Select menu item image");
+
+        menuItemImageLabel.setFont(new java.awt.Font("Inter", 0, 12)); // NOI18N
+        menuItemImageLabel.setText("No image selected");
 
         clearItemButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
         clearItemButton.setText("Clear item");
@@ -917,27 +1152,34 @@ public class adminWindow extends javax.swing.JFrame {
         addItemButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
         addItemButton.setText("Add");
 
+        removeMenuItemButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        removeMenuItemButton.setText("Remove item");
+
         javax.swing.GroupLayout menuItemsPanelLayout = new javax.swing.GroupLayout(menuItemsPanel);
         menuItemsPanel.setLayout(menuItemsPanelLayout);
         menuItemsPanelLayout.setHorizontalGroup(
             menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, menuItemsPanelLayout.createSequentialGroup()
+            .addGroup(menuItemsPanelLayout.createSequentialGroup()
                 .addContainerGap(20, Short.MAX_VALUE)
-                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(searchItemsField)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 818, Short.MAX_VALUE)
                     .addGroup(menuItemsPanelLayout.createSequentialGroup()
-                        .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(categoryComboBox, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(newItemNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 599, Short.MAX_VALUE))
-                        .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(menuItemsPanelLayout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(priceField))
-                            .addGroup(menuItemsPanelLayout.createSequentialGroup()
-                                .addGap(27, 27, 27)
-                                .addComponent(clearItemButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                    .addComponent(addItemButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(newItemNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 599, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(priceField, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuItemsPanelLayout.createSequentialGroup()
+                        .addComponent(categoryComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 599, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(27, 27, 27)
+                        .addComponent(clearItemButton, javax.swing.GroupLayout.DEFAULT_SIZE, 192, Short.MAX_VALUE))
+                    .addGroup(menuItemsPanelLayout.createSequentialGroup()
+                        .addComponent(menuItemImageButton, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(menuItemImageLabel)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                        .addComponent(addItemButton, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(removeMenuItemButton, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(19, 19, 19))
         );
         menuItemsPanelLayout.setVerticalGroup(
@@ -949,14 +1191,18 @@ public class adminWindow extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(priceField, javax.swing.GroupLayout.DEFAULT_SIZE, 67, Short.MAX_VALUE)
-                    .addComponent(newItemNameField))
+                    .addComponent(newItemNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(priceField, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(categoryComboBox, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-                    .addComponent(clearItemButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(categoryComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(clearItemButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(addItemButton)
+                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(menuItemImageButton, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(menuItemImageLabel)
+                    .addComponent(addItemButton, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(removeMenuItemButton, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -980,11 +1226,15 @@ public class adminWindow extends javax.swing.JFrame {
         jScrollPane2.setViewportView(categoryTable);
 
         newCategoryField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        newCategoryField.setText("New category");
+        newCategoryField.setText("");
+        newCategoryField.putClientProperty("JTextField.placeholderText", "Category name");
 
         addCategoryButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         addCategoryButton.setText("Add");
         addCategoryButton.addActionListener(this::addCategoryButtonActionPerformed);
+
+        deleteCategoryButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        deleteCategoryButton.setText("Delete category");
 
         headingLabel2.setFont(new java.awt.Font("Inter", 1, 17)); // NOI18N
         headingLabel2.setText("Categories");
@@ -1000,9 +1250,11 @@ public class adminWindow extends javax.swing.JFrame {
                     .addGroup(categoriesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(categoriesPanelLayout.createSequentialGroup()
-                            .addComponent(newCategoryField, javax.swing.GroupLayout.PREFERRED_SIZE, 670, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(newCategoryField, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(10, 10, 10)
+                            .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(10, 10, 10)
+                            .addComponent(deleteCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(21, Short.MAX_VALUE))
         );
         categoriesPanelLayout.setVerticalGroup(
@@ -1015,7 +1267,8 @@ public class adminWindow extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(categoriesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(newCategoryField, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(deleteCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(25, 25, 25))
         );
 
@@ -1155,6 +1408,9 @@ public class adminWindow extends javax.swing.JFrame {
         });
         jScrollPane5.setViewportView(staffTable);
 
+        toggleStaffButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        toggleStaffButton.setText("Deactivate staff");
+
         javax.swing.GroupLayout staffPanelLayout = new javax.swing.GroupLayout(staffPanel);
         staffPanel.setLayout(staffPanelLayout);
         staffPanelLayout.setHorizontalGroup(
@@ -1162,7 +1418,9 @@ public class adminWindow extends javax.swing.JFrame {
             .addGroup(staffPanelLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addComponent(headingLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(toggleStaffButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(17, 17, 17))
             .addGroup(staffPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 845, Short.MAX_VALUE)
@@ -1172,7 +1430,9 @@ public class adminWindow extends javax.swing.JFrame {
             staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(staffPanelLayout.createSequentialGroup()
                 .addGap(24, 24, 24)
-                .addComponent(headingLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(headingLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(toggleStaffButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 513, Short.MAX_VALUE)
                 .addContainerGap())
@@ -1776,7 +2036,11 @@ public class adminWindow extends javax.swing.JFrame {
     private javax.swing.JButton menuItemsButton;
     private javax.swing.JPanel menuItemsPanel;
     private javax.swing.JTable menuItemsTable;
+    private javax.swing.JButton menuItemImageButton;
+    private javax.swing.JLabel menuItemImageLabel;
+    private javax.swing.JButton removeMenuItemButton;
     private javax.swing.JTextField newCategoryField;
+    private javax.swing.JButton deleteCategoryButton;
     private javax.swing.JTextField newItemNameField;
     private javax.swing.JButton openFIleSystemButton;
     private javax.swing.JPanel orderPanel;
@@ -1813,6 +2077,7 @@ public class adminWindow extends javax.swing.JFrame {
     private javax.swing.JButton staffButton;
     private javax.swing.JPanel staffPanel;
     private javax.swing.JTable staffTable;
+    private javax.swing.JButton toggleStaffButton;
     private javax.swing.JTextField tinField;
     private javax.swing.JLabel tinLabel;
     private javax.swing.JLabel title;
