@@ -25,6 +25,7 @@ public class splitPaymentWindow extends javax.swing.JFrame {
         setLocation(200,100);
         initComponents();
         moveWindow(this);
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

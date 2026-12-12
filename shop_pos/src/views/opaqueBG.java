@@ -24,6 +24,7 @@ public class opaqueBG extends javax.swing.JFrame {
         setOpacity(0.5f); 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         initComponents();
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

@@ -56,6 +56,7 @@ public class dashBoard extends javax.swing.JFrame {
         tillNumberField.setToolTipText("Choose the active terminal when opening a register.");
         loadBusinessSettings();
         loadStaff();
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

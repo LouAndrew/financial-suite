@@ -26,6 +26,7 @@ public class managerApproval extends javax.swing.JFrame {
         this.setLocation(400, 200);
         initComponents();
         moveWindow(this);
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

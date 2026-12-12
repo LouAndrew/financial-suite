@@ -46,6 +46,7 @@ public class priceCheckDialog extends javax.swing.JFrame {
         searchBar.setToolTipText("Enter barcode, SKU, or product name and press Enter");
         searchBar.addActionListener(event -> searchProducts());
         checkAnotherButton.addActionListener(event -> selectProduct());
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

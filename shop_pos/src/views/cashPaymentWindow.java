@@ -64,6 +64,7 @@ public class cashPaymentWindow extends javax.swing.JFrame {
             }
         });
         redraw();
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

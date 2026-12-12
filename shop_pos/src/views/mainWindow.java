@@ -54,6 +54,7 @@ public class mainWindow extends javax.swing.JFrame {
         checkEfrisConnected();
         loadBusinessSettings();
         refreshCart();
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

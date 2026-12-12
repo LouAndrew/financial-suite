@@ -20,27 +20,27 @@ public class AppFonts {
     public static Font MEDIUM;
     public static Font BOLD;
 
-    // Call this once in simple_pos.java before anything opens
+    // Load once before any application windows are created.
     public static void load() {
-        try {
+        try (InputStream regStream = AppFonts.class
+                    .getResourceAsStream("/shop_pos/fonts/SpaceGrotesk-Regular.ttf");
+             InputStream medStream = AppFonts.class
+                    .getResourceAsStream("/shop_pos/fonts/SpaceGrotesk-Medium.ttf");
+             InputStream boldStream = AppFonts.class
+                    .getResourceAsStream("/shop_pos/fonts/SpaceGrotesk-Bold.ttf")) {
+            if (regStream == null || medStream == null || boldStream == null) {
+                throw new IOException("Space Grotesk font resources are missing");
+            }
+
             GraphicsEnvironment ge =
                 GraphicsEnvironment.getLocalGraphicsEnvironment();
 
-            // Load regular
-            InputStream regStream = AppFonts.class
-                .getResourceAsStream("/simple_pos/fonts/SpaceGrotesk-Regular.ttf");
             REGULAR = Font.createFont(Font.TRUETYPE_FONT, regStream);
             ge.registerFont(REGULAR);
 
-            // Load medium
-            InputStream medStream = AppFonts.class
-                .getResourceAsStream("/simple_pos/fonts/SpaceGrotesk-Medium.ttf");
             MEDIUM = Font.createFont(Font.TRUETYPE_FONT, medStream);
             ge.registerFont(MEDIUM);
 
-            // Load bold
-            InputStream boldStream = AppFonts.class
-                .getResourceAsStream("/simple_pos/fonts/SpaceGrotesk-Bold.ttf");
             BOLD = Font.createFont(Font.TRUETYPE_FONT, boldStream);
             ge.registerFont(BOLD);
 

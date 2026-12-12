@@ -42,6 +42,7 @@ public class addLoyaltyWindow extends javax.swing.JFrame {
         jTextField1.setToolTipText("Enter the customer's phone number and press Enter");
         jTextField1.addActionListener(event -> findCustomer());
         jButton2.addActionListener(event -> attachCustomer());
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

@@ -44,6 +44,7 @@ public class cardPaymentWindow extends javax.swing.JFrame {
         visaButton.addActionListener(event -> cardType = "Visa");
         masterCardButton.addActionListener(event -> cardType = "Mastercard");
         otherButton.addActionListener(event -> cardType = "Other");
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

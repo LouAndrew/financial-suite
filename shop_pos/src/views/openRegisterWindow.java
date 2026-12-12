@@ -38,6 +38,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
         moveWindow(this);
         setCurrentDateTime();
         loadStaff();
+        shop_pos.ShopPosTheme.styleWindow(this);
         
     }
 

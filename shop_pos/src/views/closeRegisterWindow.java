@@ -67,6 +67,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             }
         });
         loadSummary();
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**

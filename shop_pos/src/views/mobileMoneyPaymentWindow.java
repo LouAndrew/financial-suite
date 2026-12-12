@@ -43,6 +43,7 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
         transactionIDField.setText("");
         momoButton.addActionListener(event -> selectedNetwork = "MTN_MOMO");
         airtelMoneyButton.addActionListener(event -> selectedNetwork = "AIRTEL_MONEY");
+        shop_pos.ShopPosTheme.styleWindow(this);
     }
 
     /**
