@@ -8,8 +8,15 @@ import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.Locale;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import shop_pos.RoundedBorder;
+import java.util.function.Consumer;
 
 /**
  *
@@ -18,11 +25,19 @@ import shop_pos.RoundedBorder;
 public class cashPaymentWindow extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(cashPaymentWindow.class.getName());
+    private final BigDecimal amountDue;
+    private final Consumer<BigDecimal> onComplete;
 
     /**
      * Creates new form cashPaymentWindow
      */
     public cashPaymentWindow() {
+        this(BigDecimal.ZERO, null);
+    }
+
+    public cashPaymentWindow(BigDecimal amountDue, Consumer<BigDecimal> onComplete) {
+        this.amountDue = amountDue;
+        this.onComplete = onComplete;
         setUndecorated(true);
         setLocation(200,100);
 
@@ -30,6 +45,24 @@ public class cashPaymentWindow extends javax.swing.JFrame {
         moveWindow(this);
         changeDuePanel.setOpaque(false);
         changeDuePanel.setBorder(changeDueBorder);
+        totalDueAmount.setText(format(amountDue));
+        cashReceivedField.setText(amountDue.toPlainString());
+        cashReceivedField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent event) {
+                updateChangeDue();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent event) {
+                updateChangeDue();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent event) {
+                updateChangeDue();
+            }
+        });
         redraw();
     }
 
@@ -260,27 +293,47 @@ public class cashPaymentWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void cashButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton3ActionPerformed
-        // TODO add your handling code here:
+        cashReceivedField.setText("20000");
     }//GEN-LAST:event_cashButton3ActionPerformed
 
     private void cashButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton1ActionPerformed
-        // TODO add your handling code here:
+        cashReceivedField.setText("5000");
     }//GEN-LAST:event_cashButton1ActionPerformed
 
     private void cashButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton2ActionPerformed
-        // TODO add your handling code here:
+        cashReceivedField.setText("10000");
     }//GEN-LAST:event_cashButton2ActionPerformed
 
     private void cashButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton4ActionPerformed
-        // TODO add your handling code here:
+        cashReceivedField.setText("50000");
     }//GEN-LAST:event_cashButton4ActionPerformed
 
     private void cashButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashButton5ActionPerformed
-        // TODO add your handling code here:
+        cashReceivedField.setText("100000");
     }//GEN-LAST:event_cashButton5ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+        BigDecimal received;
+        try {
+            received = new BigDecimal(cashReceivedField.getText().trim().replace(",", ""));
+        } catch (NumberFormatException exception) {
+            JOptionPane.showMessageDialog(this, "Enter a valid cash amount.",
+                    "Invalid cash", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (received.compareTo(amountDue) < 0) {
+            JOptionPane.showMessageDialog(this, "Cash received must cover the amount due.",
+                    "Insufficient cash", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (onComplete == null) {
+            JOptionPane.showMessageDialog(this, "This payment window is not connected to a sale.",
+                    "Payment unavailable", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        onComplete.accept(received);
+        windowOpen = false;
+        dispose();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -304,6 +357,20 @@ public class cashPaymentWindow extends javax.swing.JFrame {
         if(true){
             changeDueBorder.setBorderColor(new java.awt.Color(0x4DC98A));
             //changeDuePanel.repaint();
+        }
+    }
+
+    private String format(BigDecimal value) {
+        return NumberFormat.getNumberInstance(Locale.US).format(value);
+    }
+
+    private void updateChangeDue() {
+        try {
+            BigDecimal received = new BigDecimal(cashReceivedField.getText().trim().replace(",", ""));
+            BigDecimal change = received.subtract(amountDue);
+            changeDueValue.setText(change.signum() < 0 ? "—" : format(change));
+        } catch (NumberFormatException exception) {
+            changeDueValue.setText("—");
         }
     }
 

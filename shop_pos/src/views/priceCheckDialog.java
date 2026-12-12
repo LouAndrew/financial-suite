@@ -3,7 +3,15 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.text.NumberFormat;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import shop_pos.ShopDatabase;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -16,14 +24,28 @@ import javax.swing.JFrame;
  */
 public class priceCheckDialog extends javax.swing.JFrame {
     //would be good to later add a feature on this screen to see remaining items in stock
+    private final Consumer<ShopDatabase.Product> onProductSelected;
+    private ShopDatabase.Product selectedProduct;
+    private int searchGeneration;
+
     /**
      * Creates new form priceCheckDialog
      */
     public priceCheckDialog() {
+        this(null);
+    }
+
+    public priceCheckDialog(Consumer<ShopDatabase.Product> onProductSelected) {
         this.setUndecorated(true);
         this.setLocation(400, 200);
         initComponents();
         moveWindow(this);
+        this.onProductSelected = onProductSelected;
+        checkAnotherButton.setText(onProductSelected == null ? "Check another" : "Add to sale");
+        checkAnotherButton.setEnabled(false);
+        searchBar.setToolTipText("Enter barcode, SKU, or product name and press Enter");
+        searchBar.addActionListener(event -> searchProducts());
+        checkAnotherButton.addActionListener(event -> selectProduct());
     }
 
     /**
@@ -185,6 +207,103 @@ public class priceCheckDialog extends javax.swing.JFrame {
         this.setVisible(false);
         this.dispose();
     }//GEN-LAST:event_exitButtonActionPerformed
+
+    private void searchProducts() {
+        String query = searchBar.getText().trim();
+        if (query.isEmpty()) {
+            return;
+        }
+        selectedProduct = null;
+        checkAnotherButton.setEnabled(false);
+        priceCheckGuideLabel.setText("Searching products...");
+        int generation = ++searchGeneration;
+        new SwingWorker<List<ShopDatabase.Product>, Void>() {
+            @Override
+            protected List<ShopDatabase.Product> doInBackground() throws Exception {
+                return ShopDatabase.searchProducts(query);
+            }
+
+            @Override
+            protected void done() {
+                if (generation != searchGeneration) {
+                    return;
+                }
+                try {
+                    List<ShopDatabase.Product> products = get();
+                    if (products.isEmpty()) {
+                        itemNameLabel.setText("No matching product");
+                        itemCodeLabel.setText("");
+                        itemPriceLabel.setText("");
+                        priceCheckGuideLabel.setText("Search by barcode, SKU, or product name");
+                        return;
+                    }
+                    ShopDatabase.Product product = products.size() == 1
+                            ? products.get(0) : chooseProduct(products);
+                    if (product != null) {
+                        showProduct(product);
+                    }
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showSearchError(exception);
+                } catch (ExecutionException exception) {
+                    showSearchError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private ShopDatabase.Product chooseProduct(List<ShopDatabase.Product> products) {
+        String[] options = products.stream()
+                .map(product -> product.name() + "  ·  " + product.code()
+                        + "  ·  UGX " + product.sellingPrice().toPlainString())
+                .toArray(String[]::new);
+        Object selected = JOptionPane.showInputDialog(this, "Select a product",
+                "Product matches", JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
+        if (selected == null) {
+            return null;
+        }
+        return products.get(java.util.Arrays.asList(options).indexOf(selected));
+    }
+
+    private void showProduct(ShopDatabase.Product product) {
+        selectedProduct = product;
+        itemNameLabel.setText(product.name());
+        itemCodeLabel.setText("Code " + product.code() + " · " + product.unit());
+        itemPriceLabel.setText(NumberFormat.getNumberInstance(Locale.US)
+                .format(product.sellingPrice()));
+        String stock = product.trackStock()
+                ? "Stock: " + product.stockQuantity().stripTrailingZeros().toPlainString()
+                : "Stock not tracked";
+        priceCheckGuideLabel.setText("UGX · VAT included · " + stock);
+        checkAnotherButton.setEnabled(true);
+    }
+
+    private void selectProduct() {
+        if (selectedProduct == null) {
+            return;
+        }
+        if (onProductSelected == null) {
+            searchBar.setText("");
+            itemNameLabel.setText("item name");
+            itemCodeLabel.setText("Code");
+            itemPriceLabel.setText("00");
+            priceCheckGuideLabel.setText("UGX, VAT included");
+            checkAnotherButton.setEnabled(false);
+            searchBar.requestFocusInWindow();
+            return;
+        }
+        onProductSelected.accept(selectedProduct);
+        dispose();
+    }
+
+    private void showSearchError(Throwable error) {
+        String message = error == null || error.getMessage() == null
+                ? "Unable to search the product catalogue."
+                : error.getMessage();
+        priceCheckGuideLabel.setText("Database search failed");
+        JOptionPane.showMessageDialog(this, message, "Product search error",
+                JOptionPane.ERROR_MESSAGE);
+    }
 
     /**
      * @param args the command line arguments

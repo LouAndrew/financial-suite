@@ -7,23 +7,43 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.Locale;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import java.util.function.Consumer;
 
 /**
  *
  * @author louis
  */
 public class cardPaymentWindow extends javax.swing.JFrame {
+
+    private final Consumer<String> onComplete;
+    private String cardType = "Card";
     
     /**
      * Creates new form cardPaymentWindow
      */
     public cardPaymentWindow() {
+        this(BigDecimal.ZERO, null);
+    }
+
+    public cardPaymentWindow(BigDecimal amountDue, Consumer<String> onComplete) {
+        this.onComplete = onComplete;
         setSize(730,511);
         setLocation(250,100);
         setUndecorated(true);
         initComponents();
         moveWindow(this);
+        confirmPaymentButton.addActionListener(this::confirmPaymentButtonActionPerformed);
+        feeAmount.setText(NumberFormat.getNumberInstance(Locale.US).format(amountDue));
+        last4DigitField.setText("");
+        approvalCodeField.setText("");
+        visaButton.addActionListener(event -> cardType = "Visa");
+        masterCardButton.addActionListener(event -> cardType = "Mastercard");
+        otherButton.addActionListener(event -> cardType = "Other");
     }
 
     /**
@@ -221,6 +241,28 @@ public class cardPaymentWindow extends javax.swing.JFrame {
         this.setVisible(false);
         this.dispose();
     }//GEN-LAST:event_cancelButtonActionPerformed
+
+    private void confirmPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {
+        String lastFour = last4DigitField.getText().trim();
+        String approvalCode = approvalCodeField.getText().trim();
+        if (!lastFour.matches("\\d{4}")) {
+            JOptionPane.showMessageDialog(this, "Enter the last four digits from the card receipt.",
+                    "Card details required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (approvalCode.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Enter the approval code from the card receipt.",
+                    "Card details required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (onComplete == null) {
+            JOptionPane.showMessageDialog(this, "This payment window is not connected to a sale.",
+                    "Payment unavailable", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        onComplete.accept(cardType + " ****" + lastFour + " AUTH " + approvalCode);
+        dispose();
+    }
 
     /**
      * @param args the command line arguments

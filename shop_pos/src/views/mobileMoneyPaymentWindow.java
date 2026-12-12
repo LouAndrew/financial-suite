@@ -7,7 +7,12 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.Locale;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import java.util.function.Consumer;
 
 /**
  *
@@ -15,15 +20,29 @@ import javax.swing.JFrame;
  */
 public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
 
+    private final Consumer<String> onComplete;
+    private String selectedNetwork;
+
     /**
      * Creates new form mobileMoneyPaymentWindow
      */
     public mobileMoneyPaymentWindow() {
+        this(BigDecimal.ZERO, null);
+    }
+
+    public mobileMoneyPaymentWindow(BigDecimal amountDue, Consumer<String> onComplete) {
+        this.onComplete = onComplete;
         setLocation(200,200);
         setSize(700,624);
         setUndecorated(true);
         initComponents();
         moveWindow(this);
+        confirmPaymentButton.addActionListener(this::confirmPaymentButtonActionPerformed);
+        amountValue.setText(NumberFormat.getNumberInstance(Locale.US).format(amountDue));
+        phoneNumberField.setText("");
+        transactionIDField.setText("");
+        momoButton.addActionListener(event -> selectedNetwork = "MTN_MOMO");
+        airtelMoneyButton.addActionListener(event -> selectedNetwork = "AIRTEL_MONEY");
     }
 
     /**
@@ -212,6 +231,33 @@ public class mobileMoneyPaymentWindow extends javax.swing.JFrame {
         this.setVisible(false);
         this.dispose();
     }//GEN-LAST:event_cancelButtonActionPerformed
+
+    private void confirmPaymentButtonActionPerformed(java.awt.event.ActionEvent evt) {
+        String phone = phoneNumberField.getText().trim();
+        String transactionId = transactionIDField.getText().trim();
+        if (selectedNetwork == null) {
+            JOptionPane.showMessageDialog(this, "Select MTN MoMo or Airtel Money.",
+                    "Network required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (!phone.matches("\\+?[0-9][0-9\\s-]{5,19}")) {
+            JOptionPane.showMessageDialog(this, "Enter a valid customer phone number.",
+                    "Phone number required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (transactionId.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Enter the transaction ID from the payment confirmation.",
+                    "Transaction ID required", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (onComplete == null) {
+            JOptionPane.showMessageDialog(this, "This payment window is not connected to a sale.",
+                    "Payment unavailable", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        onComplete.accept(selectedNetwork + ":" + transactionId);
+        dispose();
+    }
 
     /**
      * @param args the command line arguments

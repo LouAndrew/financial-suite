@@ -7,7 +7,13 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.util.Optional;
+import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import shop_pos.ShopDatabase;
 
 /**
  *
@@ -16,15 +22,26 @@ import javax.swing.JFrame;
 public class addLoyaltyWindow extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(addLoyaltyWindow.class.getName());
+    private final Consumer<ShopDatabase.Customer> onCustomerSelected;
+    private ShopDatabase.Customer selectedCustomer;
 
     /**
      * Creates new form addLoyaltyWindow
      */
     public addLoyaltyWindow() {
+        this(null);
+    }
+
+    public addLoyaltyWindow(Consumer<ShopDatabase.Customer> onCustomerSelected) {
+        this.onCustomerSelected = onCustomerSelected;
         this.setUndecorated(true);
         this.setLocation(400, 200);
         initComponents();
         moveWindow(this);
+        jButton2.setEnabled(false);
+        jTextField1.setToolTipText("Enter the customer's phone number and press Enter");
+        jTextField1.addActionListener(event -> findCustomer());
+        jButton2.addActionListener(event -> attachCustomer());
     }
 
     /**
@@ -221,6 +238,66 @@ public class addLoyaltyWindow extends javax.swing.JFrame {
         this.setVisible(false);
         this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void findCustomer() {
+        String query = jTextField1.getText().trim();
+        if (query.isEmpty()) {
+            return;
+        }
+        selectedCustomer = null;
+        jButton2.setEnabled(false);
+        jLabel7.setText("Searching...");
+        new SwingWorker<Optional<ShopDatabase.Customer>, Void>() {
+            @Override
+            protected Optional<ShopDatabase.Customer> doInBackground() throws Exception {
+                return ShopDatabase.findCustomer(query);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    Optional<ShopDatabase.Customer> result = get();
+                    if (result.isEmpty()) {
+                        jLabel3.setText("Not found");
+                        jLabel4.setText(query);
+                        jLabel6.setText("0");
+                        jLabel7.setText("Not member");
+                        return;
+                    }
+                    selectedCustomer = result.get();
+                    jLabel3.setText(selectedCustomer.name());
+                    jLabel4.setText(selectedCustomer.phone() == null ? "" : selectedCustomer.phone());
+                    jLabel6.setText(Integer.toString(selectedCustomer.loyaltyPoints()));
+                    jLabel7.setText("Member");
+                    jButton2.setEnabled(true);
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void attachCustomer() {
+        if (selectedCustomer == null) {
+            return;
+        }
+        if (onCustomerSelected != null) {
+            onCustomerSelected.accept(selectedCustomer);
+        }
+        dispose();
+    }
+
+    private void showDatabaseError(Throwable error) {
+        String message = error == null || error.getMessage() == null
+                ? "Unable to search customer records."
+                : error.getMessage();
+        jLabel7.setText("Search failed");
+        JOptionPane.showMessageDialog(this, message, "Customer search error",
+                JOptionPane.ERROR_MESSAGE);
+    }
 
     /**
      * @param args the command line arguments

@@ -7,23 +7,66 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.Locale;
+import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import shop_pos.ShopDatabase;
 
 /**
  *
  * @author louis
  */
 public class closeRegisterWindow extends javax.swing.JFrame {
-    
+    private final int registerSessionId;
+    private final Runnable onCancel;
+    private final Runnable onClosed;
+    private BigDecimal expectedCash = BigDecimal.ZERO;
+    private ShopDatabase.RegisterSummary registerSummary;
 
     /**
      * Creates new form closeRegisterWindow
      */
-    public closeRegisterWindow() {
+    public closeRegisterWindow(int registerSessionId, Runnable onCancel, Runnable onClosed) {
+        this.registerSessionId = registerSessionId;
+        this.onCancel = onCancel;
+        this.onClosed = onClosed;
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
         moveWindow(this);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent event) {
+                cancelClosing();
+            }
+        });
+        closeRegisterButton.setEnabled(false);
+        manualCashCountField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent event) {
+                updateVariance();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent event) {
+                updateVariance();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent event) {
+                updateVariance();
+            }
+        });
+        loadSummary();
     }
 
     /**
@@ -314,9 +357,56 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void closeRegisterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeRegisterButtonActionPerformed
-        openRegisterWindow ow = new openRegisterWindow();
-        ow.setVisible(true);
-        this.dispose();
+        BigDecimal countedCash;
+        try {
+            countedCash = new BigDecimal(manualCashCountField.getText().trim().replace(",", ""));
+            if (countedCash.signum() < 0) {
+                throw new NumberFormatException("Counted cash cannot be negative.");
+            }
+        } catch (NumberFormatException exception) {
+            JOptionPane.showMessageDialog(this, "Enter a valid, non-negative cash count.",
+                    "Invalid cash count", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (registerSummary == null) {
+            JOptionPane.showMessageDialog(this, "Register totals are not available yet.",
+                    "Unable to close register", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        ShopDatabase.RegisterSummary displayedSummary = registerSummary;
+        closeRegisterButton.setEnabled(false);
+        new SwingWorker<ShopDatabase.CloseRegisterResult, Void>() {
+            @Override
+            protected ShopDatabase.CloseRegisterResult doInBackground() throws Exception {
+                return ShopDatabase.closeRegister(registerSessionId, countedCash, displayedSummary);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    ShopDatabase.CloseRegisterResult result = get();
+                    if (result.closed()) {
+                        onClosed.run();
+                        new openRegisterWindow().setVisible(true);
+                        dispose();
+                    } else {
+                        showSummary(result.summary());
+                        closeRegisterButton.setEnabled(true);
+                        JOptionPane.showMessageDialog(closeRegisterWindow.this,
+                                "Register activity changed while this window was open. Review the updated totals and close again.",
+                                "Register totals updated", JOptionPane.INFORMATION_MESSAGE);
+                    }
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    closeRegisterButton.setEnabled(true);
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    closeRegisterButton.setEnabled(true);
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
     }//GEN-LAST:event_closeRegisterButtonActionPerformed
 
     private void hideButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hideButtonActionPerformed
@@ -324,8 +414,67 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_hideButtonActionPerformed
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
-        this.dispose();
+        cancelClosing();
     }//GEN-LAST:event_closeButtonActionPerformed
+
+    private void cancelClosing() {
+        onCancel.run();
+        dispose();
+    }
+
+    private void loadSummary() {
+        new SwingWorker<ShopDatabase.RegisterSummary, Void>() {
+            @Override
+            protected ShopDatabase.RegisterSummary doInBackground() throws Exception {
+                return ShopDatabase.getRegisterSummary(registerSessionId);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    ShopDatabase.RegisterSummary summary = get();
+                    showSummary(summary);
+                    closeRegisterButton.setEnabled(true);
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void showSummary(ShopDatabase.RegisterSummary summary) {
+        registerSummary = summary;
+        startingCashValueLabel.setText(format(summary.startingCash()));
+        cashSalesValueLabel.setText(format(summary.cashSales()));
+        cardSalesValueLabel.setText(format(summary.otherSales()));
+        cashPayoutsValueLabel.setText(format(summary.payouts()));
+        expectedCash = summary.expectedCash();
+        cashInDrawerValueLabel.setText(format(expectedCash));
+        updateVariance();
+    }
+
+    private void updateVariance() {
+        try {
+            BigDecimal counted = new BigDecimal(manualCashCountField.getText().trim().replace(",", ""));
+            overnshortValueLabel.setText(format(counted.subtract(expectedCash)));
+        } catch (NumberFormatException exception) {
+            overnshortValueLabel.setText("—");
+        }
+    }
+
+    private String format(BigDecimal value) {
+        return NumberFormat.getNumberInstance(Locale.US).format(value);
+    }
+
+    private void showDatabaseError(Throwable error) {
+        String message = error == null || error.getMessage() == null
+                ? "Unable to load or close the register."
+                : error.getMessage();
+        JOptionPane.showMessageDialog(this, message, "Database error", JOptionPane.ERROR_MESSAGE);
+    }
 
     /**
      * @param args the command line arguments

@@ -11,6 +11,14 @@ import javax.swing.JFrame;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import shop_pos.ShopDatabase;
 
 /**
  *
@@ -26,8 +34,10 @@ public class openRegisterWindow extends javax.swing.JFrame {
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
+        cashierComboBox.setModel(new DefaultComboBoxModel<>());
         moveWindow(this);
         setCurrentDateTime();
+        loadStaff();
         
     }
 
@@ -75,7 +85,6 @@ public class openRegisterWindow extends javax.swing.JFrame {
 
         terminalComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4" }));
 
-        cashierComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Bob", "Carly", "Elijah", "Philip", " " }));
         cashierComboBox.addActionListener(this::cashierComboBoxActionPerformed);
 
         label1.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
@@ -190,9 +199,54 @@ public class openRegisterWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void openRegisterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_openRegisterButtonActionPerformed
-        mainWindow mw = new mainWindow(String.valueOf(cashierComboBox.getSelectedItem()),String.valueOf(terminalComboBox.getSelectedItem()));
-        mw.setVisible(true);
-        this.dispose();
+        ShopDatabase.Staff staff = (ShopDatabase.Staff) cashierComboBox.getSelectedItem();
+        if (staff == null) {
+            JOptionPane.showMessageDialog(this, "Select an active staff member.");
+            return;
+        }
+
+        BigDecimal startingCash;
+        try {
+            String amount = startingCashField.getText().trim().replace(",", "");
+            startingCash = amount.isEmpty() ? BigDecimal.ZERO : new BigDecimal(amount);
+            if (startingCash.signum() < 0) {
+                throw new NumberFormatException("Starting cash cannot be negative.");
+            }
+        } catch (NumberFormatException exception) {
+            JOptionPane.showMessageDialog(this, "Enter a valid, non-negative starting cash amount.",
+                    "Invalid starting cash", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String terminal = String.valueOf(terminalComboBox.getSelectedItem());
+        String notes = NotesField.getText().trim();
+        openRegisterButton.setEnabled(false);
+        new SwingWorker<Integer, Void>() {
+            @Override
+            protected Integer doInBackground() throws SQLException {
+                return ShopDatabase.openRegister(staff.id(), "till-" + terminal, startingCash, notes);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    int registerSessionId = get();
+                    mainWindow window = new mainWindow(registerSessionId, staff.id(),
+                            staff.fullName(), terminal);
+                    window.setVisible(true);
+                    dispose();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    openRegisterButton.setEnabled(true);
+                    JOptionPane.showMessageDialog(openRegisterWindow.this,
+                            "Opening the register was interrupted.", "Database error",
+                            JOptionPane.ERROR_MESSAGE);
+                } catch (ExecutionException exception) {
+                    openRegisterButton.setEnabled(true);
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
     }//GEN-LAST:event_openRegisterButtonActionPerformed
 
     private void NotesFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotesFieldActionPerformed
@@ -202,6 +256,46 @@ public class openRegisterWindow extends javax.swing.JFrame {
     private void cashierComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cashierComboBoxActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cashierComboBoxActionPerformed
+
+    private void loadStaff() {
+        openRegisterButton.setEnabled(false);
+        new SwingWorker<List<ShopDatabase.Staff>, Void>() {
+            @Override
+            protected List<ShopDatabase.Staff> doInBackground() throws SQLException {
+                return ShopDatabase.findActiveStaff();
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    List<ShopDatabase.Staff> staff = get();
+                    cashierComboBox.setModel(new DefaultComboBoxModel<>(
+                            staff.toArray(ShopDatabase.Staff[]::new)));
+                    openRegisterButton.setEnabled(!staff.isEmpty());
+                    if (staff.isEmpty()) {
+                        JOptionPane.showMessageDialog(openRegisterWindow.this,
+                                "There are no active staff records in the database.",
+                                "No active staff", JOptionPane.WARNING_MESSAGE);
+                    }
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void showDatabaseError(Throwable error) {
+        String message = error == null || error.getMessage() == null
+                ? "Unable to connect to the shop database."
+                : error.getMessage();
+        JOptionPane.showMessageDialog(this,
+                "Could not load active staff or open the register.\n" + message
+                        + "\nCheck DATABASE_CONFIGURATION.md and verify shop_db is available.",
+                "Database error", JOptionPane.ERROR_MESSAGE);
+    }
 
     /**
      * @param args the command line arguments
@@ -237,7 +331,7 @@ public class openRegisterWindow extends javax.swing.JFrame {
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField NotesField;
-    private javax.swing.JComboBox<String> cashierComboBox;
+    private javax.swing.JComboBox<ShopDatabase.Staff> cashierComboBox;
     private javax.swing.JButton closeButton;
     private javax.swing.JTextField dateField;
     private javax.swing.JButton hideButton;

@@ -7,10 +7,24 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
+import javax.swing.JComboBox;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingWorker;
+import javax.swing.table.DefaultTableModel;
+import java.awt.GridLayout;
+import shop_pos.ShopDatabase;
 
 /**
  *
@@ -19,6 +33,7 @@ import javax.swing.JPanel;
 public class dashBoard extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(dashBoard.class.getName());
+    private final List<Integer> displayedStaffIds = new ArrayList<>();
 
     /**
      * Creates new form dashBoard
@@ -27,8 +42,20 @@ public class dashBoard extends javax.swing.JFrame {
         setUndecorated(true);
         setLocation(100,100);
         initComponents();
+        jButton8.addActionListener(this::saveSettingsActionPerformed);
+        jButton9.addActionListener(event -> loadBusinessSettings());
+        addUserButton.addActionListener(this::addUserActionPerformed);
+        removeUserButton.addActionListener(this::removeUserActionPerformed);
         togglePanel("store");
         moveWindow(this);
+        includeVATRadioButton.setSelected(true);
+        includeVATRadioButton.setEnabled(false);
+        includeVATRadioButton.setToolTipText("Product selling prices are treated as VAT-inclusive.");
+        tillNumberField.setText("");
+        tillNumberField.setEditable(false);
+        tillNumberField.setToolTipText("Choose the active terminal when opening a register.");
+        loadBusinessSettings();
+        loadStaff();
     }
 
     /**
@@ -282,31 +309,31 @@ public class dashBoard extends javax.swing.JFrame {
         shopnameLabel.setText("Shop name");
 
         shopNameField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        shopNameField.setText("Only supermarket");
+        shopNameField.setText("");
 
         addressLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
         addressLabel.setText("Address");
 
         addressNameField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        addressNameField.setText("plot 12, Kampala");
+        addressNameField.setText("");
 
         phoneNumberLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
         phoneNumberLabel.setText("Phone");
 
         phoneNumberField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        phoneNumberField.setText("0781189834");
+        phoneNumberField.setText("");
 
         tillNumberLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
         tillNumberLabel.setText("Till number");
 
         tillNumberField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        tillNumberField.setText("2");
+        tillNumberField.setText("");
 
         tinNumberLabel.setFont(new java.awt.Font("Inter", 0, 15)); // NOI18N
         tinNumberLabel.setText("TIN");
 
         tinNumberField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        tinNumberField.setText("10000000");
+        tinNumberField.setText("");
 
         javax.swing.GroupLayout storePanelLayout = new javax.swing.GroupLayout(storePanel);
         storePanel.setLayout(storePanelLayout);
@@ -374,7 +401,7 @@ public class dashBoard extends javax.swing.JFrame {
         VATRateLabel.setText("VAT rate (%)");
 
         VATRateField.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
-        VATRateField.setText("18");
+        VATRateField.setText("");
 
         sendInvoicesToURARadioButton.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
 
@@ -790,7 +817,7 @@ public class dashBoard extends javax.swing.JFrame {
         paperWidthLabel.setText("Paper width");
 
         footermsgField.setFont(new java.awt.Font("Inter", 1, 15)); // NOI18N
-        footermsgField.setText("Thank you for shopping with us");
+        footermsgField.setText("");
 
         footermsgLabel.setText("Footer message");
 
@@ -992,17 +1019,12 @@ public class dashBoard extends javax.swing.JFrame {
         usersPanelH.setFont(new java.awt.Font("Inter", 1, 30)); // NOI18N
         usersPanelH.setText("Users");
 
-        usersPanelDescription.setText("Each manager gets their own pin so approvals trace back to each person.");
+        usersPanelDescription.setText("Create and deactivate staff accounts; existing sales remain assigned to the original staff member.");
 
         usersTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
-            },
+            new Object [][] {},
             new String [] {
-                "Name", "Role", "Status"
+                "Name / username", "Role", "Status"
             }
         ) {
             Class[] types = new Class [] {
@@ -1011,6 +1033,11 @@ public class dashBoard extends javax.swing.JFrame {
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            @Override
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return false;
             }
         });
         scrollPanel.setViewportView(usersTable);
@@ -1197,6 +1224,218 @@ public class dashBoard extends javax.swing.JFrame {
     private void paperWidthFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_paperWidthFieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_paperWidthFieldActionPerformed
+
+    private void saveSettingsActionPerformed(java.awt.event.ActionEvent evt) {
+        String name = shopNameField.getText().trim();
+        BigDecimal vatRate;
+        try {
+            if (name.isBlank()) {
+                throw new IllegalArgumentException("Shop name is required.");
+            }
+            vatRate = new BigDecimal(VATRateField.getText().trim());
+            if (vatRate.signum() < 0 || vatRate.compareTo(BigDecimal.valueOf(100)) > 0) {
+                throw new IllegalArgumentException("VAT rate must be between 0 and 100.");
+            }
+        } catch (IllegalArgumentException exception) {
+            JOptionPane.showMessageDialog(this, exception.getMessage(),
+                    "Invalid store settings", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        ShopDatabase.BusinessSettings settings = new ShopDatabase.BusinessSettings(
+                name, addressNameField.getText().trim(), phoneNumberField.getText().trim(),
+                tinNumberField.getText().trim(), vatRate, footermsgField.getText().trim());
+        jButton8.setEnabled(false);
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                ShopDatabase.saveBusinessSettings(settings);
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                jButton8.setEnabled(true);
+                try {
+                    get();
+                    JOptionPane.showMessageDialog(dashBoard.this, "Store settings saved.",
+                            "Settings saved", JOptionPane.INFORMATION_MESSAGE);
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void loadBusinessSettings() {
+        jButton8.setEnabled(false);
+        new SwingWorker<Optional<ShopDatabase.BusinessSettings>, Void>() {
+            @Override
+            protected Optional<ShopDatabase.BusinessSettings> doInBackground() throws Exception {
+                return ShopDatabase.getBusinessSettings();
+            }
+
+            @Override
+            protected void done() {
+                jButton8.setEnabled(true);
+                try {
+                    Optional<ShopDatabase.BusinessSettings> optional = get();
+                    if (optional.isEmpty()) {
+                        shopNameField.setText("");
+                        addressNameField.setText("");
+                        phoneNumberField.setText("");
+                        tinNumberField.setText("");
+                        VATRateField.setText("");
+                        footermsgField.setText("");
+                        return;
+                    }
+                    ShopDatabase.BusinessSettings settings = optional.get();
+                    shopNameField.setText(settings.name());
+                    addressNameField.setText(settings.address() == null ? "" : settings.address());
+                    phoneNumberField.setText(settings.phone() == null ? "" : settings.phone());
+                    tinNumberField.setText(settings.tin() == null ? "" : settings.tin());
+                    VATRateField.setText(settings.vatRate().stripTrailingZeros().toPlainString());
+                    footermsgField.setText(settings.receiptFooter() == null ? "" : settings.receiptFooter());
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void loadStaff() {
+        new SwingWorker<List<ShopDatabase.Staff>, Void>() {
+            @Override
+            protected List<ShopDatabase.Staff> doInBackground() throws SQLException {
+                return ShopDatabase.findStaff();
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    List<ShopDatabase.Staff> staff = get();
+                    DefaultTableModel model = (DefaultTableModel) usersTable.getModel();
+                    model.setRowCount(0);
+                    displayedStaffIds.clear();
+                    for (ShopDatabase.Staff member : staff) {
+                        displayedStaffIds.add(member.id());
+                        model.addRow(new Object[]{
+                            member.fullName() + " (" + member.username() + ")",
+                            member.role(),
+                            member.active() ? "Active" : "Inactive"
+                        });
+                    }
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void addUserActionPerformed(java.awt.event.ActionEvent evt) {
+        JTextField fullNameField = new JTextField();
+        JTextField usernameField = new JTextField();
+        JPasswordField passwordField = new JPasswordField();
+        JComboBox<String> roleField = new JComboBox<>(new String[]{"CASHIER", "MANAGER", "ADMIN"});
+        JPanel form = new JPanel(new GridLayout(0, 1, 6, 6));
+        form.add(new javax.swing.JLabel("Full name"));
+        form.add(fullNameField);
+        form.add(new javax.swing.JLabel("Username"));
+        form.add(usernameField);
+        form.add(new javax.swing.JLabel("Temporary password (8+ characters)"));
+        form.add(passwordField);
+        form.add(new javax.swing.JLabel("Role"));
+        form.add(roleField);
+
+        int result = JOptionPane.showConfirmDialog(this, form, "Add staff account",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (result != JOptionPane.OK_OPTION) {
+            char[] abandonedPassword = passwordField.getPassword();
+            java.util.Arrays.fill(abandonedPassword, '\0');
+            return;
+        }
+        char[] password = passwordField.getPassword();
+        passwordField.setText("");
+        String fullName = fullNameField.getText().trim();
+        String username = usernameField.getText().trim();
+        String role = String.valueOf(roleField.getSelectedItem());
+        addUserButton.setEnabled(false);
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                ShopDatabase.createStaff(fullName, username, password, role);
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                addUserButton.setEnabled(true);
+                try {
+                    get();
+                    loadStaff();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void removeUserActionPerformed(java.awt.event.ActionEvent evt) {
+        int row = usersTable.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Select a staff member first.",
+                    "No staff selected", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int staffId = displayedStaffIds.get(row);
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Deactivate the selected staff account? Existing sales will be retained.",
+                "Confirm staff removal", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+        removeUserButton.setEnabled(false);
+        new SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                ShopDatabase.deactivateStaff(staffId);
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                removeUserButton.setEnabled(true);
+                try {
+                    get();
+                    loadStaff();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
+    }
+
+    private void showDatabaseError(Throwable error) {
+        String message = error == null || error.getMessage() == null
+                ? "Unable to complete the database operation."
+                : error.getMessage();
+        JOptionPane.showMessageDialog(this, message, "Database error", JOptionPane.ERROR_MESSAGE);
+    }
 
     /**
      * @param args the command line arguments
