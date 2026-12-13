@@ -128,7 +128,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
         startingCashLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         startingCashLabel.setText("Starting Cash");
 
-        startingCashValueLabel.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        startingCashValueLabel.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
         startingCashValueLabel.setText("0");
 
         javax.swing.GroupLayout startingCashPanelLayout = new javax.swing.GroupLayout(startingCashPanel);
@@ -138,7 +138,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             .addGroup(startingCashPanelLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(startingCashPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(startingCashValueLabel)
+                    .addComponent(startingCashValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(startingCashLabel))
                 .addContainerGap(144, Short.MAX_VALUE))
         );
@@ -148,14 +148,14 @@ public class closeRegisterWindow extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(startingCashLabel)
                 .addGap(18, 18, 18)
-                .addComponent(startingCashValueLabel)
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addComponent(startingCashValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         cardSalesLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         cardSalesLabel.setText("Card / mobile sales");
 
-        cardSalesValueLabel.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        cardSalesValueLabel.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
         cardSalesValueLabel.setText("0");
 
         javax.swing.GroupLayout cardnMobileSalesPanelLayout = new javax.swing.GroupLayout(cardnMobileSalesPanel);
@@ -165,8 +165,8 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             .addGroup(cardnMobileSalesPanelLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addGroup(cardnMobileSalesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(cardSalesLabel)
-                    .addComponent(cardSalesValueLabel))
+                    .addComponent(cardSalesValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cardSalesLabel))
                 .addContainerGap(96, Short.MAX_VALUE))
         );
         cardnMobileSalesPanelLayout.setVerticalGroup(
@@ -174,15 +174,15 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             .addGroup(cardnMobileSalesPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(cardSalesLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cardSalesValueLabel)
-                .addContainerGap(37, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(cardSalesValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         cashSalesLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         cashSalesLabel.setText("Cash sales");
 
-        cashSalesValueLabel.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        cashSalesValueLabel.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
         cashSalesValueLabel.setText("0");
 
         javax.swing.GroupLayout cashSalesPanelLayout = new javax.swing.GroupLayout(cashSalesPanel);
@@ -192,8 +192,8 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             .addGroup(cashSalesPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addGroup(cashSalesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(cashSalesLabel)
-                    .addComponent(cashSalesValueLabel))
+                    .addComponent(cashSalesValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cashSalesLabel))
                 .addContainerGap(171, Short.MAX_VALUE))
         );
         cashSalesPanelLayout.setVerticalGroup(
@@ -202,14 +202,14 @@ public class closeRegisterWindow extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(cashSalesLabel)
                 .addGap(18, 18, 18)
-                .addComponent(cashSalesValueLabel)
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addComponent(cashSalesValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         cashPayoutsLabel.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         cashPayoutsLabel.setText("Cash payouts / drops");
 
-        cashPayoutsValueLabel.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        cashPayoutsValueLabel.setFont(new java.awt.Font("Inter", 1, 24)); // NOI18N
         cashPayoutsValueLabel.setText("0");
 
         javax.swing.GroupLayout cashPayoutsPanelLayout = new javax.swing.GroupLayout(cashPayoutsPanel);
@@ -219,7 +219,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
             .addGroup(cashPayoutsPanelLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(cashPayoutsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(cashPayoutsValueLabel)
+                    .addComponent(cashPayoutsValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cashPayoutsLabel))
                 .addContainerGap(78, Short.MAX_VALUE))
         );
@@ -229,8 +229,8 @@ public class closeRegisterWindow extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(cashPayoutsLabel)
                 .addGap(18, 18, 18)
-                .addComponent(cashPayoutsValueLabel)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addComponent(cashPayoutsValueLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
         label1.setFont(new java.awt.Font("Inter", 1, 15)); // NOI18N
