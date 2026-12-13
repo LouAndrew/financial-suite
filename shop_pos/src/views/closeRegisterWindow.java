@@ -28,6 +28,7 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     private final int registerSessionId;
     private final Runnable onCancel;
     private final Runnable onClosed;
+    private final boolean requireClosure;
     private BigDecimal expectedCash = BigDecimal.ZERO;
     private ShopDatabase.RegisterSummary registerSummary;
 
@@ -35,9 +36,15 @@ public class closeRegisterWindow extends javax.swing.JFrame {
      * Creates new form closeRegisterWindow
      */
     public closeRegisterWindow(int registerSessionId, Runnable onCancel, Runnable onClosed) {
+        this(registerSessionId, onCancel, onClosed, false);
+    }
+
+    public closeRegisterWindow(int registerSessionId, Runnable onCancel, Runnable onClosed,
+            boolean requireClosure) {
         this.registerSessionId = registerSessionId;
         this.onCancel = onCancel;
         this.onClosed = onClosed;
+        this.requireClosure = requireClosure;
         this.setUndecorated(true);
         setLocation(400,50);
         initComponents();
@@ -388,9 +395,11 @@ public class closeRegisterWindow extends javax.swing.JFrame {
                 try {
                     ShopDatabase.CloseRegisterResult result = get();
                     if (result.closed()) {
-                        onClosed.run();
-                        new openRegisterWindow().setVisible(true);
                         dispose();
+                        onClosed.run();
+                        if (!requireClosure) {
+                            new openRegisterWindow().setVisible(true);
+                        }
                     } else {
                         showSummary(result.summary());
                         closeRegisterButton.setEnabled(true);
@@ -419,6 +428,12 @@ public class closeRegisterWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_closeButtonActionPerformed
 
     private void cancelClosing() {
+        if (requireClosure) {
+            JOptionPane.showMessageDialog(this,
+                    "Close this open register session before continuing.",
+                    "Register must be closed", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         onCancel.run();
         dispose();
     }

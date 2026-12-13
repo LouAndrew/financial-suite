@@ -188,6 +188,19 @@ public final class ShopDatabase {
         }
     }
 
+    public static List<Integer> findOpenRegisterSessionIds() throws SQLException {
+        String sql = "SELECT id FROM register_session WHERE closed_at IS NULL ORDER BY opened_at";
+        List<Integer> sessionIds = new ArrayList<>();
+        try (Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet result = statement.executeQuery()) {
+            while (result.next()) {
+                sessionIds.add(result.getInt("id"));
+            }
+        }
+        return sessionIds;
+    }
+
     public static List<Product> searchProducts(String query) throws SQLException {
         String term = query.trim();
         if (term.isEmpty()) {
