@@ -568,13 +568,15 @@
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
                       <Component id="shopNameLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="24" pref="48" max="32767" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="24" attributes="0"/>
                       <Component id="tillNumLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="24" pref="48" max="32767" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="24" attributes="0"/>
                       <Component id="tellerNameLabel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                      <Component id="barcodeField" min="-2" pref="220" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -586,6 +588,7 @@
                           <Component id="shopNameLabel" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="tillNumLabel" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="tellerNameLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="barcodeField" alignment="3" pref="34" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace pref="11" max="32767" attributes="0"/>
                   </Group>
@@ -615,6 +618,11 @@
                   <Font name="Inter" size="15" style="0"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Teller:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="barcodeField">
+              <Properties>
+                <Property name="toolTipText" type="java.lang.String" value="Scan a product barcode or type a barcode/SKU and press Enter"/>
               </Properties>
             </Component>
           </SubComponents>

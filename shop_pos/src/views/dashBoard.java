@@ -24,6 +24,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableModel;
 import java.awt.GridLayout;
+import shop_pos.ReceiptPrinter;
 import shop_pos.ShopDatabase;
 
 /**
@@ -46,6 +47,9 @@ public class dashBoard extends javax.swing.JFrame {
         jButton9.addActionListener(event -> loadBusinessSettings());
         addUserButton.addActionListener(this::addUserActionPerformed);
         removeUserButton.addActionListener(this::removeUserActionPerformed);
+        printAutomaticRbutton.setSelected(ReceiptPrinter.isAutomaticPrintEnabled());
+        printAutomaticRbutton.addActionListener(event ->
+                ReceiptPrinter.setAutomaticPrintEnabled(printAutomaticRbutton.isSelected()));
         togglePanel("store");
         moveWindow(this);
         includeVATRadioButton.setSelected(true);

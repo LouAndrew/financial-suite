@@ -6,6 +6,8 @@ package views;
 
 import java.awt.Color;
 import java.io.IOException;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.NumberFormat;
@@ -16,7 +18,9 @@ import java.util.concurrent.ExecutionException;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import shop_pos.BarcodeScanner;
 import shop_pos.RoundedBorder;
+import shop_pos.ReceiptPrinter;
 import shop_pos.ShopDatabase;
 
 /**
@@ -33,6 +37,8 @@ public class mainWindow extends javax.swing.JFrame {
     private ShopDatabase.Customer selectedCustomer;
     private boolean checkoutInProgress;
     private boolean paymentWindowOpen;
+    private BarcodeScanner barcodeScanner;
+    private ShopDatabase.BusinessSettings businessSettings;
     
     /**
      * Creates new form mainWindow
@@ -43,6 +49,21 @@ public class mainWindow extends javax.swing.JFrame {
         setUndecorated(true);
         initComponents();
         setExtendedState(JFrame.MAXIMIZED_BOTH);
+        barcodeField.setToolTipText("Scan a product barcode or type a barcode/SKU and press Enter");
+        barcodeField.putClientProperty("JTextField.placeholderText", "Scan barcode or enter SKU");
+        barcodeField.addActionListener(event -> searchAndAddBarcode(barcodeField.getText()));
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent event) {
+                barcodeField.requestFocusInWindow();
+            }
+
+            @Override
+            public void windowClosed(WindowEvent event) {
+                closeBarcodeScanner();
+            }
+        });
+        connectBarcodeScanner();
         this.setTellerNameLabel(tellerName);
         this.setTillNo(TillNo);
         onlineStatusPanel.setOpaque(false);
@@ -113,6 +134,7 @@ public class mainWindow extends javax.swing.JFrame {
         shopNameLabel = new javax.swing.JLabel();
         tillNumLabel = new javax.swing.JLabel();
         tellerNameLabel = new javax.swing.JLabel();
+        barcodeField = new javax.swing.JTextField();
         helpButton = new javax.swing.JButton();
         priceCheckButton = new javax.swing.JButton();
         recallSaleButton = new javax.swing.JButton();
@@ -367,11 +389,14 @@ public class mainWindow extends javax.swing.JFrame {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addComponent(shopNameLabel)
-                .addGap(24, 48, Short.MAX_VALUE)
+                .addGap(16, 24, Short.MAX_VALUE)
                 .addComponent(tillNumLabel)
-                .addGap(24, 48, Short.MAX_VALUE)
+                .addGap(16, 24, Short.MAX_VALUE)
                 .addComponent(tellerNameLabel)
-                .addGap(24, 24, 24))
+                .addGap(16, 16, 16)
+                .addComponent(barcodeField, javax.swing.GroupLayout.PREFERRED_SIZE, 220,
+                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -380,7 +405,9 @@ public class mainWindow extends javax.swing.JFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(shopNameLabel)
                     .addComponent(tillNumLabel)
-                    .addComponent(tellerNameLabel))
+                    .addComponent(tellerNameLabel)
+                    .addComponent(barcodeField, javax.swing.GroupLayout.PREFERRED_SIZE, 34,
+                            javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(11, Short.MAX_VALUE))
         );
 
@@ -924,6 +951,20 @@ public class mainWindow extends javax.swing.JFrame {
         return total.setScale(2, RoundingMode.HALF_UP);
     }
 
+    private BigDecimal calculateVat(List<ShopDatabase.SaleLine> lines) {
+        BigDecimal vat = BigDecimal.ZERO;
+        for (ShopDatabase.SaleLine line : lines) {
+            BigDecimal lineTotal = line.product().sellingPrice().multiply(line.quantity())
+                    .setScale(2, RoundingMode.HALF_UP);
+            BigDecimal rateBase = BigDecimal.valueOf(100).add(line.product().vatRate());
+            if (rateBase.signum() != 0) {
+                vat = vat.add(lineTotal.multiply(line.product().vatRate())
+                        .divide(rateBase, 2, RoundingMode.HALF_UP));
+            }
+        }
+        return vat.setScale(2, RoundingMode.HALF_UP);
+    }
+
     private String formatAmount(BigDecimal amount) {
         return NumberFormat.getNumberInstance(Locale.US).format(amount.setScale(2, RoundingMode.HALF_UP));
     }
@@ -947,6 +988,8 @@ public class mainWindow extends javax.swing.JFrame {
             return;
         }
         List<ShopDatabase.SaleLine> lines = List.copyOf(cartLines);
+        BigDecimal saleTotal = getSaleTotal();
+        BigDecimal saleVat = calculateVat(lines);
         Integer customerId = selectedCustomer == null ? null : selectedCustomer.id();
         checkoutInProgress = true;
         setCheckoutEnabled(false);
@@ -962,6 +1005,15 @@ public class mainWindow extends javax.swing.JFrame {
                 setCheckoutEnabled(true);
                 try {
                     ShopDatabase.SaleReceipt receipt = get();
+                    ShopDatabase.BusinessSettings settings = businessSettings;
+                    if (ReceiptPrinter.isAutomaticPrintEnabled()
+                            || JOptionPane.showConfirmDialog(mainWindow.this,
+                                    "Print receipt " + receipt.receiptNo() + " now?",
+                                    "Print receipt", JOptionPane.YES_NO_OPTION)
+                                    == JOptionPane.YES_OPTION) {
+                        ReceiptPrinter.print(mainWindow.this, receipt, settings, lines,
+                                List.copyOf(payments), saleTotal, saleVat);
+                    }
                     cartLines.clear();
                     selectedCustomer = null;
                     customerLabel.setText("Customer");
@@ -1005,6 +1057,7 @@ public class mainWindow extends javax.swing.JFrame {
     }
 
     private void setTransactionControlsEnabled(boolean enabled) {
+        barcodeField.setEnabled(enabled);
         cashPaymentButton.setEnabled(enabled);
         cardPaymentButton.setEnabled(enabled);
         mobileMoneyPaymentButton.setEnabled(enabled);
@@ -1118,6 +1171,7 @@ public class mainWindow extends javax.swing.JFrame {
             protected void done() {
                 try {
                     java.util.Optional<ShopDatabase.BusinessSettings> settings = get();
+                    businessSettings = settings.orElse(null);
                     shopNameLabel.setText(settings.map(ShopDatabase.BusinessSettings::name)
                             .filter(name -> !name.isBlank()).orElse("Store settings not configured"));
                 } catch (InterruptedException exception) {
@@ -1135,6 +1189,67 @@ public class mainWindow extends javax.swing.JFrame {
                 ? "Unable to load data from shop_db."
                 : error.getMessage();
         JOptionPane.showMessageDialog(this, message, "Database error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private void connectBarcodeScanner() {
+        try {
+            barcodeScanner = BarcodeScanner.connect(barcode ->
+                    javax.swing.SwingUtilities.invokeLater(() -> searchAndAddBarcode(barcode)));
+        } catch (jpos.JposException exception) {
+            JOptionPane.showMessageDialog(this,
+                    "The configured JavaPOS scanner could not be opened.\n"
+                            + exception.getMessage()
+                            + "\nYou can still scan using a keyboard-wedge scanner.",
+                    "Scanner unavailable", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private void closeBarcodeScanner() {
+        if (barcodeScanner == null) {
+            return;
+        }
+        try {
+            barcodeScanner.close();
+        } catch (jpos.JposException exception) {
+            System.err.println("Could not close the barcode scanner: " + exception.getMessage());
+        } finally {
+            barcodeScanner = null;
+        }
+    }
+
+    private void searchAndAddBarcode(String code) {
+        String scannedCode = code.trim();
+        barcodeField.setText("");
+        barcodeField.requestFocusInWindow();
+        if (scannedCode.isEmpty() || checkoutInProgress || paymentWindowOpen) {
+            return;
+        }
+        new javax.swing.SwingWorker<java.util.Optional<ShopDatabase.Product>, Void>() {
+            @Override
+            protected java.util.Optional<ShopDatabase.Product> doInBackground() throws Exception {
+                return ShopDatabase.findProductByCode(scannedCode);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    java.util.Optional<ShopDatabase.Product> product = get();
+                    if (product.isEmpty()) {
+                        JOptionPane.showMessageDialog(mainWindow.this,
+                                "No active product matches barcode/SKU " + scannedCode + ".",
+                                "Product not found", JOptionPane.INFORMATION_MESSAGE);
+                    } else {
+                        addProductToCart(product.get());
+                    }
+                    barcodeField.requestFocusInWindow();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    showDatabaseError(exception);
+                } catch (ExecutionException exception) {
+                    showDatabaseError(exception.getCause());
+                }
+            }
+        }.execute();
     }
 
     private record HeldSale(List<ShopDatabase.SaleLine> lines, ShopDatabase.Customer customer) {
@@ -1229,6 +1344,7 @@ public class mainWindow extends javax.swing.JFrame {
     private javax.swing.JButton splitPaymentButton;
     private javax.swing.JLabel subTotalTitle;
     private javax.swing.JLabel subtotalLabel;
+    private javax.swing.JTextField barcodeField;
     private javax.swing.JLabel tellerNameLabel;
     private javax.swing.JLabel tillNumLabel;
     private javax.swing.JLabel vatLabel;

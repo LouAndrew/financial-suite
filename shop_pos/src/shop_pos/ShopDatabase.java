@@ -232,6 +232,29 @@ public final class ShopDatabase {
         }
     }
 
+    public static Optional<Product> findProductByCode(String code) throws SQLException {
+        String normalizedCode = code.trim();
+        if (normalizedCode.isEmpty()) {
+            return Optional.empty();
+        }
+        String sql = """
+            SELECT id, barcode, sku, name, unit, selling_price, vat_rate, track_stock, stock_qty
+            FROM product
+            WHERE is_active AND (barcode = ? OR sku = ?)
+            ORDER BY CASE WHEN barcode = ? THEN 0 ELSE 1 END
+            LIMIT 1
+            """;
+        try (Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, normalizedCode);
+            statement.setString(2, normalizedCode);
+            statement.setString(3, normalizedCode);
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next() ? Optional.of(readProduct(result)) : Optional.empty();
+            }
+        }
+    }
+
     private static Product readProduct(ResultSet result) throws SQLException {
         return new Product(result.getInt("id"), result.getString("barcode"),
                 result.getString("sku"), result.getString("name"), result.getString("unit"),
