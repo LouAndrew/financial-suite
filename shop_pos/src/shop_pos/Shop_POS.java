@@ -16,6 +16,7 @@ import javax.swing.JWindow;
 import javax.swing.SwingConstants;
 import javax.swing.SwingWorker;
 import views.CloseRegisterWindow;
+import views.LoadingScreen;
 import views.OpenRegisterWindow;
 
 /**
@@ -42,14 +43,8 @@ public class Shop_POS {
     }
 
     private static void checkOpenRegistersAndLaunch() {
-        JWindow splash = new JWindow();
-        JLabel statusLabel = new JLabel("Checking for open register sessions...",
-                SwingConstants.CENTER);
-        statusLabel.setBorder(BorderFactory.createEmptyBorder(24, 36, 24, 36));
-        splash.add(statusLabel, BorderLayout.CENTER);
-        splash.pack();
-        splash.setLocationRelativeTo(null);
-        splash.setVisible(true);
+        
+        LoadingScreen splash = new LoadingScreen();
 
         new SwingWorker<List<Integer>, Void>() {
             @Override
