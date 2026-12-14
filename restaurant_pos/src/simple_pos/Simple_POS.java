@@ -17,10 +17,10 @@ import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingWorker;
 import javax.swing.JWindow;
-import views.closeRegisterWindow;
-import views.openRegisterWindow;
-import views.uploadsWindow;
-import views.businessRegistrationWindow;
+import views.CloseRegisterWindow;
+import views.OpenRegisterWindow;
+import views.UploadsWindow;
+import views.BusinessRegistrationWindow;
 /**
  *
  * @author Louis
@@ -98,24 +98,24 @@ public class Simple_POS {
         }
 
         int sessionId = startupState.openSessionIds.get(index);
-        closeRegisterWindow closeWindow = new closeRegisterWindow(sessionId, null,
+        CloseRegisterWindow closeWindow = new CloseRegisterWindow(sessionId, null,
                 () -> closeOpenSessions(startupState, index + 1), true);
         closeWindow.setVisible(true);
     }
 
     private static void showNextStartupWindow(BusinessSettingsDAO.Settings settings) {
         if (settings == null || settings.getName() == null || settings.getName().isBlank()) {
-            new businessRegistrationWindow().setVisible(true);
+            new BusinessRegistrationWindow().setVisible(true);
             return;
         }
 
         String logoPath = settings.getLogoPath();
         if (logoPath == null || logoPath.isBlank() || !new File(logoPath).isFile()) {
-            new uploadsWindow().setVisible(true);
+            new UploadsWindow().setVisible(true);
             return;
         }
 
-        new openRegisterWindow().setVisible(true);
+        new OpenRegisterWindow().setVisible(true);
     }
 
     private static final class StartupState {

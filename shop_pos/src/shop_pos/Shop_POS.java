@@ -15,8 +15,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JWindow;
 import javax.swing.SwingConstants;
 import javax.swing.SwingWorker;
-import views.closeRegisterWindow;
-import views.openRegisterWindow;
+import views.CloseRegisterWindow;
+import views.OpenRegisterWindow;
 
 /**
  *
@@ -63,7 +63,7 @@ public class Shop_POS {
                 try {
                     List<Integer> openSessionIds = get();
                     if (openSessionIds.isEmpty()) {
-                        new openRegisterWindow().setVisible(true);
+                        new OpenRegisterWindow().setVisible(true);
                     } else {
                         closeOpenSessions(openSessionIds, 0);
                     }
@@ -80,12 +80,12 @@ public class Shop_POS {
 
     private static void closeOpenSessions(List<Integer> sessionIds, int index) {
         if (index >= sessionIds.size()) {
-            new openRegisterWindow().setVisible(true);
+            new OpenRegisterWindow().setVisible(true);
             return;
         }
 
         int sessionId = sessionIds.get(index);
-        closeRegisterWindow closeWindow = new closeRegisterWindow(sessionId, null,
+        CloseRegisterWindow closeWindow = new CloseRegisterWindow(sessionId, null,
                 () -> closeOpenSessions(sessionIds, index + 1), true);
         closeWindow.setVisible(true);
     }

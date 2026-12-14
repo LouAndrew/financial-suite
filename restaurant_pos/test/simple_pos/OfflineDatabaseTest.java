@@ -51,7 +51,7 @@ public final class OfflineDatabaseTest {
             AdminDAO admin = new AdminDAO();
             admin.addCategory("Meals");
             admin.addMenuItem("Test meal", "Meals", new BigDecimal("12.50"), "meal.jpg");
-            List<menuItem> menu = new menuItemDAO().findAvailable();
+            List<MenuItem> menu = new MenuItemDAO().findAvailable();
             require(menu.size() == 1, "SQLite menu item query did not find the inserted item.");
             require("Test meal".equals(menu.get(0).getName()), "Menu item name did not round-trip.");
 
