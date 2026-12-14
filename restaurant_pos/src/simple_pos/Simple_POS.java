@@ -21,6 +21,7 @@ import views.CloseRegisterWindow;
 import views.OpenRegisterWindow;
 import views.UploadsWindow;
 import views.BusinessRegistrationWindow;
+import views.LoadingScreen;
 /**
  *
  * @author Louis
@@ -45,14 +46,8 @@ public class Simple_POS {
     }
 
     private static void checkSetupAndLaunch() {
-        JWindow splash = new JWindow();
-        JLabel statusLabel = new JLabel("Checking business setup and open registers...",
-                SwingConstants.CENTER);
-        statusLabel.setBorder(BorderFactory.createEmptyBorder(24, 36, 24, 36));
-        splash.add(statusLabel, BorderLayout.CENTER);
-        splash.pack();
-        splash.setLocationRelativeTo(null);
-        splash.setVisible(true);
+        
+        LoadingScreen splash = new LoadingScreen();
 
         new SwingWorker<StartupState, Void>() {
             @Override

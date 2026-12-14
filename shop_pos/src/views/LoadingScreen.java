@@ -9,14 +9,14 @@ import javax.swing.Timer;
  *
  * @author louis
  */
-public class SplashScreen extends javax.swing.JFrame {
+public class LoadingScreen extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SplashScreen.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoadingScreen.class.getName());
 
     /**
      * Creates new form loadingScreen
      */
-    public SplashScreen() {
+    public LoadingScreen() {
         setUndecorated(true);
         setLocation(300,100);
         initComponents();
