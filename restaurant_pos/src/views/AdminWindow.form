@@ -698,22 +698,27 @@
                               <Component id="searchItemsField" max="32767" attributes="0"/>
                               <Component id="jScrollPane1" pref="818" max="32767" attributes="0"/>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                      <Component id="categoryComboBox" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="newItemNameField" alignment="0" pref="599" max="32767" attributes="0"/>
+                                  <Group type="102" attributes="0">
+                                      <Component id="newItemNameField" pref="599" max="32767" attributes="0"/>
+                                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                                      <Component id="priceField" max="32767" attributes="0"/>
                                   </Group>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" attributes="0">
-                                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                                          <Component id="priceField" max="32767" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" attributes="0">
-                                          <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
-                                          <Component id="clearItemButton" max="32767" attributes="0"/>
-                                      </Group>
+                                  <Group type="102" attributes="0">
+                                      <Component id="menuItemImageButton" min="-2" pref="64" max="-2" attributes="0"/>
+                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                      <Component id="menuItemImageLabel" pref="742" max="32767" attributes="0"/>
                                   </Group>
-                              </Group>
-                              <Component id="addItemButton" max="32767" attributes="0"/>
+                                  <Group type="102" attributes="0">
+                                      <Component id="categoryComboBox" pref="599" max="32767" attributes="0"/>
+                                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                                      <Component id="clearItemButton" min="-2" pref="201" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="102" attributes="0">
+                                      <Component id="addItemButton" max="32767" attributes="0"/>
+                                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                                      <Component id="removeMenuItemButton" max="32767" attributes="0"/>
+                                  </Group>
+                                  </Group>
                           </Group>
                           <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                       </Group>
@@ -731,13 +736,21 @@
                               <Component id="priceField" pref="67" max="32767" attributes="0"/>
                               <Component id="newItemNameField" max="32767" attributes="0"/>
                           </Group>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="categoryComboBox" pref="40" max="32767" attributes="0"/>
-                              <Component id="clearItemButton" max="32767" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="menuItemImageButton" pref="52" max="-2" attributes="0"/>
+                              <Component id="menuItemImageLabel" pref="52" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="addItemButton" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="categoryComboBox" alignment="3" pref="40" max="-2" attributes="0"/>
+                              <Component id="clearItemButton" alignment="3" pref="40" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="addItemButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="removeMenuItemButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
@@ -837,6 +850,16 @@
                     <Property name="text" type="java.lang.String" value="Price"/>
                   </Properties>
                 </Component>
+                <Component class="javax.swing.JButton" name="menuItemImageButton">
+                  <Properties>
+                    <Property name="toolTipText" type="java.lang.String" value="Select menu item image"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="menuItemImageLabel">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="No image selected"/>
+                  </Properties>
+                </Component>
                 <Component class="javax.swing.JButton" name="clearItemButton">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -853,6 +876,11 @@
                     <Property name="text" type="java.lang.String" value="Add"/>
                   </Properties>
                 </Component>
+                <Component class="javax.swing.JButton" name="removeMenuItemButton">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Remove item"/>
+                  </Properties>
+                </Component>
               </SubComponents>
             </Container>
             <Container class="javax.swing.JPanel" name="categoriesPanel">
@@ -867,9 +895,11 @@
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="jScrollPane2" alignment="1" min="-2" pref="820" max="-2" attributes="0"/>
                                   <Group type="102" attributes="0">
-                                      <Component id="newCategoryField" min="-2" pref="670" max="-2" attributes="0"/>
-                                      <EmptySpace max="32767" attributes="0"/>
-                                      <Component id="addCategoryButton" min="-2" pref="120" max="-2" attributes="0"/>
+                                      <Component id="newCategoryField" min="-2" pref="520" max="32767" attributes="0"/>
+                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                      <Component id="addCategoryButton" min="-2" pref="130" max="-2" attributes="0"/>
+                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                      <Component id="deleteCategoryButton" min="-2" pref="130" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -888,6 +918,7 @@
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="newCategoryField" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
                               <Component id="addCategoryButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
+                              <Component id="deleteCategoryButton" alignment="3" min="-2" pref="50" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
                       </Group>
@@ -952,6 +983,11 @@
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="addCategoryButtonActionPerformed"/>
                   </Events>
+                </Component>
+                <Component class="javax.swing.JButton" name="deleteCategoryButton">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Delete"/>
+                  </Properties>
                 </Component>
                 <Component class="javax.swing.JLabel" name="headingLabel2">
                   <Properties>
@@ -1219,7 +1255,10 @@
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jScrollPane5" pref="845" max="32767" attributes="0"/>
+                          <Group type="103" groupAlignment="1" attributes="0">
+                              <Component id="jScrollPane5" pref="845" max="32767" attributes="0"/>
+                              <Component id="toggleStaffButton" min="-2" pref="190" max="-2" attributes="0"/>
+                          </Group>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
@@ -1230,7 +1269,9 @@
                           <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                           <Component id="headingLabel5" min="-2" pref="31" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="jScrollPane5" pref="513" max="32767" attributes="0"/>
+                          <Component id="jScrollPane5" pref="463" max="32767" attributes="0"/>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                          <Component id="toggleStaffButton" min="-2" pref="40" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
@@ -1287,6 +1328,11 @@
                     </Component>
                   </SubComponents>
                 </Container>
+                <Component class="javax.swing.JButton" name="toggleStaffButton">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Deactivate staff"/>
+                  </Properties>
+                </Component>
               </SubComponents>
             </Container>
             <Container class="javax.swing.JPanel" name="EFRISQueuePanel">

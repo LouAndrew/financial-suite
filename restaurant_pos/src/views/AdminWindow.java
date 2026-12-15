@@ -846,8 +846,11 @@ public class AdminWindow extends javax.swing.JFrame {
         categoryComboBox = new javax.swing.JComboBox<>();
         newItemNameField = new javax.swing.JTextField();
         priceField = new javax.swing.JTextField();
+        menuItemImageButton = new javax.swing.JButton();
+        menuItemImageLabel = new javax.swing.JLabel();
         clearItemButton = new javax.swing.JButton();
         addItemButton = new javax.swing.JButton();
+        removeMenuItemButton = new javax.swing.JButton();
         categoriesPanel = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         categoryTable = new javax.swing.JTable();
@@ -1258,11 +1261,21 @@ public class AdminWindow extends javax.swing.JFrame {
         priceField.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
         priceField.setText("Price");
 
+        menuItemImageButton.setIcon(new javax.swing.ImageIcon(
+                getClass().getResource("/pic/up_loadFile.png"))); // NOI18N
+        menuItemImageButton.setToolTipText("Select menu item image");
+
+        menuItemImageLabel.setFont(new java.awt.Font("Inter", 0, 13)); // NOI18N
+        menuItemImageLabel.setText("No image selected");
+
         clearItemButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
         clearItemButton.setText("Clear item");
 
         addItemButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
         addItemButton.setText("Add");
+
+        removeMenuItemButton.setFont(new java.awt.Font("Inter", 1, 14)); // NOI18N
+        removeMenuItemButton.setText("Remove item");
 
         javax.swing.GroupLayout menuItemsPanelLayout = new javax.swing.GroupLayout(menuItemsPanel);
         menuItemsPanel.setLayout(menuItemsPanelLayout);
@@ -1274,17 +1287,26 @@ public class AdminWindow extends javax.swing.JFrame {
                     .addComponent(searchItemsField)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 818, Short.MAX_VALUE)
                     .addGroup(menuItemsPanelLayout.createSequentialGroup()
-                        .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(categoryComboBox, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(newItemNameField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 599, Short.MAX_VALUE))
-                        .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(menuItemsPanelLayout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(priceField))
-                            .addGroup(menuItemsPanelLayout.createSequentialGroup()
-                                .addGap(27, 27, 27)
-                                .addComponent(clearItemButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                    .addComponent(addItemButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(newItemNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 599, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(priceField))
+                    .addGroup(menuItemsPanelLayout.createSequentialGroup()
+                        .addComponent(menuItemImageButton, javax.swing.GroupLayout.PREFERRED_SIZE, 64,
+                                javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(menuItemImageLabel, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(menuItemsPanelLayout.createSequentialGroup()
+                        .addComponent(categoryComboBox, 0, 599, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(clearItemButton, javax.swing.GroupLayout.PREFERRED_SIZE, 201,
+                                javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuItemsPanelLayout.createSequentialGroup()
+                        .addComponent(addItemButton, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(12, 12, 12)
+                        .addComponent(removeMenuItemButton, javax.swing.GroupLayout.DEFAULT_SIZE,
+                                javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addGap(19, 19, 19))
         );
         menuItemsPanelLayout.setVerticalGroup(
@@ -1298,12 +1320,22 @@ public class AdminWindow extends javax.swing.JFrame {
                 .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(priceField, javax.swing.GroupLayout.DEFAULT_SIZE, 67, Short.MAX_VALUE)
                     .addComponent(newItemNameField))
-                .addGap(18, 18, 18)
-                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(categoryComboBox, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
-                    .addComponent(clearItemButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(addItemButton)
+                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(menuItemImageButton, javax.swing.GroupLayout.PREFERRED_SIZE, 52,
+                            javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(menuItemImageLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 52,
+                            javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(categoryComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 40,
+                            javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(clearItemButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40,
+                            javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(menuItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(addItemButton)
+                    .addComponent(removeMenuItemButton))
                 .addContainerGap())
         );
 
@@ -1332,6 +1364,9 @@ public class AdminWindow extends javax.swing.JFrame {
         addCategoryButton.setFont(new java.awt.Font("Inter", 1, 18)); // NOI18N
         addCategoryButton.setText("Add");
         addCategoryButton.addActionListener(this::addCategoryButtonActionPerformed);
+        deleteCategoryButton = new javax.swing.JButton();
+        deleteCategoryButton.setFont(new java.awt.Font("Inter", 1, 16)); // NOI18N
+        deleteCategoryButton.setText("Delete");
 
         headingLabel2.setFont(new java.awt.Font("Inter", 1, 17)); // NOI18N
         headingLabel2.setText("Categories");
@@ -1347,9 +1382,11 @@ public class AdminWindow extends javax.swing.JFrame {
                     .addGroup(categoriesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(categoriesPanelLayout.createSequentialGroup()
-                            .addComponent(newCategoryField, javax.swing.GroupLayout.PREFERRED_SIZE, 670, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(newCategoryField, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(deleteCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(21, Short.MAX_VALUE))
         );
         categoriesPanelLayout.setVerticalGroup(
@@ -1362,7 +1399,8 @@ public class AdminWindow extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(categoriesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(newCategoryField, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(addCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(deleteCategoryButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(25, 25, 25))
         );
 
@@ -1501,6 +1539,9 @@ public class AdminWindow extends javax.swing.JFrame {
             }
         });
         jScrollPane5.setViewportView(staffTable);
+        toggleStaffButton = new javax.swing.JButton();
+        toggleStaffButton.setFont(new java.awt.Font("Inter", 1, 15)); // NOI18N
+        toggleStaffButton.setText("Deactivate staff");
 
         javax.swing.GroupLayout staffPanelLayout = new javax.swing.GroupLayout(staffPanel);
         staffPanel.setLayout(staffPanelLayout);
@@ -1512,7 +1553,12 @@ public class AdminWindow extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(staffPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 845, Short.MAX_VALUE)
+                .addGroup(staffPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 845, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffPanelLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(toggleStaffButton, javax.swing.GroupLayout.PREFERRED_SIZE, 190,
+                                javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         staffPanelLayout.setVerticalGroup(
@@ -1521,7 +1567,10 @@ public class AdminWindow extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addComponent(headingLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 513, Short.MAX_VALUE)
+                .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 463, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(toggleStaffButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40,
+                        javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -2093,6 +2142,7 @@ public class AdminWindow extends javax.swing.JFrame {
     private javax.swing.JButton closeButton;
     private javax.swing.JButton closeRegisterButton;
     private javax.swing.JButton dashBoardButton;
+    private javax.swing.JButton deleteCategoryButton;
     private javax.swing.JPanel dashPanel;
     private javax.swing.JPanel dashPanelGraph;
     private javax.swing.JLabel efrisLabel;
@@ -2123,6 +2173,8 @@ public class AdminWindow extends javax.swing.JFrame {
     private javax.swing.JButton menuItemsButton;
     private javax.swing.JPanel menuItemsPanel;
     private javax.swing.JTable menuItemsTable;
+    private javax.swing.JButton menuItemImageButton;
+    private javax.swing.JLabel menuItemImageLabel;
     private javax.swing.JTextField newCategoryField;
     private javax.swing.JTextField newItemNameField;
     private javax.swing.JButton openFIleSystemButton;
@@ -2136,6 +2188,7 @@ public class AdminWindow extends javax.swing.JFrame {
     private javax.swing.JLabel ordersWaitingLabel;
     private javax.swing.JLabel ordersrLabel;
     private javax.swing.JLabel ordersrValue;
+    private javax.swing.JButton removeMenuItemButton;
     private javax.swing.JPanel panel;
     private javax.swing.JPanel panel1;
     private javax.swing.JTextField priceField;
@@ -2160,6 +2213,7 @@ public class AdminWindow extends javax.swing.JFrame {
     private javax.swing.JButton staffButton;
     private javax.swing.JPanel staffPanel;
     private javax.swing.JTable staffTable;
+    private javax.swing.JButton toggleStaffButton;
     private javax.swing.JTextField tinField;
     private javax.swing.JLabel tinLabel;
     private javax.swing.JLabel title;
