@@ -45,6 +45,7 @@ public class Shop_POS {
     private static void checkOpenRegistersAndLaunch() {
         
         LoadingScreen splash = new LoadingScreen();
+        splash.setVisible(true);
 
         new SwingWorker<List<Integer>, Void>() {
             @Override

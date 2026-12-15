@@ -48,6 +48,7 @@ public class Simple_POS {
     private static void checkSetupAndLaunch() {
         
         LoadingScreen splash = new LoadingScreen();
+        splash.setVisible(true);
 
         new SwingWorker<StartupState, Void>() {
             @Override
