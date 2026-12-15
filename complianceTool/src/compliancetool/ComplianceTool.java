@@ -6,7 +6,7 @@ package compliancetool;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
-import views.SplashScreen;
+import views.LoadingScreen;
 /**
  *
  * @author loui
@@ -31,7 +31,7 @@ public class ComplianceTool {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
-           SplashScreen ls = new SplashScreen();
+           LoadingScreen ls = new LoadingScreen();
            ls.setVisible(true);
            ls.startSplash();
         });

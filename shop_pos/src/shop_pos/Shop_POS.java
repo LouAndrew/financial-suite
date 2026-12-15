@@ -61,7 +61,7 @@ public class Shop_POS {
                     if (openSessionIds.isEmpty()) {
                         new OpenRegisterWindow().setVisible(true);
                     } else {
-                        closeOpenSessions(openSessionIds, 0);
+                        closeOpenSessions(openSessionIds);
                     }
                 } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
@@ -74,15 +74,10 @@ public class Shop_POS {
         }.execute();
     }
 
-    private static void closeOpenSessions(List<Integer> sessionIds, int index) {
-        if (index >= sessionIds.size()) {
-            new OpenRegisterWindow().setVisible(true);
-            return;
-        }
-
-        int sessionId = sessionIds.get(index);
+    private static void closeOpenSessions(List<Integer> sessionIds) {
+        int sessionId = sessionIds.get(0);
         CloseRegisterWindow closeWindow = new CloseRegisterWindow(sessionId, null,
-                () -> closeOpenSessions(sessionIds, index + 1), true);
+                Shop_POS::checkOpenRegistersAndLaunch, true);
         closeWindow.setVisible(true);
     }
 
