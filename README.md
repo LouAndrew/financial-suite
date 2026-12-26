@@ -80,16 +80,68 @@ Hardware
 ![restaurant pos logo](restaurant_pos/src/pic/splash.png)
 
 ## Features
-- Selling
+- Taking orders
+- Kitchen
 - Payments
-- stock
-- cash register
-- compliance
-- reports and admin
+- menu and stock
+- staff and customers
+- reports and compliance
 - hardware
-
 
 ## Tech stack
 - Java
 - postgreSQL
 - SQL lite
+
+###Road map
+
+Taking orders
+
+- [x] Item cards with prices, categories, search, and Dine-in / Take-away
+- [x] Modifiers in the schema (choose your drink, extras), but no popup for them in the UI yet
+Free-text notes per item ("no onions")
+Delivery as a third order type
+Table service, which is the big one:
+A table map showing which tables are free or occupied
+Open tabs (keep adding to an order, pay at the end)
+Guest count
+Transfer or merge tables
+Mark an item "86'd" (sold out) so it greys out on the grid
+
+Kitchen
+
+Kitchen order tickets (KOT) printed or sent to the kitchen when the order is placed
+Routing, so drinks go to the bar and food to the kitchen
+A kitchen display screen where order status goes New → Preparing → Ready → Served
+Course firing (starters first, mains later)
+
+Payments
+
+- [x] Cash, mobile money, and card buttons
+- [x] Void and comp with a reason, needing manager approval
+Split the bill (equally, by item, or by guest)
+Tips and service charge
+A pre-bill, so the customer can check the bill before paying
+
+
+Menu and stock
+
+Size variants (small/large), and time-based menus (breakfast vs lunch)
+Happy hour pricing
+Recipes that deduct ingredients when a dish is sold, plus waste tracking
+Food cost % per dish
+
+Staff and customers
+
+- [x] Cashier/admin roles and register open/close
+Waiter accounts, with orders and tips tracked per waiter
+Clock in/out
+Reservations
+Loyalty
+WhatsApp or QR-menu orders (WhatsApp ordering is common in Uganda)
+
+Reports and compliance
+
+- [x] EFRIS status per order, plus the admin dashboard design
+Sales by item/category/waiter/hour, average bill, covers (number of guests served), and food cost
+Credit notes for refunds and voids
