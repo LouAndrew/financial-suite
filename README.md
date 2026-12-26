@@ -1,6 +1,9 @@
 # Compliance tool
 ![compliance tool logo](complianceTool/src/images/axer-splash.png)
 
+### Screen shots
+![compliance logo](complianceTool/src/pic/compliance_mainview.png)
+
 ## Features
 - Invoicing
 - Products and customers
@@ -57,6 +60,9 @@ Productivity
 
 # Shop pos
 ![shop pos logo](shop_pos/src/pic/splash.png)
+
+### Screen shots
+![shop pos logo](shop_pos/src/pic/shop_mainview.png)
 
 ## Features
 - Selling
@@ -124,6 +130,9 @@ Hardware
 
 # Restaurant pos
 ![restaurant pos logo](restaurant_pos/src/pic/splash.png)
+
+### Screen shots
+![restaurant pos view](restaurant_pos/src/pic/restaurant_mainview.png)
 
 ## Features
 - Taking orders
