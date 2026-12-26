@@ -2,12 +2,58 @@
 ![compliance tool logo](complianceTool/src/images/axer-splash.png)
 
 ## Features
-
+- Invoicing
+- Products and customers
+- submission and reliability
+- reconciliation
+- setup and security
+- Productivity
 
 ## Tech stack
 - Java
 - postgreSQL
 - SQL lite
+
+### Road map
+
+Invoicing
+
+- [ ] Invoices to businesses (with the buyer's TIN) and receipts to consumers
+- [ ] Credit notes (returns and corrections) and debit notes, with a reason and an approval step
+- [ ] A PDF or printed invoice that carries the URA fiscal number and QR code
+- [ ] Send the invoice by email or WhatsApp
+
+Products and customers
+
+- [ ] A product register mapped to URA commodity codes, with a searchable picker, since a wrong code is a common rejection reason
+- [ ] Tax category per item (standard, zero-rated, exempt)
+- [ ] A customer register with TIN lookup, so a bad TIN is caught before you submit
+
+Submission and reliability (the core of a compliance tool)
+
+- [ ] A validation pass before sending, so you catch errors like wrong totals, missing buyer details, and rounding mismatches before URA rejects them
+- [ ] URA's error codes translated into plain language ("this item has no commodity code")
+- [ ] A queue with retry when the network or URA is down, and a "needs attention" list for permanently failed invoices
+- [ ] Stock increase/decrease sync with EFRIS where it applies to the business
+
+Reconciliation
+
+- [ ] Compare your local records with what EFRIS has, and flag missing or mismatched invoices
+- [ ] A daily check that nothing is stuck unsubmitted
+- [ ] A VAT summary by period (output VAT, plus input VAT if you track purchases) to support the return
+
+Setup and security
+
+- [ ] Credentials, keys, and device details per business
+- [ ] A test vs production switch, with a warning when credentials are about to expire
+- [ ] Roles, plus an audit trail showing who created, cancelled, or resubmitted what
+- [ ] Backups and long-term invoice storage (check the legal retention period)
+
+Productivity
+
+- [ ] Bulk import of invoices and products from Excel/CSV, which is how most small businesses will get started
+- [ ] Recurring invoices
+- [ ] A compliance dashboard: % of invoices fiscalised, pending, failed, items missing codes
 
 # Shop pos
 ![shop pos logo](shop_pos/src/pic/splash.png)
