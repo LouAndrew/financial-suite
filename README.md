@@ -5,22 +5,26 @@
 
 
 ## Tech stack
-Java, postgreSQL, SQL lite
+- Java
+- postgreSQL
+- SQL lite
 
 # Shop pos
 ![shop pos logo](shop_pos/src/pic/splash.png)
 
 ## Features
--Selling
--Payments
--stock
--cash register
--compliance
--reports and admin
--hardware
+- Selling
+- Payments
+- stock
+- cash register
+- compliance
+- reports and admin
+- hardware
 
 ## Tech stack
-Java, postgreSQL, SQL lite
+- Java
+- postgreSQL
+- SQL lite
 
 ## Roadmap
 
@@ -76,14 +80,16 @@ Hardware
 ![restaurant pos logo](restaurant_pos/src/pic/splash.png)
 
 ## Features
--Selling
--Payments
--stock
--cash register
--compliance
--reports and admin
--hardware
+- Selling
+- Payments
+- stock
+- cash register
+- compliance
+- reports and admin
+- hardware
 
 
 ## Tech stack
-Java, postgreSQL, SQL lite
+- Java
+- postgreSQL
+- SQL lite
