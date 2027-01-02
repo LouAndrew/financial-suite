@@ -6,6 +6,7 @@ package views;
 
 import compliancetool.InvoiceDueDateManager;
 import compliancetool.ComplianceTheme;
+import compliancetool.BulkImportDialog;
 import compliancetool.DatabaseConnections;
 import compliancetool.DatabaseTableLoader;
 import compliancetool.GradientPanel;
@@ -17,6 +18,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 import java.awt.LayoutManager;
 import java.awt.event.MouseAdapter;
@@ -39,6 +41,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import javax.swing.JFrame;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -97,6 +100,7 @@ public class MainDash extends javax.swing.JFrame {
         setUndecorated(true);
         setLocation(120,80);
         initComponents();
+        configureWorkflowButtons();
         
         this.currentUserId   = userId;
         this.currentFullName = fullName;
@@ -132,7 +136,7 @@ public class MainDash extends javax.swing.JFrame {
         jLabel4.setText("-");
         taxableSalesValue.setText("-");
         exemptValue.setText("-");
-        monthLabel.setText("Invoices this month");
+        monthLabel.setText("Fiscalised rate");
         timeLabel.setText(periodLabel);
         tableTitle.setText("All invoices");
         vatReturnSummaryheading.setText("VAT summary - " + periodLabel);
@@ -242,39 +246,35 @@ public class MainDash extends javax.swing.JFrame {
 
     private static final class DashboardStats {
         private final int invoiceCount;
-        private final int previousInvoiceCount;
         private final int submittedInvoiceCount;
-        private final int submissionsNeedingAttention;
-        private final BigDecimal vatLiability;
+        private final int pendingSubmissions;
+        private final int failedSubmissions;
+        private final int productsMissingCodes;
 
-        private DashboardStats(int invoiceCount, int previousInvoiceCount,
-                int submittedInvoiceCount, int submissionsNeedingAttention,
-                BigDecimal vatLiability) {
+        private DashboardStats(int invoiceCount, int submittedInvoiceCount,
+                int pendingSubmissions, int failedSubmissions, int productsMissingCodes) {
             this.invoiceCount = invoiceCount;
-            this.previousInvoiceCount = previousInvoiceCount;
             this.submittedInvoiceCount = submittedInvoiceCount;
-            this.submissionsNeedingAttention = submissionsNeedingAttention;
-            this.vatLiability = vatLiability;
+            this.pendingSubmissions = pendingSubmissions;
+            this.failedSubmissions = failedSubmissions;
+            this.productsMissingCodes = productsMissingCodes;
         }
     }
 
     private void loadDashboardStats() {
-        YearMonth currentMonth = YearMonth.now();
-        YearMonth previousMonth = currentMonth.minusMonths(1);
         String invoiceQuery = """
-            SELECT
-                COUNT(*) FILTER (WHERE issue_date >= ? AND issue_date < ?) AS current_count,
-                COUNT(*) FILTER (WHERE issue_date >= ? AND issue_date < ?) AS previous_count,
-                COUNT(*) FILTER (WHERE status = 'SUBMITTED'
-                    AND issue_date >= ? AND issue_date < ?) AS submitted_count,
-                COALESCE(SUM(vat_total) FILTER (WHERE status = 'SUBMITTED'
-                    AND issue_date >= ? AND issue_date < ?), 0) AS vat_liability
+            SELECT COUNT(*) AS invoice_count,
+                   COUNT(*) FILTER (WHERE status = 'SUBMITTED') AS submitted_count
             FROM invoice
             """;
         String queueQuery = """
-            SELECT COUNT(*)
+            SELECT COUNT(*) FILTER (WHERE status IN ('PENDING', 'RETRYING')) AS pending_count,
+                   COUNT(*) FILTER (WHERE status = 'FAILED') AS failed_count
             FROM submission_queue
-            WHERE status IN ('PENDING', 'RETRYING', 'FAILED')
+            """;
+        String missingCodesQuery = """
+            SELECT COUNT(*) FROM product
+            WHERE code IS NULL OR BTRIM(code) = ''
             """;
 
         new SwingWorker<DashboardStats, Void>() {
@@ -283,50 +283,38 @@ public class MainDash extends javax.swing.JFrame {
                 try (Connection connection = DatabaseConnections.getConnection();
                      PreparedStatement invoiceStatement =
                              connection.prepareStatement(invoiceQuery);
-                     PreparedStatement queueStatement =
-                             connection.prepareStatement(queueQuery)) {
-                    invoiceStatement.setDate(1,
-                            java.sql.Date.valueOf(currentMonth.atDay(1)));
-                    invoiceStatement.setDate(2,
-                            java.sql.Date.valueOf(currentMonth.plusMonths(1).atDay(1)));
-                    invoiceStatement.setDate(3,
-                            java.sql.Date.valueOf(previousMonth.atDay(1)));
-                    invoiceStatement.setDate(4,
-                            java.sql.Date.valueOf(currentMonth.atDay(1)));
-                    invoiceStatement.setDate(5,
-                            java.sql.Date.valueOf(currentMonth.atDay(1)));
-                    invoiceStatement.setDate(6,
-                            java.sql.Date.valueOf(currentMonth.plusMonths(1).atDay(1)));
-                    invoiceStatement.setDate(7,
-                            java.sql.Date.valueOf(currentMonth.atDay(1)));
-                    invoiceStatement.setDate(8,
-                            java.sql.Date.valueOf(currentMonth.plusMonths(1).atDay(1)));
-
+                     PreparedStatement queueStatement = connection.prepareStatement(queueQuery);
+                     PreparedStatement missingCodesStatement =
+                             connection.prepareStatement(missingCodesQuery)) {
                     int invoiceCount;
-                    int previousInvoiceCount;
                     int submittedInvoiceCount;
-                    BigDecimal vatLiability;
                     try (ResultSet results = invoiceStatement.executeQuery()) {
                         if (!results.next()) {
                             throw new SQLException("The dashboard invoice query returned no result.");
                         }
-                        invoiceCount = results.getInt("current_count");
-                        previousInvoiceCount = results.getInt("previous_count");
+                        invoiceCount = results.getInt("invoice_count");
                         submittedInvoiceCount = results.getInt("submitted_count");
-                        vatLiability = results.getBigDecimal("vat_liability");
                     }
 
-                    int submissionsNeedingAttention;
+                    int pendingSubmissions;
+                    int failedSubmissions;
                     try (ResultSet results = queueStatement.executeQuery()) {
                         if (!results.next()) {
                             throw new SQLException("The submission queue query returned no result.");
                         }
-                        submissionsNeedingAttention = results.getInt(1);
+                        pendingSubmissions = results.getInt("pending_count");
+                        failedSubmissions = results.getInt("failed_count");
                     }
 
-                    return new DashboardStats(invoiceCount, previousInvoiceCount,
-                            submittedInvoiceCount, submissionsNeedingAttention,
-                            vatLiability);
+                    int productsMissingCodes;
+                    try (ResultSet results = missingCodesStatement.executeQuery()) {
+                        if (!results.next()) {
+                            throw new SQLException("The product code query returned no result.");
+                        }
+                        productsMissingCodes = results.getInt(1);
+                    }
+                    return new DashboardStats(invoiceCount, submittedInvoiceCount,
+                            pendingSubmissions, failedSubmissions, productsMissingCodes);
                 }
             }
 
@@ -334,32 +322,26 @@ public class MainDash extends javax.swing.JFrame {
             protected void done() {
                 try {
                     DashboardStats stats = get();
-                    updateLabel(countLabel, stats.invoiceCount);
-                    updateLabel(amountLabel2, stats.submittedInvoiceCount);
-                    updateLabel(amountLabel3, stats.submissionsNeedingAttention);
-                    amountLabel.setText(formatUGX(stats.vatLiability));
-
-                    int monthlyDifference = stats.invoiceCount - stats.previousInvoiceCount;
-                    comparisonLabel.setText((monthlyDifference > 0 ? "+" : "")
-                            + monthlyDifference + " vs last month");
-                    int submittedRate = stats.invoiceCount == 0 ? 0
+                    int fiscalisedRate = stats.invoiceCount == 0 ? 0
                             : (int) Math.round(stats.submittedInvoiceCount * 100.0
                                     / stats.invoiceCount);
-                    rateLabel.setText(submittedRate + "% of invoices");
-                    rateLabel2.setText(stats.submissionsNeedingAttention == 0
-                            ? "All clear" : "Needs attention");
-
-                    String periodLabel = currentMonth.format(
-                            DateTimeFormatter.ofPattern("MMMM yyyy"));
-                    monthLabel.setText("Invoices this month");
-                    timeLabel.setText(periodLabel);
-                    tableTitle.setText("All invoices");
-                    vatReturnSummaryheading.setText("VAT summary - " + periodLabel);
-                    VATstatusLabel.setText("Totals use submitted invoices");
-                    submissionStatus.setText(stats.submissionsNeedingAttention == 0
-                            ? "No URA submissions need attention"
-                            : stats.submissionsNeedingAttention
-                                    + " URA submission(s) need attention");
+                    countLabel.setText(fiscalisedRate + "%");
+                    comparisonLabel.setText(stats.submittedInvoiceCount + " of "
+                            + stats.invoiceCount + " invoices marked submitted");
+                    amountLabel.setText(Integer.toString(stats.pendingSubmissions));
+                    timeLabel.setText("Waiting to submit");
+                    amountLabel2.setText(Integer.toString(stats.failedSubmissions));
+                    rateLabel.setText("Requires attention");
+                    amountLabel3.setText(Integer.toString(stats.productsMissingCodes));
+                    rateLabel2.setText("Add product codes");
+                    monthLabel.setText("Submitted / fiscalised");
+                    VATlabel.setText("Pending submissions");
+                    submittedLabel.setText("Failed submissions");
+                    pendingLabel.setText("Items missing codes");
+                    submissionStatus.setText(stats.pendingSubmissions + " pending, "
+                            + stats.failedSubmissions + " failed submission(s); "
+                            + stats.productsMissingCodes + " product(s) missing codes");
+                    VATstatusLabel.setText("Submitted invoices / total invoices");
                 } catch (InterruptedException ex) {
                     Thread.currentThread().interrupt();
                     showDatabaseLoadError("Loading dashboard statistics", ex);
@@ -369,6 +351,71 @@ public class MainDash extends javax.swing.JFrame {
                 }
             }
         }.execute();
+    }
+
+    private void configureWorkflowButtons() {
+        JButton importInvoices = new JButton("Import invoices");
+        JButton recurringInvoices = new JButton("Recurring invoices");
+        JButton importProducts = new JButton("Import products");
+
+        JPanel invoiceActions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
+        invoiceActions.setOpaque(false);
+        invoiceActions.add(searchBar);
+        invoiceActions.add(statusComboBox);
+        invoiceActions.add(newInvoice);
+        invoiceActions.add(importInvoices);
+        invoiceActions.add(recurringInvoices);
+
+        JPanel invoiceHeading = new JPanel(new BorderLayout(8, 0));
+        invoiceHeading.setOpaque(false);
+        invoiceHeading.add(tableTitle, BorderLayout.CENTER);
+        invoiceHeading.add(exportButton, BorderLayout.EAST);
+
+        JPanel invoiceTop = new JPanel();
+        invoiceTop.setOpaque(false);
+        invoiceTop.setLayout(new javax.swing.BoxLayout(invoiceTop, javax.swing.BoxLayout.Y_AXIS));
+        invoiceTop.add(invoiceActions);
+        invoiceTop.add(invoiceHeading);
+        invoicePanel.removeAll();
+        invoicePanel.setLayout(new BorderLayout(8, 8));
+        invoicePanel.add(invoiceTop, BorderLayout.NORTH);
+        invoicePanel.add(jScrollPane1, BorderLayout.CENTER);
+
+        JPanel productActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 4));
+        productActions.setOpaque(false);
+        productActions.add(tableHeading3);
+        productActions.add(addProductButton3);
+        productActions.add(importProducts);
+        productsPanel.removeAll();
+        productsPanel.setLayout(new BorderLayout(8, 8));
+        productsPanel.add(productActions, BorderLayout.NORTH);
+        productsPanel.add(scrollPane4, BorderLayout.CENTER);
+
+        importInvoices.setToolTipText(BulkImportDialog.templateDescription(
+                BulkImportDialog.ImportType.INVOICES));
+        importProducts.setToolTipText(BulkImportDialog.templateDescription(
+                BulkImportDialog.ImportType.PRODUCTS));
+        importInvoices.addActionListener(event -> BulkImportDialog.chooseFile(this,
+                BulkImportDialog.ImportType.INVOICES, currentUserId, () -> {
+                    loadTableData("invoice", (DefaultTableModel) invoiceTable.getModel());
+                    loadTableData("all_invoice", (DefaultTableModel) allInvoiceTable.getModel());
+                    loadDashboardStats();
+                }));
+        importProducts.addActionListener(event -> BulkImportDialog.chooseFile(this,
+                BulkImportDialog.ImportType.PRODUCTS, currentUserId, () -> {
+                    loadTableData("product", (DefaultTableModel) productsTable.getModel());
+                    loadDashboardStats();
+                }));
+        recurringInvoices.addActionListener(event -> new RecurringInvoicesDialog(this,
+                currentUserId, () -> {
+                    loadTableData("invoice", (DefaultTableModel) invoiceTable.getModel());
+                    loadTableData("all_invoice", (DefaultTableModel) allInvoiceTable.getModel());
+                    loadDashboardStats();
+                }).setVisible(true));
+        invoicePanel.revalidate();
+        productsPanel.revalidate();
+        invoicePanel.repaint();
+        productsPanel.repaint();
     }
 
     private void showDatabaseLoadError(String operation, Throwable error) {
@@ -908,7 +955,7 @@ public class MainDash extends javax.swing.JFrame {
         );
 
         VATlabel.setFont(VATlabel.getFont().deriveFont(VATlabel.getFont().getStyle() | java.awt.Font.BOLD, VATlabel.getFont().getSize()+3));
-        VATlabel.setText("VAT liability");
+        VATlabel.setText("Pending submissions");
 
         amountLabel.setFont(amountLabel.getFont().deriveFont(amountLabel.getFont().getStyle() | java.awt.Font.BOLD, amountLabel.getFont().getSize()+27));
         amountLabel.setText("00");
@@ -946,7 +993,7 @@ public class MainDash extends javax.swing.JFrame {
         );
 
         submittedLabel.setFont(submittedLabel.getFont().deriveFont(submittedLabel.getFont().getStyle() | java.awt.Font.BOLD, submittedLabel.getFont().getSize()+3));
-        submittedLabel.setText("Submitted");
+        submittedLabel.setText("Failed submissions");
 
         amountLabel2.setFont(amountLabel2.getFont().deriveFont(amountLabel2.getFont().getStyle() | java.awt.Font.BOLD, amountLabel2.getFont().getSize()+27));
         amountLabel2.setText("00");
@@ -983,7 +1030,7 @@ public class MainDash extends javax.swing.JFrame {
         );
 
         pendingLabel.setFont(pendingLabel.getFont().deriveFont(pendingLabel.getFont().getStyle() | java.awt.Font.BOLD, pendingLabel.getFont().getSize()+3));
-        pendingLabel.setText("Failed / pending");
+        pendingLabel.setText("Items missing codes");
 
         amountLabel3.setFont(amountLabel3.getFont().deriveFont(amountLabel3.getFont().getStyle() | java.awt.Font.BOLD, amountLabel3.getFont().getSize()+27));
         amountLabel3.setText("00");

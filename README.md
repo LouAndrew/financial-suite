@@ -54,9 +54,12 @@ Setup and security
 
 Productivity
 
-- [ ] Bulk import of invoices and products from Excel/CSV, which is how most small businesses will get started
-- [ ] Recurring invoices
-- [ ] A compliance dashboard: % of invoices fiscalised, pending, failed, items missing codes
+- [x] Bulk import of invoices and products from Excel/CSV, which is how most small businesses will get started
+- [x] Recurring invoices
+- [x] A compliance dashboard: % of invoices fiscalised, pending, failed, items missing codes
+
+See [complianceTool/DATABASE_CONFIGURATION.md](complianceTool/DATABASE_CONFIGURATION.md)
+for supported spreadsheet columns and draft-generation behavior.
 
 # Shop pos
 ![shop pos logo](shop_pos/src/pic/splash.png)
