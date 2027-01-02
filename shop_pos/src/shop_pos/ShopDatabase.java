@@ -1,91 +1,35 @@
 package shop_pos;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.Properties;
 
 public final class ShopDatabase {
 
-    private static final String DEFAULT_URL = "jdbc:postgresql://localhost:5432/shop_db";
     private static final BigDecimal ZERO = BigDecimal.ZERO.setScale(2);
 
     private ShopDatabase() {
     }
 
     public static Connection getConnection() throws SQLException {
-        Path home = Path.of(System.getProperty("user.home"));
-        Properties fileProperties = loadProperties(home.resolve(".shop_pos.properties"));
-        Properties sharedCredentials = loadProperties(home.resolve(".farmsms-compliance.properties"));
-        String url = configuredValue(fileProperties, "shop.db.url", "SHOP_DB_URL", DEFAULT_URL);
-        String fallbackUser = firstNonBlank(System.getenv("PGUSER"),
-                System.getenv("COMPLIANCE_DB_USER"),
-                sharedCredentials.getProperty("compliance.db.user"), "postgres");
-        String fallbackPassword = firstNonBlank(System.getenv("PGPASSWORD"),
-                System.getenv("COMPLIANCE_DB_PASSWORD"),
-                sharedCredentials.getProperty("compliance.db.password"), "");
-        String user = configuredValue(fileProperties, "shop.db.user", "SHOP_DB_USER",
-                fallbackUser);
-        String password = configuredValue(fileProperties, "shop.db.password", "SHOP_DB_PASSWORD",
-                fallbackPassword);
-
-        Properties connectionProperties = new Properties();
-        connectionProperties.setProperty("user", user);
-        connectionProperties.setProperty("connectTimeout", "5");
-        if (!password.isEmpty()) {
-            connectionProperties.setProperty("password", password);
-        }
-        return DriverManager.getConnection(url, connectionProperties);
+        return ShopDatabaseConnection.getConnection();
     }
 
-    private static Properties loadProperties(Path configPath) {
-        Properties properties = new Properties();
-        if (!Files.exists(configPath)) {
-            return properties;
-        }
-        try (InputStream input = Files.newInputStream(configPath)) {
-            properties.load(input);
-            return properties;
-        } catch (IOException exception) {
-            throw new IllegalStateException("Could not read " + configPath, exception);
-        }
+    public static boolean isOfflineMode() {
+        return ShopDatabaseConnection.isOfflineMode();
     }
 
-    private static String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (value != null && !value.isBlank()) {
-                return value;
-            }
-        }
-        return "";
-    }
-
-    private static String configuredValue(Properties properties, String propertyName,
-            String environmentName, String defaultValue) {
-        String systemValue = System.getProperty(propertyName);
-        if (systemValue != null && !systemValue.isBlank()) {
-            return systemValue;
-        }
-        String environmentValue = System.getenv(environmentName);
-        if (environmentValue != null && !environmentValue.isBlank()) {
-            return environmentValue;
-        }
-        String fileValue = properties.getProperty(propertyName);
-        return fileValue == null || fileValue.isBlank() ? defaultValue : fileValue;
+    public static String getDatabaseStatus() {
+        return ShopDatabaseConnection.getStatusMessage();
     }
 
     public static List<Staff> findActiveStaff() throws SQLException {
@@ -130,17 +74,22 @@ public final class ShopDatabase {
         }
         String passwordValue = new String(password);
         Arrays.fill(password, '\0');
-        String sql = """
-            INSERT INTO staff (full_name, username, password_hash, role)
-            VALUES (?, ?, crypt(?, gen_salt('bf', 12)), ?)
-            """;
-        try (Connection connection = getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, fullName.trim());
-            statement.setString(2, username.trim());
-            statement.setString(3, passwordValue);
-            statement.setString(4, role);
-            statement.executeUpdate();
+        try (Connection connection = getConnection()) {
+            if (ShopDatabaseConnection.isSqliteConnection(connection)) {
+                throw new SQLException("Creating staff requires PostgreSQL because the password "
+                        + "must be hashed by the server. Other shop operations remain available offline.");
+            }
+            String sql = """
+                INSERT INTO staff (full_name, username, password_hash, role)
+                VALUES (?, ?, crypt(?, gen_salt('bf', 12)), ?)
+                """;
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                    statement.setString(1, fullName.trim());
+                    statement.setString(2, username.trim());
+                    statement.setString(3, passwordValue);
+                    statement.setString(4, role);
+                    statement.executeUpdate();
+            }
         }
     }
 
@@ -168,22 +117,31 @@ public final class ShopDatabase {
 
     public static int openRegister(int staffId, String terminalId, BigDecimal startingCash,
             String notes) throws SQLException {
-        String sql = """
-            INSERT INTO register_session (staff_id, terminal_id, starting_cash, notes)
-            VALUES (?, ?, ?, ?)
-            RETURNING id
-            """;
-        try (Connection connection = getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, staffId);
-            statement.setString(2, terminalId);
-            statement.setBigDecimal(3, startingCash);
-            statement.setString(4, notes);
-            try (ResultSet result = statement.executeQuery()) {
-                if (!result.next()) {
-                    throw new SQLException("The register session was not created.");
+        try (Connection connection = getConnection()) {
+            boolean sqlite = ShopDatabaseConnection.isSqliteConnection(connection);
+            String sql = sqlite
+                    ? "INSERT INTO register_session (id, staff_id, terminal_id, starting_cash, notes) "
+                            + "VALUES (?, ?, ?, ?, ?) RETURNING id"
+                    : """
+                        INSERT INTO register_session (staff_id, terminal_id, starting_cash, notes)
+                        VALUES (?, ?, ?, ?)
+                        RETURNING id
+                        """;
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                int parameterIndex = 1;
+                if (sqlite) {
+                    statement.setLong(parameterIndex++, ShopDatabaseConnection.nextLocalId("register_session"));
                 }
-                return result.getInt(1);
+                statement.setInt(parameterIndex++, staffId);
+                statement.setString(parameterIndex++, terminalId);
+                statement.setBigDecimal(parameterIndex++, startingCash);
+                statement.setString(parameterIndex, notes);
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        throw new SQLException("The register session was not created.");
+                    }
+                    return result.getInt(1);
+                }
             }
         }
     }
@@ -207,27 +165,30 @@ public final class ShopDatabase {
             return List.of();
         }
         String pattern = "%" + term + "%";
-        String sql = """
-            SELECT id, barcode, sku, name, unit, selling_price, vat_rate, track_stock, stock_qty
-            FROM product
-            WHERE is_active
-              AND (barcode ILIKE ? OR sku ILIKE ? OR name ILIKE ?)
-            ORDER BY CASE WHEN barcode = ? THEN 0 WHEN sku = ? THEN 1 ELSE 2 END, name
-            LIMIT 30
-            """;
-        try (Connection connection = getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, pattern);
-            statement.setString(2, pattern);
-            statement.setString(3, pattern);
-            statement.setString(4, term);
-            statement.setString(5, term);
-            try (ResultSet result = statement.executeQuery()) {
-                List<Product> products = new ArrayList<>();
-                while (result.next()) {
-                    products.add(readProduct(result));
+        try (Connection connection = getConnection()) {
+            String likeOperator = ShopDatabaseConnection.isSqliteConnection(connection)
+                    ? "LIKE" : "ILIKE";
+            String sql = """
+                SELECT id, barcode, sku, name, unit, selling_price, vat_rate, track_stock, stock_qty
+                FROM product
+                WHERE is_active
+                  AND (barcode %s ? OR sku %s ? OR name %s ?)
+                ORDER BY CASE WHEN barcode = ? THEN 0 WHEN sku = ? THEN 1 ELSE 2 END, name
+                LIMIT 30
+                """.formatted(likeOperator, likeOperator, likeOperator);
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, pattern);
+                statement.setString(2, pattern);
+                statement.setString(3, pattern);
+                statement.setString(4, term);
+                statement.setString(5, term);
+                try (ResultSet result = statement.executeQuery()) {
+                    List<Product> products = new ArrayList<>();
+                    while (result.next()) {
+                        products.add(readProduct(result));
+                    }
+                    return products;
                 }
-                return products;
             }
         }
     }
@@ -267,24 +228,27 @@ public final class ShopDatabase {
         if (term.isEmpty()) {
             return Optional.empty();
         }
-        String sql = """
-            SELECT id, name, phone, loyalty_points, credit_limit
-            FROM customer
-            WHERE is_active AND phone ILIKE ?
-            ORDER BY CASE WHEN phone = ? THEN 0 ELSE 1 END, name
-            LIMIT 1
-            """;
-        try (Connection connection = getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, "%" + term + "%");
-            statement.setString(2, term);
-            try (ResultSet result = statement.executeQuery()) {
-                if (!result.next()) {
-                    return Optional.empty();
+        try (Connection connection = getConnection()) {
+            String likeOperator = ShopDatabaseConnection.isSqliteConnection(connection)
+                    ? "LIKE" : "ILIKE";
+            String sql = """
+                SELECT id, name, phone, loyalty_points, credit_limit
+                FROM customer
+                WHERE is_active AND phone %s ?
+                ORDER BY CASE WHEN phone = ? THEN 0 ELSE 1 END, name
+                LIMIT 1
+                """.formatted(likeOperator);
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, "%" + term + "%");
+                statement.setString(2, term);
+                try (ResultSet result = statement.executeQuery()) {
+                    if (!result.next()) {
+                        return Optional.empty();
+                    }
+                    return Optional.of(new Customer(result.getInt("id"), result.getString("name"),
+                            result.getString("phone"), result.getInt("loyalty_points"),
+                            result.getBigDecimal("credit_limit")));
                 }
-                return Optional.of(new Customer(result.getInt("id"), result.getString("name"),
-                        result.getString("phone"), result.getInt("loyalty_points"),
-                        result.getBigDecimal("credit_limit")));
             }
         }
     }
@@ -318,12 +282,24 @@ public final class ShopDatabase {
             try (PreparedStatement update = connection.prepareStatement(updateSql)) {
                 bindBusinessSettings(update, settings);
                 if (update.executeUpdate() == 0) {
-                    String insertSql = """
-                        INSERT INTO business_settings (name, address, phone, tin, vat_rate, receipt_footer)
-                        VALUES (?, ?, ?, ?, ?, ?)
-                        """;
+                    boolean sqlite = ShopDatabaseConnection.isSqliteConnection(connection);
+                    String insertSql = sqlite
+                            ? """
+                                INSERT INTO business_settings
+                                    (id, name, address, phone, tin, vat_rate, receipt_footer)
+                                VALUES (?, ?, ?, ?, ?, ?, ?)
+                                """
+                            : """
+                                INSERT INTO business_settings (name, address, phone, tin, vat_rate, receipt_footer)
+                                VALUES (?, ?, ?, ?, ?, ?)
+                                """;
                     try (PreparedStatement insert = connection.prepareStatement(insertSql)) {
-                        bindBusinessSettings(insert, settings);
+                        if (sqlite) {
+                            insert.setLong(1, ShopDatabaseConnection.nextLocalId("business_settings"));
+                            bindBusinessSettings(insert, settings, 2);
+                        } else {
+                            bindBusinessSettings(insert, settings, 1);
+                        }
                         insert.executeUpdate();
                     }
                 }
@@ -337,12 +313,17 @@ public final class ShopDatabase {
 
     private static void bindBusinessSettings(PreparedStatement statement,
             BusinessSettings settings) throws SQLException {
-        statement.setString(1, settings.name());
-        statement.setString(2, settings.address());
-        statement.setString(3, settings.phone());
-        statement.setString(4, settings.tin());
-        statement.setBigDecimal(5, settings.vatRate());
-        statement.setString(6, settings.receiptFooter());
+        bindBusinessSettings(statement, settings, 1);
+    }
+
+    private static void bindBusinessSettings(PreparedStatement statement,
+            BusinessSettings settings, int startIndex) throws SQLException {
+        statement.setString(startIndex, settings.name());
+        statement.setString(startIndex + 1, settings.address());
+        statement.setString(startIndex + 2, settings.phone());
+        statement.setString(startIndex + 3, settings.tin());
+        statement.setBigDecimal(startIndex + 4, settings.vatRate());
+        statement.setString(startIndex + 5, settings.receiptFooter());
     }
 
     public static SaleReceipt completeSale(int registerSessionId, int staffId,
@@ -358,21 +339,25 @@ public final class ShopDatabase {
                 .sorted(Comparator.comparingInt(line -> line.product().id()))
                 .toList();
         try (Connection connection = getConnection()) {
+            boolean sqlite = ShopDatabaseConnection.isSqliteConnection(connection);
+            if (!sqlite) {
+                registerSessionId = ShopDatabaseConnection.resolveRegisterId(registerSessionId);
+            }
             connection.setAutoCommit(false);
             try {
-                verifyOpenRegister(connection, registerSessionId, staffId);
+                verifyOpenRegister(connection, registerSessionId, staffId, sqlite);
                 List<Product> currentProducts = lockAndVerifyProducts(connection, orderedLines);
                 SaleTotals totals = calculateTotals(orderedLines, currentProducts);
                 validatePayments(payments, totals.total(), customerId);
                 if (customerId != null) {
-                    validateCreditLimit(connection, customerId, payments);
+                    validateCreditLimit(connection, customerId, payments, sqlite);
                 }
 
                 SaleReceipt receipt = insertSale(connection, registerSessionId, staffId,
-                        customerId, totals);
-                insertSaleLines(connection, orderedLines, currentProducts, receipt, staffId);
-                insertPayments(connection, receipt.id(), payments);
-                insertAccountCharges(connection, receipt.id(), customerId, payments);
+                        customerId, totals, sqlite);
+                insertSaleLines(connection, orderedLines, currentProducts, receipt, staffId, sqlite);
+                insertPayments(connection, receipt.id(), payments, sqlite);
+                insertAccountCharges(connection, receipt.id(), customerId, payments, sqlite);
                 connection.commit();
                 return receipt;
             } catch (SQLException | RuntimeException exception) {
@@ -383,12 +368,10 @@ public final class ShopDatabase {
     }
 
     private static void verifyOpenRegister(Connection connection, int registerSessionId,
-            int staffId) throws SQLException {
-        String sql = """
-            SELECT staff_id FROM register_session
-            WHERE id = ? AND closed_at IS NULL
-            FOR UPDATE
-            """;
+            int staffId, boolean sqlite) throws SQLException {
+        String sql = "SELECT staff_id FROM register_session "
+                + "WHERE id = ? AND closed_at IS NULL"
+                + (sqlite ? "" : " FOR UPDATE");
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, registerSessionId);
             try (ResultSet result = statement.executeQuery()) {
@@ -401,10 +384,10 @@ public final class ShopDatabase {
 
     private static List<Product> lockAndVerifyProducts(Connection connection,
             List<SaleLine> lines) throws SQLException {
-        String sql = """
-            SELECT id, barcode, sku, name, unit, selling_price, vat_rate, track_stock, stock_qty, is_active
-            FROM product WHERE id = ? FOR UPDATE
-            """;
+        boolean sqlite = ShopDatabaseConnection.isSqliteConnection(connection);
+        String sql = "SELECT id, barcode, sku, name, unit, selling_price, vat_rate, "
+                + "track_stock, stock_qty, is_active FROM product WHERE id = ?"
+                + (sqlite ? "" : " FOR UPDATE");
         List<Product> products = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             for (SaleLine line : lines) {
@@ -481,7 +464,7 @@ public final class ShopDatabase {
     }
 
     private static void validateCreditLimit(Connection connection, int customerId,
-            List<Payment> payments) throws SQLException {
+            List<Payment> payments, boolean sqlite) throws SQLException {
         BigDecimal charge = payments.stream()
                 .filter(payment -> "ACCOUNT".equals(payment.method()))
                 .map(Payment::amount)
@@ -489,13 +472,20 @@ public final class ShopDatabase {
         if (charge.signum() == 0) {
             return;
         }
+        String balanceExpression = sqlite
+                ? "COALESCE(b.amount_owed, 0) + COALESCE(local_balance.amount_owed, 0)"
+                : "COALESCE(b.amount_owed, 0)";
         String sql = """
-            SELECT c.credit_limit, COALESCE(b.amount_owed, 0) AS amount_owed, c.is_active
+            SELECT c.credit_limit, %s AS amount_owed, c.is_active
             FROM customer c
             LEFT JOIN customer_balance b ON b.customer_id = c.id
+            %s
             WHERE c.id = ?
-            FOR UPDATE OF c
-            """;
+            %s
+            """.formatted(balanceExpression,
+                    sqlite ? "LEFT JOIN offline_balance_adjustment local_balance "
+                            + "ON local_balance.customer_id = c.id" : "",
+                    sqlite ? "" : "FOR UPDATE OF c");
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, customerId);
             try (ResultSet result = statement.executeQuery()) {
@@ -512,24 +502,42 @@ public final class ShopDatabase {
     }
 
     private static SaleReceipt insertSale(Connection connection, int registerSessionId,
-            int staffId, Integer customerId, SaleTotals totals) throws SQLException {
-        String sql = """
-            INSERT INTO sale (register_session_id, staff_id, customer_id, subtotal,
-                              discount_total, vat_total, total, status)
-            VALUES (?, ?, ?, ?, 0, ?, ?, 'COMPLETED')
-            RETURNING id, receipt_no
-            """;
+            int staffId, Integer customerId, SaleTotals totals, boolean sqlite) throws SQLException {
+        long localId = sqlite ? ShopDatabaseConnection.nextLocalId("sale") : 0;
+        String localReceipt = sqlite
+                ? "OFF-" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 20)
+                : null;
+        String sql = sqlite
+                ? """
+                    INSERT INTO sale (id, register_session_id, staff_id, customer_id, subtotal,
+                                      discount_total, vat_total, total, status, receipt_no)
+                    VALUES (?, ?, ?, ?, ?, 0, ?, ?, 'COMPLETED', ?)
+                    RETURNING id, receipt_no
+                    """
+                : """
+                    INSERT INTO sale (register_session_id, staff_id, customer_id, subtotal,
+                                      discount_total, vat_total, total, status)
+                    VALUES (?, ?, ?, ?, 0, ?, ?, 'COMPLETED')
+                    RETURNING id, receipt_no
+                    """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, registerSessionId);
-            statement.setInt(2, staffId);
-            if (customerId == null) {
-                statement.setNull(3, Types.INTEGER);
-            } else {
-                statement.setInt(3, customerId);
+            int parameterIndex = 1;
+            if (sqlite) {
+                statement.setLong(parameterIndex++, localId);
             }
-            statement.setBigDecimal(4, totals.subtotal());
-            statement.setBigDecimal(5, totals.vat());
-            statement.setBigDecimal(6, totals.total());
+            statement.setInt(parameterIndex++, registerSessionId);
+            statement.setInt(parameterIndex++, staffId);
+            if (customerId == null) {
+                statement.setNull(parameterIndex++, Types.INTEGER);
+            } else {
+                statement.setInt(parameterIndex++, customerId);
+            }
+            statement.setBigDecimal(parameterIndex++, totals.subtotal());
+            statement.setBigDecimal(parameterIndex++, totals.vat());
+            statement.setBigDecimal(parameterIndex++, totals.total());
+            if (sqlite) {
+                statement.setString(parameterIndex, localReceipt);
+            }
             try (ResultSet result = statement.executeQuery()) {
                 if (!result.next()) {
                     throw new SQLException("The sale was not created.");
@@ -540,13 +548,25 @@ public final class ShopDatabase {
     }
 
     private static void insertSaleLines(Connection connection, List<SaleLine> lines,
-            List<Product> products, SaleReceipt receipt, int staffId) throws SQLException {
-        String itemSql = """
+            List<Product> products, SaleReceipt receipt, int staffId, boolean sqlite) throws SQLException {
+        String itemSql = sqlite
+                ? """
+                    INSERT INTO sale_item (id, sale_id, product_id, item_name, barcode, quantity,
+                                           unit_price, discount, vat_rate, line_total)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+                    """
+                : """
             INSERT INTO sale_item (sale_id, product_id, item_name, barcode, quantity,
                                    unit_price, discount, vat_rate, line_total)
             VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)
             """;
-        String movementSql = """
+        String movementSql = sqlite
+                ? """
+                    INSERT INTO stock_movement
+                        (id, product_id, movement_type, quantity, reference, note, staff_id)
+                    VALUES (?, ?, 'SALE', ?, ?, 'POS sale', ?)
+                    """
+                : """
             INSERT INTO stock_movement
                 (product_id, movement_type, quantity, reference, note, staff_id)
             VALUES (?, 'SALE', ?, ?, 'POS sale', ?)
@@ -558,71 +578,125 @@ public final class ShopDatabase {
                 Product product = products.get(index);
                 BigDecimal lineTotal = product.sellingPrice().multiply(line.quantity())
                         .setScale(2, RoundingMode.HALF_UP);
-                item.setInt(1, receipt.id());
-                item.setInt(2, product.id());
-                item.setString(3, product.name());
-                item.setString(4, product.barcode());
-                item.setBigDecimal(5, line.quantity());
-                item.setBigDecimal(6, product.sellingPrice());
-                item.setBigDecimal(7, product.vatRate());
-                item.setBigDecimal(8, lineTotal);
+                int itemIndex = 1;
+                if (sqlite) {
+                    item.setLong(itemIndex++, ShopDatabaseConnection.nextLocalId("sale_item"));
+                }
+                item.setInt(itemIndex++, receipt.id());
+                item.setInt(itemIndex++, product.id());
+                item.setString(itemIndex++, product.name());
+                item.setString(itemIndex++, product.barcode());
+                item.setBigDecimal(itemIndex++, line.quantity());
+                item.setBigDecimal(itemIndex++, product.sellingPrice());
+                item.setBigDecimal(itemIndex++, product.vatRate());
+                item.setBigDecimal(itemIndex, lineTotal);
                 item.executeUpdate();
 
-                movement.setInt(1, product.id());
-                movement.setBigDecimal(2, line.quantity().negate());
-                movement.setString(3, receipt.receiptNo());
-                movement.setInt(4, staffId);
+                int movementIndex = 1;
+                if (sqlite) {
+                    movement.setLong(movementIndex++, ShopDatabaseConnection.nextLocalId("stock_movement"));
+                }
+                movement.setInt(movementIndex++, product.id());
+                movement.setBigDecimal(movementIndex++, line.quantity().negate());
+                movement.setString(movementIndex++, receipt.receiptNo());
+                movement.setInt(movementIndex, staffId);
                 movement.executeUpdate();
+
+                if (sqlite && product.trackStock()) {
+                    try (PreparedStatement stock = connection.prepareStatement(
+                            "UPDATE product SET stock_qty = stock_qty - ? WHERE id = ?")) {
+                        stock.setBigDecimal(1, line.quantity());
+                        stock.setInt(2, product.id());
+                        if (stock.executeUpdate() != 1) {
+                            throw new SQLException("Could not update local stock for " + product.name() + ".");
+                        }
+                    }
+                }
             }
         }
     }
 
     private static void insertPayments(Connection connection, int saleId,
-            List<Payment> payments) throws SQLException {
-        String sql = """
+            List<Payment> payments, boolean sqlite) throws SQLException {
+        String sql = sqlite
+                ? """
+                    INSERT INTO payment (id, sale_id, method, amount, tendered, reference)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """
+                : """
             INSERT INTO payment (sale_id, method, amount, tendered, reference)
             VALUES (?, ?, ?, ?, ?)
             """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             for (Payment payment : payments) {
-                statement.setInt(1, saleId);
-                statement.setString(2, payment.method());
-                statement.setBigDecimal(3, payment.amount());
-                if (payment.tendered() == null) {
-                    statement.setNull(4, Types.NUMERIC);
-                } else {
-                    statement.setBigDecimal(4, payment.tendered());
+                int parameterIndex = 1;
+                if (sqlite) {
+                    statement.setLong(parameterIndex++, ShopDatabaseConnection.nextLocalId("payment"));
                 }
-                statement.setString(5, payment.reference());
+                statement.setInt(parameterIndex++, saleId);
+                statement.setString(parameterIndex++, payment.method());
+                statement.setBigDecimal(parameterIndex++, payment.amount());
+                if (payment.tendered() == null) {
+                    statement.setNull(parameterIndex++, Types.NUMERIC);
+                } else {
+                    statement.setBigDecimal(parameterIndex++, payment.tendered());
+                }
+                statement.setString(parameterIndex, payment.reference());
                 statement.executeUpdate();
             }
         }
     }
 
     private static void insertAccountCharges(Connection connection, int saleId,
-            Integer customerId, List<Payment> payments) throws SQLException {
+            Integer customerId, List<Payment> payments, boolean sqlite) throws SQLException {
         if (customerId == null) {
             return;
         }
-        String sql = """
-            INSERT INTO customer_account_entry (customer_id, sale_id, entry_type, amount, note)
-            VALUES (?, ?, 'CHARGE', ?, 'POS account sale')
-            """;
+        String sql = sqlite
+                ? """
+                    INSERT INTO customer_account_entry
+                        (id, customer_id, sale_id, entry_type, amount, note)
+                    VALUES (?, ?, ?, 'CHARGE', ?, 'POS account sale')
+                    """
+                : """
+                    INSERT INTO customer_account_entry (customer_id, sale_id, entry_type, amount, note)
+                    VALUES (?, ?, 'CHARGE', ?, 'POS account sale')
+                    """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             for (Payment payment : payments) {
                 if (!"ACCOUNT".equals(payment.method())) {
                     continue;
                 }
-                statement.setInt(1, customerId);
-                statement.setInt(2, saleId);
-                statement.setBigDecimal(3, payment.amount());
+                int parameterIndex = 1;
+                if (sqlite) {
+                    statement.setLong(parameterIndex++,
+                            ShopDatabaseConnection.nextLocalId("customer_account_entry"));
+                }
+                statement.setInt(parameterIndex++, customerId);
+                statement.setInt(parameterIndex++, saleId);
+                statement.setBigDecimal(parameterIndex, payment.amount());
                 statement.executeUpdate();
+                if (sqlite) {
+                    try (PreparedStatement balance = connection.prepareStatement("""
+                            INSERT INTO offline_balance_adjustment (customer_id, amount_owed)
+                            VALUES (?, ?)
+                            ON CONFLICT(customer_id) DO UPDATE
+                            SET amount_owed = amount_owed + excluded.amount_owed
+                            """)) {
+                        balance.setInt(1, customerId);
+                        balance.setBigDecimal(2, payment.amount());
+                        balance.executeUpdate();
+                    }
+                }
             }
         }
     }
 
     public static RegisterSummary getRegisterSummary(int registerSessionId) throws SQLException {
         try (Connection connection = getConnection()) {
+            if (!ShopDatabaseConnection.isSqliteConnection(connection)) {
+                registerSessionId = ShopDatabaseConnection.resolveRegisterId(registerSessionId);
+            }
             return readRegisterSummary(connection, registerSessionId);
         }
     }
@@ -674,13 +748,15 @@ public final class ShopDatabase {
     public static CloseRegisterResult closeRegister(int registerSessionId, BigDecimal countedCash,
             RegisterSummary displayedSummary) throws SQLException {
         try (Connection connection = getConnection()) {
+            boolean sqlite = ShopDatabaseConnection.isSqliteConnection(connection);
+            if (!sqlite) {
+                registerSessionId = ShopDatabaseConnection.resolveRegisterId(registerSessionId);
+            }
             connection.setAutoCommit(false);
             try {
-                String lockSql = """
-                    SELECT id FROM register_session
-                    WHERE id = ? AND closed_at IS NULL
-                    FOR UPDATE
-                    """;
+                String lockSql = "SELECT id FROM register_session "
+                        + "WHERE id = ? AND closed_at IS NULL"
+                        + (sqlite ? "" : " FOR UPDATE");
                 try (PreparedStatement lock = connection.prepareStatement(lockSql)) {
                     lock.setInt(1, registerSessionId);
                     try (ResultSet result = lock.executeQuery()) {
@@ -697,7 +773,7 @@ public final class ShopDatabase {
                 }
 
                 String updateSql = """
-                    UPDATE register_session SET closed_at = now(), counted_cash = ?
+                    UPDATE register_session SET closed_at = CURRENT_TIMESTAMP, counted_cash = ?
                     WHERE id = ? AND closed_at IS NULL
                     """;
                 try (PreparedStatement update = connection.prepareStatement(updateSql)) {
